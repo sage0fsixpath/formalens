@@ -60,3 +60,38 @@ period-shifted pages outranks the correct page. Every other attribute is ≥ 0.9
 the same font, size and colour as the invoice ID (0.97) and is close in size to the total (0.99), so text size alone does
 not explain it. One untested explanation: a ±1-year change alters a single digit inside a date string. Diagnosing this
 needs a controlled follow-up (for example, changing the day vs. the year, and the digit position).
+
+## EXP-0003 — ColQwen2 + QLoRA on counterfactual negatives (H2, arm 1)
+
+| Field | Value |
+|---|---|
+| Date | 2026-11-28 |
+| Code | commit `efe1a47` (training and eval; recorded in `config.json`) |
+| Training | `training/scripts/train_colqwen_qlora.py --negatives counterfactual`: TRAIN split only (template family `invoice_a`, 948 queries); 4-bit NF4 base `vidore/colqwen2-base` + trainable LoRA initialised from `vidore/colqwen2-v1.0`; 100 optimiser steps × (micro-batch 1 × grad-accum 8) = 800 queries seen; lr 5e-5, temperature 0.02, margin 0.05, λ_h 1.0, 512 visual tokens; 7,658 s; false negatives (also-relevant and conflicting pages) masked |
+| Evaluation | same protocol as EXP-0002: test split (`invoice_b`, 200 invoices, 1,800 pairs), bf16 base + adapter, 512 tokens (mean 505) |
+| Leakage check | train ∩ test: 0 images and 0 document groups; template IDs differ. 239 query **strings** occur in both splits (templated queries over a small fictitious value pool), so queries are not lexically novel |
+| Status | completed; eval peak VRAM 4.46 GB |
+
+| Negative type | baseline acc. (EXP-0002) | fine-tuned acc. | paired diff | 95% CI (group bootstrap) | p (bootstrap) | mean margin base → tuned |
+|---|---|---|---|---|---|---|
+| all | 0.982 | **1.000** | +0.018 | +0.012 to +0.024 | < 0.001 | — |
+| reporting period | 0.885 | **1.000** | +0.115 | +0.070 to +0.160 | < 0.001 | 0.72 → 5.38 |
+| invoice ID | 0.970 | 1.000 | +0.030 | +0.010 to +0.055 | 0.004 | 1.32 → 4.87 |
+| numeric (total) | 0.990 | 1.000 | +0.010 | 0.000 to +0.025 | 0.26 | 1.09 → 4.89 |
+| unit (currency) | 0.998 | 1.000 | +0.003 | 0.000 to +0.008 | 0.75 | 0.83 → 3.72 |
+| entity, form value | 1.000 | 1.000 | 0 | — | — | 4.39 → 5.19, 1.25 → 4.09 |
+
+(p = 0.0 from 5,000 resamples is reported as < 0.001.)
+
+**Observations.**
+1. After 800 training queries from one template family, the adapter separates every counterfactual pair on the
+   unseen template family, including the reporting-period pairs where the base model failed 23 of 200 times.
+2. The benchmark is now **saturated**: a ceiling of 1.000 cannot rank further methods. Harder test conditions are
+   needed (other document types, real scans, lower token budgets, multi-page haystacks, distractor pools larger than one pair).
+3. Training loss reached ~0.001–0.003 and the hard-negative term was 0 on most late steps (micro-batch 1 gives one
+   positive and one counterfactual per step), so the later steps contributed little gradient.
+
+**This alone does not support H2.** The held-out family shares the generator, fonts, field set and query templates
+with training, so the gain may come from adapting to synthetic invoices in general rather than from counterfactual
+negatives. The random-negative control (EXP-0004, same budget) is the comparison that decides H2. Other caveats:
+the adapter was trained against a 4-bit base and evaluated on a bf16 base; one seed; one document type; synthetic only.
