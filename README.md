@@ -31,6 +31,19 @@ Pretrained `vidore/colqwen2-v1.0`, pairwise accuracy S(q, original) > S(q, count
 This is a small synthetic pilot. It does not demonstrate real-world behaviour. Details and limitations are in
 [experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md).
 
+### Counterfactual fine-tuning (EXP-0002 to EXP-0004, synthetic, held-out template family)
+4-bit QLoRA of ColQwen2 on the RTX 3050, 100 steps (800 training queries) per arm, tested on 1,800 pairs from an unseen
+invoice template, 512 visual tokens:
+
+| Model | All | Reporting period |
+|---|---|---|
+| pretrained | 0.982 | 0.885 |
+| fine-tuned, random negatives | 0.986 | 0.870 |
+| fine-tuned, counterfactual negatives | **1.000** | **1.000** |
+
+Counterfactual − random, paired group bootstrap: +0.130 on reporting period (95% CI +0.085 to +0.175). One seed, one
+synthetic generator, and the test set is now saturated, so this is preliminary evidence, not a general result.
+
 ## What works now (tested)
 - **Ingestion:** signature-checked PDF/PNG/JPEG/TIFF intake with size, page and pixel limits; PDF active-content audit;
   per-workspace dedup; pypdfium2 rendering at 3 resolutions with rotation-correct coordinates; embedded text; RapidOCR
@@ -40,7 +53,7 @@ This is a small synthetic pilot. It does not demonstrate real-world behaviour. D
 - **Evidence graph:** NetworkX graph with explicit and inferred edges, provenance and bounded expansion.
 - **Data:** FormaLens-HardNegatives generator (fictitious invoices, single-attribute counterfactuals, three-way relevance labels).
 - **Training:** masked MaxSim losses with false-negative masking and a hard-negative margin; resumable 4-bit QLoRA
-  script for ColQwen2 (3.34 GB peak VRAM measured on an RTX 3050).
+  script for ColQwen2 (3.34 GB peak VRAM on an RTX 3050), run end to end in EXP-0003 and EXP-0004.
 - **API, SDK, CLI:** FastAPI `/api/v1` (workspaces, upload, documents, pages, regions, graphs, search, jobs, history),
   Python SDK (sync and async), `formalens` CLI.
 

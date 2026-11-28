@@ -95,3 +95,57 @@ needs a controlled follow-up (for example, changing the day vs. the year, and th
 with training, so the gain may come from adapting to synthetic invoices in general rather than from counterfactual
 negatives. The random-negative control (EXP-0004, same budget) is the comparison that decides H2. Other caveats:
 the adapter was trained against a 4-bit base and evaluated on a bf16 base; one seed; one document type; synthetic only.
+
+## EXP-0004 — ColQwen2 + QLoRA on random negatives (H2, control arm)
+
+| Field | Value |
+|---|---|
+| Date | 2026-11-28 |
+| Code | commit `efe1a47` for training (same as EXP-0003); eval at `d9eabd4` (registry change only, no code change) |
+| Training | identical to EXP-0003 except `--negatives random`: each query's negative is the original (unedited) page of a different TRAIN-split invoice, so it differs in many fields at once; 100 steps × 8 queries; 7,645 s; final loss 0.0007; l_hn non-zero on 13 of 100 steps |
+| Evaluation | identical to EXP-0002 / EXP-0003 (test split `invoice_b`, 1,800 pairs, 512 tokens) |
+| Status | completed |
+
+| Negative type | base (EXP-0002) | random negatives (EXP-0004) | counterfactual negatives (EXP-0003) | mean margin base / random / cf |
+|---|---|---|---|---|
+| all | 0.982 | 0.986 (0.981–0.991) | **1.000** | — |
+| reporting period | 0.885 | **0.870** (0.825–0.915) | **1.000** | 0.72 / **0.37** / 5.38 |
+| invoice ID | 0.970 | 1.000 | 1.000 | 1.32 / 5.09 / 4.87 |
+| numeric (total) | 0.990 | 1.000 | 1.000 | 1.09 / 4.51 / 4.89 |
+| unit (currency) | 0.998 | 1.000 | 1.000 | 0.83 / 1.89 / 3.72 |
+| form value (payment terms) | 1.000 | 1.000 | 1.000 | 1.25 / 2.03 / 4.09 |
+| entity (vendor) | 1.000 | 1.000 | 1.000 | 4.39 / 4.59 / 5.19 |
+
+## H2 analysis (EXP-0002 vs EXP-0003 vs EXP-0004)
+
+Paired comparisons on the same 1,800 test pairs, 200 document groups, 5,000 group-bootstrap resamples
+(`experiments/H2_comparison.json`):
+
+| Comparison | all: diff (95% CI), p | reporting period: diff (95% CI), p |
+|---|---|---|
+| random − base | +0.003 (−0.004 to +0.011), p = 0.42 | −0.015 (−0.075 to +0.045), p = 0.67 |
+| counterfactual − base | +0.018 (+0.012 to +0.024), p < 0.001 | +0.115 (+0.070 to +0.160), p < 0.001 |
+| **counterfactual − random** | **+0.014 (+0.009 to +0.019), p < 0.001** | **+0.130 (+0.085 to +0.175), p < 0.001** |
+
+**What the data show.**
+1. Fine-tuning on synthetic invoices with *random* negatives already fixes the invoice-ID errors (0.97 → 1.00)
+   and widens margins for ID, total and currency. Those gains are generic adaptation, not an effect of counterfactual negatives.
+2. Random negatives do **not** fix the reporting-period failure: accuracy stays at 0.870 and the mean margin halves
+   (0.72 → 0.37). Counterfactual negatives fix it (1.000, margin 5.38). The whole counterfactual-vs-random
+   difference comes from this one attribute; every other type is at 1.000 in both arms.
+3. So, on this synthetic benchmark, the counterfactual-negative effect is specific to the attribute the generic
+   model could not separate, and it holds on an unseen template family.
+
+**Status of H2: partially supported (synthetic, single seed).** Comparison (b), random negatives, is done.
+Comparison (a), the pretrained model, is done. Still missing before H2 can be called supported:
+- (c) naturally mined hard negatives as a third arm;
+- the pre-registered no-regression check on real documents (ViDoRe V3 enterprise subsets, δ = 1 nDCG@5 point);
+- more seeds (training seed and data seed);
+- a non-saturated test set: the counterfactual arm is at ceiling, so its size of effect is a lower bound and cannot rank variants;
+- the same comparison on other document types and on real or scanned pages.
+
+**Threats to validity.** One synthetic generator: fonts, field layout and query templates are shared between training
+and test families, and 239 query strings occur in both splits. One seed per arm. The adapter was trained on a 4-bit
+base and evaluated on a bf16 base. Loss saturated early in both arms with micro-batch 1. The number of comparisons
+(7 types × 3 contrasts) is not corrected for; the two headline contrasts (all, reporting period) were the ones named in
+advance after EXP-0002.

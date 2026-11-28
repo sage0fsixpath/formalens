@@ -1,10 +1,10 @@
 # Project status
 
 Last updated: 2026-11-28. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED / TESTED / EXPERIMENTALLY VALIDATED / BLOCKED.
-Software tests do **not** imply scientific validation. **No experiments have run yet.**
+Software tests do **not** imply scientific validation. Experiments so far are synthetic only (see `experiments/EXPERIMENTS.md`).
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 110 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 117 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
@@ -13,7 +13,7 @@ Software tests do **not** imply scientific validation. **No experiments have run
 
 | Module | Status | Implemented | Limitations / next |
 |---|---|---|---|
-| Environment report + local GPU check | TESTED | `docs/ENVIRONMENT_REPORT.md`, `training/scripts/env_check.py` (RTX 3050, sm_8.6, bf16, 5.0 GB free VRAM, 1.7 GB free RAM) | ColQwen2 smoke run in progress |
+| Environment report + local GPU check | TESTED | `docs/ENVIRONMENT_REPORT.md`, `training/scripts/env_check.py` (RTX 3050, sm_8.6, bf16, 5.0 GB free VRAM, 1.7 GB free RAM) | ColQwen2 inference and QLoRA measured (docs/LOCAL_TRAINING.md) |
 | Schemas | TESTED | documents, pages, spans (+ OCR low-confidence flag), regions, retrieval training records | evidence-graph and answer schemas pending |
 | Security (files) | TESTED | signatures, size/page/pixel limits, filename sanitising, safe IDs, traversal guard | PDF active-content audit, sandboxing, rate limits pending |
 | Rendering | TESTED | pypdfium2 3-resolution, pixel budget, rotation-correct coordinates, raster + TIFF | adaptive DPI pending |
@@ -25,9 +25,9 @@ Software tests do **not** imply scientific validation. **No experiments have run
 | ColQwen2 embedder + visual page retrieval | TESTED (real model) | lazy load/unload, bf16 on Ampere, padding removed, per-model embedding cache; real test ranks the right page first for 2/2 queries | measured peak 4.60 GB VRAM |
 | Hybrid fusion (`formalens.fusion`) | TESTED | min–max / z-score normalisation, RRF, weighted fusion with non-negative, sum-to-one weights | learned routing not started (baseline only, not novel) |
 | FormaLens-HardNegatives generator (`formalens.synth`) | TESTED | invoices, 2 templates, 6 single-attribute counterfactuals, three-way labels (irrelevant / still_relevant / conflicting), verified negatives, field boxes, template-family hold-out | pilot only: one document type, no scan noise; see docs/DATASET_GUIDE.md |
-| Sensitivity evaluation (`formalens.synth.evaluate`) | TESTED (mock) | pairwise accuracy per attribute, document-group bootstrap CI | EXP-0001 running |
+| Sensitivity evaluation (`formalens.synth.evaluate`) | TESTED | pairwise accuracy per attribute, document-group bootstrap CI, paired bootstrap comparison | used in EXP-0001 to EXP-0004 |
 | Retrieval losses (`training/losses`) | TESTED | masked MaxSim, InfoNCE with false-negative masking, hard-negative margin; gradient and optimisation tests | region loss not implemented |
-| QLoRA training script | IMPLEMENTED (not run) | 4-bit NF4 + released ColQwen2 adapter, explicit negatives (counterfactual / random / none), resumable checkpoints, profiling mode | must be profiled on the GPU |
+| QLoRA training script | TESTED (real runs) | 4-bit NF4 + released ColQwen2 adapter, explicit negatives (counterfactual / random / none), resumable checkpoints, profiling mode; 3.34 GB peak VRAM, ~77 s per step (8 queries) | micro-batch 1 saturates the loss early; mined-negative arm not implemented |
 | Research review | IN PROGRESS (round 1 done) | literature review (40 works, abstract/snippet level), novelty matrix, gaps, revised hypotheses | round 2: full-text reads, licenses |
 | VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; alternative: 2B locally, 7B via remote endpoint |
 | Evidence graph (`formalens.evidence_graph`) | TESTED | NetworkX graph: contains, reading order, adjacency, caption→figure, explicit "Figure N" references (cross-page), same reporting period; provenance + explicit flag + heuristic weight; bounded expansion, personalized PageRank; `GET /api/v1/graphs/{id}` | baseline (not novel); not yet evaluated on real documents |
@@ -36,7 +36,8 @@ Software tests do **not** imply scientific validation. **No experiments have run
 | Database (`formalens.database`) | TESTED | SQLAlchemy: workspaces, jobs, query history (SQLite) | no migrations yet |
 | Python SDK (`formalens.client`) | TESTED | sync + async clients, typed responses, retries with backoff, structured errors | wraps only existing endpoints |
 | CLI (`formalens`) | TESTED | serve, workspace-create, workspaces, upload (batch), documents, search, models, doctor; JSON output; exit codes | `query`/`compare`/`extract`/`benchmark`/`export` pending |
-| Frontend, Docker, CI | NOT STARTED | | Docker not installed |
+| CI | TESTED | GitHub Actions: ruff, mypy, pytest (CPU torch), pip-audit, build | real-model tests run locally only |
+| Frontend, Docker | NOT STARTED | | Docker not installed |
 
 ## Research direction change (2026-11-28)
 Literature round 1 found that region-level retrieval (RegionRAG, multi-granularity frameworks), layout evidence graphs with
@@ -55,4 +56,15 @@ See `research/RESEARCH_GAPS.md` and `research/HYPOTHESES.md`.
 - Tesseract stays optional; installing it needs a Windows admin prompt.
 
 ## Experiment registry
-None yet. (`experiments/env/*.json` are hardware measurements, not experiments.)
+Full records: `experiments/EXPERIMENTS.md`. All synthetic (FormaLens-HardNegatives 0.1.0-pilot, invoices only).
+
+| ID | What | Headline |
+|---|---|---|
+| EXP-0001 | pretrained ColQwen2, 40-invoice pilot | all 0.989; reporting period drops to 0.850 at 256 tokens |
+| EXP-0002 | pretrained ColQwen2, held-out template family, 512 tokens | all 0.982; reporting period 0.885 |
+| EXP-0003 | QLoRA, counterfactual negatives | all 1.000 (ceiling) |
+| EXP-0004 | QLoRA, random negatives (control) | all 0.986; reporting period 0.870 |
+
+**H2: partially supported (synthetic, one seed).** Counterfactual − random: +0.014 overall (95% CI +0.009 to +0.019),
++0.130 on reporting period (+0.085 to +0.175). Missing: mined-negative arm, ViDoRe no-regression check, more seeds,
+a non-saturated test set. (`experiments/env/*.json` are hardware measurements, not experiments.)
