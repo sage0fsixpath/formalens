@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (CPU torch, no model weights)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Type check
+        run: mypy backend/formalens training/scripts training/losses
+      - name: Tests (mock and deterministic only; real-model tests are skipped)
+        run: pytest
+      - name: Dependency audit
+        run: |
+          pip install pip-audit
+          pip-audit --skip-editable || echo "::warning::pip-audit reported issues"
+      - name: Build package
+        run: |
+          pip install build
+          python -m build --sdist --wheel
