@@ -11,6 +11,19 @@ from formalens.core.config import Settings  # noqa: E402
 from formalens.ingestion.storage import DocumentStore  # noqa: E402
 
 
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption("--run-real-models", action="store_true", help="run tests that load real ML models")
+
+
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    if config.getoption("--run-real-models"):
+        return
+    skip = pytest.mark.skip(reason="real model test: pass --run-real-models")
+    for item in items:
+        if "real_model" in item.keywords:
+            item.add_marker(skip)
+
+
 @pytest.fixture
 def settings(tmp_path: Path) -> Settings:
     return Settings(

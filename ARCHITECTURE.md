@@ -26,9 +26,13 @@ query ────► │ routing(MAHR) ► retrieval ► fusion ► graph exp. 
 | `schemas` | versioned Pydantic models (documents, regions, evidence, training records) | IMPLEMENTED |
 | `security` | file signature checks, limits, safe paths | IMPLEMENTED |
 | `rendering` | pypdfium2 rendering, multi-resolution images, coordinate transforms | IMPLEMENTED |
-| `ingestion` | pipeline orchestration, text extraction | IMPLEMENTED (sync; async jobs pending) |
-| `retrieval` | BM25 baseline, metrics | IMPLEMENTED |
-| `ocr`, `layout`, `tables`, `embeddings`, `indexing`, `routing`, `granularity`, `evidence_graph`, `fusion`, `generation`, `citations`, `inference`, `api`, `database` | see roadmap | NOT STARTED |
+| `ingestion` | pipeline orchestration, text extraction, OCR when needed, layout | TESTED (sync; async jobs pending) |
+| `ocr` | RapidOCR engine (PP-OCR via onnxruntime, CPU), confidence + low-confidence flag | TESTED (real-model test opt-in) |
+| `layout` | deterministic heuristic regions (heading / paragraph / table candidate) | TESTED |
+| `embeddings` | ColQwen2 multi-vector embedder, lazy load/unload, padding removed | IMPLEMENTED (real-model test opt-in) |
+| `indexing` | exact NumPy MaxSim multi-vector index with persistence | TESTED |
+| `retrieval` | BM25 baseline, metrics, visual page retrieval with embedding cache | TESTED |
+| `tables`, `routing`, `granularity`, `evidence_graph`, `fusion`, `generation`, `citations`, `inference`, `api`, `database` | see roadmap | NOT STARTED |
 
 Modules are created when they receive real code — no empty placeholders.
 
@@ -47,7 +51,9 @@ storage/
      original.<ext>          # original bytes, never executed
      manifest.json           # DocumentRecord
      pages/<n>_{preview,retrieval,detail}.png
-     text/<n>.json           # TextSpan list with normalized boxes
+     text/<n>.json           # TextSpan list with normalized boxes (embedded text and/or OCR)
+     regions/<n>.json        # Region list (heuristic layout)
+     embeddings/<model>/<n>.npy  # multi-vector page embeddings (float16), keyed by model id
 ```
 Workspace and document IDs are validated as UUID/hex before being joined to paths (path-traversal guard).
 

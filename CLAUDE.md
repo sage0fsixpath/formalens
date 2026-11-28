@@ -30,8 +30,11 @@ Enterprise / financial / industrial / operational documents. **Scientific-paper 
 ## Commands
 ```powershell
 .\.venv\Scripts\python.exe -m pytest backend/tests -q
+.\.venv\Scripts\python.exe -m pytest backend/tests --run-real-models   # also loads RapidOCR / ColQwen2 (set HF_HOME=E:\hf-cache)
 .\.venv\Scripts\ruff.exe check backend training datasets
 ```
 
 ## Decisions log
+- 2026-11-28: Literature round 1 shows region retrieval, layout evidence graphs, modality routing and budgeted selection are already published (2025–2026). Primary research claim moved to controlled counterfactual robustness (research/RESEARCH_GAPS.md). Do not present AGR/LACEG/MAHR as novel.
+- 2026-11-28: OCR = RapidOCR (Tesseract install was cancelled at the admin prompt; RapidOCR needs no admin).
 - 2026-11-28: pypdfium2 chosen as PDF renderer (license). BM25 implemented in-house (no extra dep). `.venv` reuses system CUDA torch via `--system-site-packages`.

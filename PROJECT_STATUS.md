@@ -4,42 +4,47 @@ Last updated: 2026-11-28. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED
 Software tests do **not** imply scientific validation. **No experiments have run yet.**
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-`pytest`: 67 passed. `ruff check .`: clean. `mypy backend/formalens training/scripts`: clean.
-No test loads a real ML model. All tests are deterministic and use generated PDFs and images.
+- `pytest`: 75 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- With `--run-real-models`: the RapidOCR test passes (real CPU model). The ColQwen2 test waits on the model download.
+- `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
+- Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
 
 ## Modules
 
 | Module | Status | Implemented | Limitations / next |
 |---|---|---|---|
-| Environment report | TESTED (manual) | `docs/ENVIRONMENT_REPORT.md` | refresh after installing ML extras |
-| Repo / tooling | TESTED | pyproject, ruff, mypy, pytest, `.venv` | CI workflows not yet written |
-| Schemas (`formalens.schemas`) | TESTED | documents, pages, spans, regions, retrieval training records; bbox validation; synthetic/human provenance guard | evidence graph and answer schemas pending |
-| Security (`formalens.security.files`) | TESTED | magic-byte detection, extension mismatch, size limits, filename sanitising, safe IDs, path-traversal guard | PDF active-content audit, sandboxed parsing, rate limits pending |
-| Rendering (`formalens.rendering`) | TESTED | pypdfium2 3-resolution rendering, pixel budget, rotation-aware coordinate transforms (verified against rendered glyphs for 0/90/180/270), raster + multi-frame TIFF, EXIF orientation | adaptive DPI by content type pending |
-| Ingestion (`formalens.ingestion`) | TESTED | hashing, per-workspace dedup, storage, per-page failure + retry, deletion | synchronous only; async jobs, OCR, layout, DOCX/PPTX/XLSX pending |
-| BM25 + metrics (`formalens.retrieval`) | TESTED | BM25 (identifier-aware tokenizer), Recall/Precision/HitRate@k, MRR, MAP, nDCG@k; page-level text baseline with real evidence boxes | dense (BGE-M3) and visual (ColQwen2) retrieval pending |
-| Local GPU check (`training/scripts/env_check.py`) | TESTED (hardware stage run) | GPU/VRAM/bf16/RAM/libraries + optional real ColQwen2 smoke test with independent MaxSim check | `--model-smoke` not run yet (needs ML packages + ~9 GB weights) |
-| VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; no Kaggle (user decision). Alternative: 2B locally, 7B via remote endpoint |
-| Research review | IN PROGRESS | verification plan, model license check, draft hypotheses | literature not verified yet; no novelty claims |
-| OCR, layout, tables | NOT STARTED | | Tesseract not installed (needs approval) |
-| Dense / visual retrieval, Qdrant | NOT STARTED | | |
-| AGR, LACEG, MAHR, VHNL | NOT STARTED | | |
-| Datasets / FormaLens-HardNegatives | NOT STARTED | schema only | |
+| Environment report + local GPU check | TESTED | `docs/ENVIRONMENT_REPORT.md`, `training/scripts/env_check.py` (RTX 3050, sm_8.6, bf16, 5.0 GB free VRAM, 1.7 GB free RAM) | ColQwen2 smoke run in progress |
+| Schemas | TESTED | documents, pages, spans (+ OCR low-confidence flag), regions, retrieval training records | evidence-graph and answer schemas pending |
+| Security (files) | TESTED | signatures, size/page/pixel limits, filename sanitising, safe IDs, traversal guard | PDF active-content audit, sandboxing, rate limits pending |
+| Rendering | TESTED | pypdfium2 3-resolution, pixel budget, rotation-correct coordinates, raster + TIFF | adaptive DPI pending |
+| Ingestion | TESTED | hashing, per-workspace dedup, OCR only when needed, heuristic layout, per-page retry, deletion | synchronous; DOCX/PPTX/XLSX pending |
+| OCR (`formalens.ocr`) | TESTED | RapidOCR (Apache-2.0, PP-OCR ONNX, CPU), engine scores kept, low-confidence flag | Tesseract not installed (admin prompt cancelled); OCR accuracy not benchmarked |
+| Layout (`formalens.layout`) | TESTED | deterministic heading / paragraph / table-candidate regions | learned DocLayNet detector not yet evaluated; heuristic accuracy unmeasured |
+| BM25 + metrics | TESTED | BM25, Recall/Precision/HitRate@k, MRR, MAP, nDCG@k, page-level text baseline | dense text (BGE-M3) pending |
+| Multi-vector index | TESTED | exact NumPy MaxSim (equal to the loop reference), persistence, removal by document | Qdrant multivector not yet integrated |
+| ColQwen2 embedder + visual page retrieval | IMPLEMENTED | lazy load/unload, bf16 on Ampere, padding removed, per-model embedding cache | real-model test pending the download |
+| Research review | IN PROGRESS (round 1 done) | literature review (40 works, abstract/snippet level), novelty matrix, gaps, revised hypotheses | round 2: full-text reads, licenses |
+| Datasets / FormaLens-HardNegatives | NOT STARTED | schema only | now the primary research artifact |
+| Fine-tuning (ColQwen2 QLoRA) | NOT STARTED | | needs measured VRAM first |
+| VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; alternative: 2B locally, 7B via remote endpoint |
+| AGR, LACEG, MAHR | NOT STARTED | | **not novel** (see research/NOVELTY_MATRIX.md); built as baselines |
 | API, frontend, SDK, CLI, Docker, CI | NOT STARTED | | Docker not installed |
 
-## Findings that change the brief
-- **Qwen2.5-VL-3B-Instruct is under the Qwen Research License (non-commercial)**, and ColQwen2.5 is built on it.
-  Proposed: ColQwen2-v1.0 (Apache-2.0 chain) as the primary retriever, Qwen2-VL-2B-Instruct (Apache-2.0) as the
-  permissive local generator fallback. See `research/MODEL_COMPATIBILITY.md`.
-- PyMuPDF is installed on this machine but is AGPL. It is banned from the codebase, and a test enforces this.
-
-## Required user actions
-1. Approve (or decline) installing Tesseract (~80 MB), the `[ml]` extras (~500 MB) and the ColQwen2 weights (~9 GB, on E:) so the local model smoke test can run.
-2. Close other large apps before model runs: only 1.73 GB RAM was free when measured.
-3. Confirm the license-driven model changes above.
+## Research direction change (2026-11-28)
+Literature round 1 found that region-level retrieval (RegionRAG, multi-granularity frameworks), layout evidence graphs with
+cross-page edges (LMEG-Doc, MAGE-RAG), learned modality routing (HC-RAG) and budgeted evidence selection (hypergraph evidence
+selection, AdaGReS) are already published. The primary contribution is now **controlled counterfactual robustness**:
+template-preserving, verified edits of period, value, unit, entity and ID, used as a sensitivity benchmark and for hard-negative fine-tuning.
+See `research/RESEARCH_GAPS.md` and `research/HYPOTHESES.md`.
 
 ## Decisions
-- 2026-11-28: **Kaggle dropped (user decision).** All GPU work is local. See docs/LOCAL_TRAINING.md.
+- 2026-11-28: Kaggle dropped (user decision); all GPU work is local (docs/LOCAL_TRAINING.md).
+- 2026-11-28: OCR = RapidOCR instead of Tesseract (no admin rights needed).
+- 2026-11-28: model weights cached on E:\hf-cache (`HF_HOME`).
+
+## Known user-side items
+- Close other large apps before model runs (only 1.7 GB RAM was free when measured).
+- Tesseract stays optional; installing it needs a Windows admin prompt.
 
 ## Experiment registry
-None yet. (`experiments/env/env_report.json` is a hardware measurement, not an experiment.)
+None yet. (`experiments/env/*.json` are hardware measurements, not experiments.)

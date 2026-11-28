@@ -38,6 +38,7 @@ class TextSpan(_Model):
     bbox: NormBBox
     source: AnnotationSource
     confidence: float | None = Field(None, ge=0.0, le=1.0)
+    low_confidence: bool = False  # OCR score below the configured threshold: not reliable evidence
 
 
 class PageImage(_Model):
@@ -56,6 +57,9 @@ class PageRecord(_Model):
     has_embedded_text: bool = False
     text_char_count: int = 0
     needs_ocr: bool = False
+    ocr_engine: str | None = None  # set when OCR ran on this page
+    ocr_mean_confidence: float | None = None
+    region_count: int = 0
     status: ProcessingStatus = ProcessingStatus.PENDING
     error: str | None = None
 
