@@ -171,7 +171,28 @@ def personalized_pagerank(g: nx.MultiDiGraph, seeds: dict[str, float], alpha: fl
     pers = {n: s for n, s in seeds.items() if n in h}
     if not pers:
         return {}
-    return nx.pagerank(h, alpha=alpha, personalization=pers, weight="weight")
+    return _pagerank(h, alpha, pers)
+
+
+def _pagerank(h: nx.DiGraph, alpha: float, pers: dict[str, float], tol: float = 1e-10, max_iter: int = 200) -> dict:
+    """Weighted personalized PageRank by power iteration (same definition as ``nx.pagerank``; no SciPy needed).
+
+    x ← α·(Wᵀx + dangling mass · p) + (1 − α)·p, with W row-normalised edge weights and p the normalised seeds.
+    """
+    nodes = list(h)
+    total = sum(pers.values())
+    p = {n: pers.get(n, 0.0) / total for n in nodes}
+    out_w = {u: sum(d["weight"] for _, _, d in h.out_edges(u, data=True)) for u in nodes}
+    x = dict(p)
+    for _ in range(max_iter):
+        dangling = alpha * sum(x[u] for u in nodes if out_w[u] == 0)
+        nxt = {n: dangling * p[n] + (1 - alpha) * p[n] for n in nodes}
+        for u, v, d in h.edges(data=True):
+            nxt[v] += alpha * x[u] * d["weight"] / out_w[u]
+        if sum(abs(nxt[n] - x[n]) for n in nodes) < len(nodes) * tol:
+            return nxt
+        x = nxt
+    return x
 
 
 def to_json(g: nx.MultiDiGraph) -> dict:

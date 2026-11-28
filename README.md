@@ -2,45 +2,72 @@
 
 > Understand documents beyond text.
 
-**Status: early development (v0.1.0.dev0).** Only what is listed as TESTED in
-[PROJECT_STATUS.md](PROJECT_STATUS.md) works today. No models have been fine-tuned yet and there are
-**no benchmark results yet**. This README will only report results traceable to experiment artifacts.
+**Status: early development (0.1.0.dev0).** See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what is tested versus
+planned. Only results traceable to files in [`experiments/`](experiments/EXPERIMENTS.md) are reported here.
 
-## The problem
-Text-only RAG flattens visually rich documents (financial statements, invoices, equipment diagrams,
-flowcharts, dashboards, scanned forms) into plain text, which loses tables, chart values, spatial layout
-and the relationships between page elements. FormaLens keeps page images, regions and layout, retrieves
-evidence at page and region level across modalities, and answers with citations that point to real
-bounding boxes on real pages.
+## Problem
+Text-only RAG flattens visually rich business documents (invoices, financial statements, manuals, flowcharts,
+dashboards, scans) into plain text and loses tables, layout and small but decisive values. FormaLens keeps page
+images, regions and layout, retrieves at page level (region level is planned) with text and visual retrievers, and
+returns evidence with real bounding boxes.
 
-## Target use cases
-Financial reports, industrial manuals, invoices and purchase orders, operational policies and flowcharts,
-software documentation and screenshots, logistics and supply-chain records.
-Scientific-paper analysis is explicitly out of scope.
+Scientific-paper analysis is out of scope.
 
-## Planned architecture (summary)
-Ingestion (validate → hash → render → text/OCR → layout → regions) → separate indexes (text dense+sparse,
-visual page multi-vector, visual region, structured values, evidence graph) → adaptive retrieval
-(modality routing, granularity selection, graph expansion, budget-constrained evidence selection) →
-grounded generation with validated citations. See [ARCHITECTURE.md](ARCHITECTURE.md).
+## Research focus
+Literature review round 1 ([research/](research/LITERATURE_REVIEW.md)) found that region-level retrieval, layout
+evidence graphs, learned modality routing and budgeted evidence selection are already published. FormaLens therefore
+focuses on **controlled counterfactual robustness**: can a visual retriever tell an enterprise page from a
+template-identical copy that differs in one decisive value (reporting period, amount, currency, company, invoice ID)?
+It also asks whether training on such verified counterfactuals helps. See [research/HYPOTHESES.md](research/HYPOTHESES.md).
 
-## What works now
-- Secure PDF/PNG/JPEG/TIFF intake: magic-byte checks, size and page limits, decompression-bomb guard, content hashing.
-- PDF rendering with pypdfium2 at three resolutions, with rotation-aware coordinate transforms.
-- Embedded-text extraction with character-level boxes.
-- Versioned Pydantic schemas for documents, regions, evidence and retrieval training records.
-- BM25 baseline retrieval and the standard IR metrics (Recall@k, MRR, nDCG, MAP).
-- A local GPU environment check (`training/scripts/env_check.py`).
+### First measured result (EXP-0001, synthetic pilot, 40 invoices)
+Pretrained `vidore/colqwen2-v1.0`, pairwise accuracy S(q, original) > S(q, counterfactual), 95% document-group bootstrap CIs:
 
-## Quick start (development)
+| Visual tokens per page | All | Reporting period | Amount | Company name |
+|---|---|---|---|---|
+| processor default | 0.989 (0.978–0.997) | 0.975 (0.925–1.0) | 0.950 (0.875–1.0) | 1.000 |
+| 256 | 0.961 (0.942–0.978) | 0.850 (0.725–0.95) | 0.950 (0.875–1.0) | 1.000 |
+
+This is a small synthetic pilot. It does not demonstrate real-world behaviour. Details and limitations are in
+[experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md).
+
+## What works now (tested)
+- **Ingestion:** signature-checked PDF/PNG/JPEG/TIFF intake with size, page and pixel limits; PDF active-content audit;
+  per-workspace dedup; pypdfium2 rendering at 3 resolutions with rotation-correct coordinates; embedded text; RapidOCR
+  only when needed (with low-confidence flags); heuristic layout regions; per-page retry; full deletion.
+- **Retrieval:** BM25 with identifier-aware tokens; ColQwen2 multi-vector page retrieval with exact MaxSim and an
+  embedding cache; RRF and weighted fusion; IR metrics.
+- **Evidence graph:** NetworkX graph with explicit and inferred edges, provenance and bounded expansion.
+- **Data:** FormaLens-HardNegatives generator (fictitious invoices, single-attribute counterfactuals, three-way relevance labels).
+- **Training:** masked MaxSim losses with false-negative masking and a hard-negative margin; resumable 4-bit QLoRA
+  script for ColQwen2 (3.34 GB peak VRAM measured on an RTX 3050).
+- **API, SDK, CLI:** FastAPI `/api/v1` (workspaces, upload, documents, pages, regions, graphs, search, jobs, history),
+  Python SDK (sync and async), `formalens` CLI.
+
+**Not built yet:** grounded answer generation, compare/extract, region-level retrieval, frontend, Docker.
+
+## Quick start (Windows, PowerShell)
 ```powershell
 python -m venv --system-site-packages .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,ocr]"
+```
+```powershell
 .\.venv\Scripts\python.exe -m pytest
 ```
+```powershell
+.\.venv\Scripts\formalens.exe serve --port 8000
+```
+Then open http://127.0.0.1:8000/docs. Visual search needs `.[ml]`, the ColQwen2 weights (about 8 GB; set `HF_HOME`)
+and `FORMALENS_VISUAL_RETRIEVAL=true`. See [docs/LOCAL_TRAINING.md](docs/LOCAL_TRAINING.md) and [docs/SDK_GUIDE.md](docs/SDK_GUIDE.md).
 
-## Training
-All GPU work runs locally (RTX 3050 6 GB, 4-bit QLoRA, one model at a time). See [docs/LOCAL_TRAINING.md](docs/LOCAL_TRAINING.md).
+## Documentation
+[Architecture](ARCHITECTURE.md) · [API](docs/API_REFERENCE.md) · [SDK and CLI](docs/SDK_GUIDE.md) ·
+[Dataset](docs/DATASET_GUIDE.md) · [Local training](docs/LOCAL_TRAINING.md) · [Security](docs/SECURITY.md) ·
+[Environment](docs/ENVIRONMENT_REPORT.md)
 
 ## License
-Apache-2.0 for FormaLens code. Model checkpoints and datasets keep their own licenses (see `research/LICENSES.md` once complete).
+Apache-2.0 for FormaLens code. Model checkpoints keep their own licenses: ColQwen2 and Qwen2-VL-2B are Apache-2.0;
+Qwen2.5-VL-3B is under the Qwen Research License and is not a shipped default (see
+[research/MODEL_COMPATIBILITY.md](research/MODEL_COMPATIBILITY.md)).

@@ -75,3 +75,20 @@ def test_ppr_and_json():
     data = to_json(g)
     assert {"nodes", "edges"} <= set(data) and any(e["relation"] == "references" for e in data["edges"])
     assert personalized_pagerank(g, {"missing": 1.0}) == {}
+    assert sum(pr.values()) == pytest.approx(1.0)
+
+
+def test_ppr_matches_networkx_when_scipy_available():
+    pytest.importorskip("scipy")
+    import networkx as nx
+
+    from formalens.evidence_graph.builder import _pagerank
+
+    h = nx.DiGraph()
+    h.add_weighted_edges_from([("a", "b", 1.0), ("b", "c", 0.5), ("c", "a", 0.2), ("b", "a", 0.3), ("d", "c", 1.0)])
+    h.add_node("e")  # dangling
+    pers = {"a": 1.0, "e": 0.5}
+    ref = nx.pagerank(h, alpha=0.85, personalization=pers, weight="weight", tol=1e-12)
+    got = _pagerank(h, 0.85, pers)
+    for n in h:
+        assert got[n] == pytest.approx(ref[n], abs=1e-6)
