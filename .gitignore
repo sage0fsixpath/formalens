@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+
+# Data, models, runtime storage (never commit)
+data/
+storage/
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.ckpt
+datasets/raw/
+datasets/generated/
+benchmarks/results/raw/
+qdrant_storage/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+.next/
+frontend/out/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json

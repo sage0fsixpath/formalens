@@ -1,0 +1,150 @@
+"""Synchronous ingestion pipeline (validation → hashing → dedup → storage → rendering → text).
+
+OCR, layout detection, embeddings, graph building and indexing are later stages that consume the
+artifacts written here. Async job execution will wrap :func:`ingest_bytes` (Phase 13).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import uuid
+from dataclasses import dataclass
+from pathlib import Path
+
+from formalens.core.config import Settings
+from formalens.core.hashing import sha256_bytes
+from formalens.ingestion.storage import DocumentStore
+from formalens.rendering.pdf import RenderedPage, iter_pdf_pages, iter_raster_pages
+from formalens.schemas.document import (
+    DocumentRecord,
+    FileKind,
+    PageImage,
+    PageRecord,
+    ProcessingStatus,
+)
+from formalens.security.files import check_safe_id, sanitize_filename, validate_upload
+
+log = logging.getLogger(__name__)
+
+# Pages with fewer embedded characters than this are flagged for OCR (scans, image-only pages).
+MIN_EMBEDDED_CHARS = 20
+
+
+@dataclass
+class IngestResult:
+    record: DocumentRecord
+    duplicate: bool
+
+
+def ingest_bytes(
+    data: bytes, filename: str, workspace_id: str, store: DocumentStore, settings: Settings
+) -> IngestResult:
+    check_safe_id(workspace_id)
+    kind = validate_upload(data, filename, settings.max_upload_bytes)
+    digest = sha256_bytes(data)
+
+    existing = store.find_by_hash(workspace_id, digest)
+    if existing:
+        return IngestResult(store.load_manifest(workspace_id, existing), duplicate=True)
+
+    document_id = uuid.uuid4().hex
+    ddir = store.document_dir(workspace_id, document_id)
+    ddir.mkdir(parents=True, exist_ok=False)
+    ext = {FileKind.PDF: "pdf", FileKind.PNG: "png", FileKind.JPEG: "jpg", FileKind.TIFF: "tif"}[kind]
+    (ddir / f"original.{ext}").write_bytes(data)
+
+    record = DocumentRecord(
+        document_id=document_id,
+        workspace_id=workspace_id,
+        filename=sanitize_filename(filename),
+        file_kind=kind,
+        sha256=digest,
+        size_bytes=len(data),
+        page_count=0,
+        status=ProcessingStatus.PROCESSING,
+    )
+    store.save_manifest(record)
+    try:
+        _process_pages(data, kind, ddir, record, settings, pages=None)
+    except Exception:
+        record.status = ProcessingStatus.FAILED
+        store.save_manifest(record)
+        raise
+    store.save_manifest(record)
+    store.register_hash(workspace_id, digest, document_id)
+    return IngestResult(record, duplicate=False)
+
+
+def retry_failed_pages(workspace_id: str, document_id: str, store: DocumentStore, settings: Settings) -> DocumentRecord:
+    """Re-process only pages whose status is FAILED."""
+    record = store.load_manifest(workspace_id, document_id)
+    failed = {p.page_number for p in record.pages if p.status == ProcessingStatus.FAILED}
+    if not failed:
+        return record
+    ddir = store.document_dir(workspace_id, document_id)
+    original = next(ddir.glob("original.*"))
+    _process_pages(original.read_bytes(), record.file_kind, ddir, record, settings, pages=failed)
+    store.save_manifest(record)
+    return record
+
+
+def _process_pages(
+    data: bytes, kind: FileKind, ddir: Path, record: DocumentRecord, s: Settings, pages: set[int] | None
+) -> None:
+    if kind == FileKind.PDF:
+        dpis = {"preview": s.render_dpi_preview, "retrieval": s.render_dpi_retrieval, "detail": s.render_dpi_detail}
+        it = iter_pdf_pages(data, dpis, s.max_pages, s.max_image_pixels, pages)
+    else:
+        # Raster: longest side ≈ letter-size page at the configured DPI.
+        it = iter_raster_pages(
+            data,
+            kind,
+            round(11 * s.render_dpi_preview),
+            round(11 * s.render_dpi_retrieval),
+            s.max_pages,
+            s.max_image_pixels,
+        )
+    by_number = {p.page_number: p for p in record.pages}
+    for rp in it:
+        by_number[rp.page_number] = _write_page(rp, ddir, kind)
+    record.pages = [by_number[k] for k in sorted(by_number)]
+    record.page_count = len(record.pages)
+    failed = sum(p.status == ProcessingStatus.FAILED for p in record.pages)
+    if failed == record.page_count:
+        record.status = ProcessingStatus.FAILED
+    elif failed:
+        record.status = ProcessingStatus.PARTIAL
+    else:
+        record.status = ProcessingStatus.RENDERED
+
+
+def _write_page(rp: RenderedPage, ddir: Path, kind: FileKind) -> PageRecord:
+    if rp.error:
+        log.warning("page %d failed: %s", rp.page_number, rp.error)
+        return PageRecord(page_number=rp.page_number, status=ProcessingStatus.FAILED, error=rp.error)
+    pdir = ddir / "pages"
+    pdir.mkdir(exist_ok=True)
+    images: dict[str, PageImage] = {}
+    for name, img in rp.images.items():
+        rel = f"pages/{rp.page_number:04d}_{name}.png"
+        img.save(ddir / rel, format="PNG", optimize=False)
+        images[name] = PageImage(path=rel, width_px=img.width, height_px=img.height, dpi=rp.dpis.get(name))
+    tdir = ddir / "text"
+    tdir.mkdir(exist_ok=True)
+    (tdir / f"{rp.page_number:04d}.json").write_text(
+        json.dumps([sp.model_dump(mode="json") for sp in rp.spans], ensure_ascii=False), "utf-8"
+    )
+    chars = sum(len(sp.text) for sp in rp.spans)
+    w_pt, h_pt = rp.geometry.display_size if rp.geometry else (None, None)
+    return PageRecord(
+        page_number=rp.page_number,
+        width_pt=w_pt,
+        height_pt=h_pt,
+        rotation=rp.geometry.rotation if rp.geometry else 0,
+        images=images,
+        has_embedded_text=chars > 0,
+        text_char_count=chars,
+        needs_ocr=(kind != FileKind.PDF) or chars < MIN_EMBEDDED_CHARS,
+        status=ProcessingStatus.RENDERED,  # OCR / layout / indexing are later stages
+    )
