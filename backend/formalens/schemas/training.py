@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from enum import StrEnum
+from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, SerializerFunctionWrapHandler, model_serializer, model_validator
 
 from formalens.schemas import SCHEMA_VERSION
 from formalens.schemas.common import AnnotationSource, Domain, NormBBox, RegionType
@@ -57,6 +58,15 @@ class PageRef(BaseModel):
 class NegativeRef(PageRef):
     negative_type: NegativeType
     validation_status: ValidationStatus = ValidationStatus.UNVALIDATED
+    edit: str | None = None  # fine-grained edit name, e.g. "issue_date@day" (stress sets only)
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_edit(self, handler: SerializerFunctionWrapHandler) -> Any:
+        # Keeps manifests written before ``edit`` existed byte-identical when rebuilt.
+        data = handler(self)
+        if isinstance(data, dict) and data.get("edit") is None:
+            data.pop("edit", None)
+        return data
 
 
 class Answer(BaseModel):

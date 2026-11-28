@@ -27,9 +27,11 @@ from formalens.schemas.training import (
     Split,
     ValidationStatus,
 )
+from formalens.synth.degrade import scan_degrade
 from formalens.synth.invoices import (
     ATTRIBUTES,
     CONFLICTING,
+    EDIT_KINDS,
     IRRELEVANT,
     STILL_RELEVANT,
     TEMPLATES,
@@ -90,12 +92,32 @@ def _page_ref(pages: dict[str, tuple[InvoiceSpec, dict]], s: InvoiceSpec, attr: 
     return PageRef(document_id=s.spec_id, page_number=1, image_path=pages[s.spec_id][1]["path"], regions=regs)
 
 
-def build(out_dir: Path, n_specs: int, seed: int = 1234) -> BuildStats:
+def build(
+    out_dir: Path,
+    n_specs: int,
+    seed: int = 1234,
+    *,
+    families: tuple[str, ...] | None = None,
+    fine_edits: bool = False,
+    degrade: bool = False,
+    version: str = VERSION,
+) -> BuildStats:
+    """Build the dataset. The keyword options define stress test sets (defaults reproduce the 0.1.0 pilot exactly).
+
+    families   – restrict to these template families (e.g. ``("invoice_b",)`` = held-out test family only);
+    fine_edits – also make the finer edits in :data:`EDIT_KINDS`, and record each negative's ``edit`` name;
+    degrade    – apply :func:`scan_degrade` to every page (own seeded stream, so specs and values are unchanged).
+    """
     out_dir = Path(out_dir)
     img_dir = out_dir / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(seed)
-    tpl_ids = sorted(TEMPLATES)
+    tpl_ids = sorted(t for t in TEMPLATES if families is None or TEMPLATES[t].family in families)
+    if not tpl_ids:
+        raise ValueError(f"no templates for families {families}")
+    edits: list[tuple[str, str | None]] = [(a, None) for a in ATTRIBUTES]
+    if fine_edits:
+        edits += [(a, k) for a in ATTRIBUTES for k in EDIT_KINDS.get(a, ())]
     labels: Counter = Counter()
     splits: Counter = Counter()
     n_images = 0
@@ -109,11 +131,15 @@ def build(out_dir: Path, n_specs: int, seed: int = 1234) -> BuildStats:
             split = assign_split(spec.spec_id, tpl.family, seed)
 
             pages: dict[str, tuple[InvoiceSpec, dict]] = {}
-            for s in [spec] + [counterfactual(spec, a, srng) for a in ATTRIBUTES]:
+            for s in [spec] + [counterfactual(spec, a, srng, k) for a, k in edits]:
                 r = render(s, tpl)
+                image, boxes = r.image, r.field_boxes
+                if degrade:
+                    drng = random.Random(f"degrade:{seed}:{s.spec_id}")
+                    image, boxes = scan_degrade(image, boxes, drng)
                 rel = f"images/{s.spec_id}.png"
-                r.image.save(out_dir / rel, format="PNG")
-                pages[s.spec_id] = (s, {"path": rel, "boxes": r.field_boxes})
+                image.save(out_dir / rel, format="PNG")
+                pages[s.spec_id] = (s, {"path": rel, "boxes": boxes})
                 n_images += 1
 
             def ref(s: InvoiceSpec, attr: str) -> PageRef:
@@ -124,9 +150,10 @@ def build(out_dir: Path, n_specs: int, seed: int = 1234) -> BuildStats:
                 for vid, (v, _) in pages.items():
                     if vid == spec.spec_id:
                         continue
-                    changed = vid.rsplit("__", 1)[1]
+                    edit = vid.rsplit("__", 1)[1]
+                    changed = edit.split("@", 1)[0]
                     lab = relevance(spec, attr, v)
-                    labels[(attr, changed, lab)] += 1
+                    labels[(attr, edit, lab)] += 1
                     if lab == IRRELEVANT:
                         neg_ref = ref(v, attr)
                         negs.append(
@@ -134,6 +161,7 @@ def build(out_dir: Path, n_specs: int, seed: int = 1234) -> BuildStats:
                                 **neg_ref.model_dump(),
                                 negative_type=NEG_TYPE[changed],
                                 validation_status=_verify(spec, attr, v),
+                                edit=edit if fine_edits else None,
                             )
                         )
                     elif lab == STILL_RELEVANT:
@@ -163,7 +191,10 @@ def build(out_dir: Path, n_specs: int, seed: int = 1234) -> BuildStats:
                         modified_values={},
                         expected_relevance="positive",
                     ),
-                    provenance=f"formalens.synth.hardnegatives {VERSION} seed={seed}",
+                    provenance=f"formalens.synth.hardnegatives {version} seed={seed}"
+                    + (f" families={','.join(families)}" if families else "")
+                    + (" fine_edits" if fine_edits else "")
+                    + (" scan_degraded" if degrade else ""),
                 )
                 mf.write(rec.model_dump_json() + "\n")
                 n_records += 1
@@ -173,8 +204,11 @@ def build(out_dir: Path, n_specs: int, seed: int = 1234) -> BuildStats:
         json.dumps(
             {
                 "dataset": DATASET,
-                "version": VERSION,
+                "version": version,
                 "seed": seed,
+                "families": list(families) if families else "all",
+                "fine_edits": fine_edits,
+                "scan_degraded": degrade,
                 "specs": n_specs,
                 "images": n_images,
                 "records": n_records,

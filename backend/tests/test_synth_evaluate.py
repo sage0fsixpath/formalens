@@ -62,3 +62,20 @@ def test_paired_comparison():
     assert res["ci95"][0] > 0 and res["p_bootstrap"] < 0.05
     same = paired_comparison(a, a, n_boot=100)
     assert same["diff_b_minus_a"] == 0 and same["p_bootstrap"] == 1.0
+
+
+def test_evaluate_reports_by_edit_on_stress_set(tmp_path):
+    build(tmp_path, n_specs=2, seed=5, families=("invoice_b",), fine_edits=True)
+    recs = load_records(tmp_path / "manifest.jsonl")
+    res = evaluate(recs, tmp_path, PathOracleEmbedder())
+    assert {"issue_date@day", "issue_date@month", "total@small", "vendor@word"} <= set(res["by_edit"])
+    assert sum(v["n_pairs"] for v in res["by_edit"].values()) == res["by_type"]["all"]["n_pairs"]
+    day = [p for p in res["pairs"] if p.get("edit") == "issue_date@day"]
+    cmp = paired_comparison(res["pairs"], res["pairs"], edit="issue_date@day", n_boot=50)
+    assert cmp["n_pairs"] == len(day) > 0 and cmp["edit"] == "issue_date@day"
+
+
+def test_paired_comparison_edit_filter_ignores_rows_without_edit():
+    rows = [{"record_id": "r", "negative": "n", "group": "g", "negative_type": "t", "pos_score": 1, "neg_score": 0}]
+    with pytest.raises(ValueError):
+        paired_comparison(rows, rows, edit="x@y", n_boot=10)

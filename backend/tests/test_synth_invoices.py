@@ -9,6 +9,7 @@ from formalens.synth.hardnegatives import assign_split, build
 from formalens.synth.invoices import (
     ATTRIBUTES,
     CONFLICTING,
+    EDIT_KINDS,
     IRRELEVANT,
     STILL_RELEVANT,
     TEMPLATES,
@@ -89,3 +90,75 @@ def test_build_pilot(tmp_path):
     assert meta["records"] == 24
     with Image.open(tmp_path / recs[0].positives[0].image_path) as im:
         assert im.size == (1240, 1754)
+
+
+FINE_EDITS = [(a, k) for a, ks in EDIT_KINDS.items() for k in ks]
+
+
+@pytest.mark.parametrize(("attr", "kind"), FINE_EDITS)
+def test_fine_edits_change_one_field_slightly(attr, kind):
+    for seed in range(30):
+        rng = random.Random(seed)
+        s = random_spec(rng, "x")
+        v = counterfactual(s, attr, rng, kind)
+        a, b = s.field_text(), v.field_text()
+        assert {k for k in a if a[k] != b[k]} == {attr}
+        assert v.spec_id == f"x__{attr}@{kind}"
+        if attr == "issue_date":
+            (ya, ma, da), (yb, mb, db) = (x.split("-") for x in (a[attr], b[attr]))
+            assert ya == yb and ((ma != mb) == (kind == "month")) and ((da != db) == (kind == "day"))
+            assert abs(int(ma) - int(mb)) + abs(int(da) - int(db)) == 1
+        elif attr == "invoice_id":
+            assert a[attr][:-1] == b[attr][:-1]
+        elif attr == "total":
+            assert 0 < abs(s.total - v.total) < 1
+        elif attr == "vendor":
+            wa, wb = a[attr].split(), b[attr].split()
+            assert wa[0] == wb[0] and wa[2] == wb[2] and wa[1] != wb[1]
+
+
+def test_unknown_fine_edit_rejected():
+    s = random_spec(random.Random(0), "x")
+    with pytest.raises(ValueError):
+        counterfactual(s, "currency", random.Random(0), "digit")
+
+
+def test_scan_degrade_is_deterministic_and_keeps_boxes_on_ink():
+    import numpy as np
+
+    from formalens.synth.degrade import scan_degrade
+
+    s = random_spec(random.Random(4), "x")
+    r = render(s, TEMPLATES["inv_modern"])
+    a_img, a_boxes = scan_degrade(r.image, r.field_boxes, random.Random("k"))
+    b_img, _ = scan_degrade(r.image, r.field_boxes, random.Random("k"))
+    assert a_img.tobytes() == b_img.tobytes() and a_img.size == r.image.size
+    assert a_img.tobytes() != r.image.tobytes()
+    g = np.asarray(a_img.convert("L"))
+    H, W = g.shape
+    background = np.median(g)
+    for key in ("invoice_id", "issue_date", "total", "vendor"):
+        x0, y0, x1, y1 = a_boxes[key]
+        patch = g[int(y0 * H) : int(y1 * H) + 1, int(x0 * W) : int(x1 * W) + 1]
+        assert (patch < background - 60).sum() > 20, key
+
+
+def test_build_stress_set(tmp_path):
+    stats = build(tmp_path, n_specs=2, seed=11, families=("invoice_b",), fine_edits=True, degrade=True)
+    n_pages = 1 + len(ATTRIBUTES) + len(FINE_EDITS)
+    assert stats.images == 2 * n_pages and stats.records == 2 * len(ATTRIBUTES)
+    text = (tmp_path / "manifest.jsonl").read_text("utf-8")
+    recs = [RetrievalRecord.model_validate_json(line) for line in text.splitlines()]
+    assert {r.split for r in recs} == {Split.TEST}
+    assert {r.generation.template_family for r in recs} == {"invoice_b"}
+    date_q = next(r for r in recs if r.id.endswith("_issue_date"))
+    edits = {n.edit for n in date_q.negatives}
+    assert {"issue_date", "issue_date@month", "issue_date@day"} <= edits
+    assert all(n.validation_status == ValidationStatus.VERIFIED for r in recs for n in r.negatives)
+    meta = json.loads((tmp_path / "stats.json").read_text("utf-8"))
+    assert meta["scan_degraded"] is True and meta["families"] == ["invoice_b"]
+
+
+def test_pilot_manifest_has_no_edit_key(tmp_path):
+    build(tmp_path, n_specs=2, seed=3)
+    assert '"edit"' not in (tmp_path / "manifest.jsonl").read_text("utf-8")

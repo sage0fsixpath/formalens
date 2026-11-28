@@ -49,11 +49,20 @@ def main() -> int:
     ap.add_argument("--max-image-tokens", type=int, nargs="+", default=[0])
     ap.add_argument("--splits", nargs="*", default=[], help="restrict to splits (default: all)")
     ap.add_argument("--processor-id", default=DEFAULT_MODEL, help="processor source (use with a local adapter dir)")
+    ap.add_argument("--data", type=Path, help="existing dataset dir (e.g. a stress set); overrides --seed/--n-specs")
+    ap.add_argument("--condition", default="", help="label prefixed to result files, e.g. stress_scan")
     args = ap.parse_args()
 
-    data_dir = ROOT / "datasets" / "generated" / f"hardnegatives_{VERSION}_s{args.seed}_n{args.n_specs}"
-    if not (data_dir / "manifest.jsonl").exists():
-        build(data_dir, args.n_specs, args.seed)
+    if args.data:
+        data_dir = args.data.resolve()
+        meta = json.loads((data_dir / "stats.json").read_text("utf-8"))
+        version, args.seed, args.n_specs = meta["version"], meta["seed"], meta["specs"]
+    else:
+        version = VERSION
+        data_dir = ROOT / "datasets" / "generated" / f"hardnegatives_{VERSION}_s{args.seed}_n{args.n_specs}"
+        if not (data_dir / "manifest.jsonl").exists():
+            build(data_dir, args.n_specs, args.seed)
+    prefix = f"{args.condition}_" if args.condition else ""
     manifest_hash = hashlib.sha256((data_dir / "manifest.jsonl").read_bytes()).hexdigest()
     splits = [Split(s) for s in args.splits] or None
     records = load_records(data_dir / "manifest.jsonl", splits)
@@ -66,7 +75,8 @@ def main() -> int:
         "exp_id": args.exp_id,
         "git_commit": _git_commit(),
         "dataset": {
-            "version": VERSION,
+            "version": version,
+            "path": data_dir.relative_to(ROOT).as_posix() if data_dir.is_relative_to(ROOT) else str(data_dir),
             "seed": args.seed,
             "n_specs": args.n_specs,
             "manifest_sha256": manifest_hash,
@@ -81,9 +91,10 @@ def main() -> int:
             "platform": platform.platform(),
             "torch": torch.__version__,
         },
+        "condition": args.condition or None,
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
-    (out / "config.json").write_text(json.dumps(config, indent=2), "utf-8")
+    (out / f"{prefix}config.json").write_text(json.dumps(config, indent=2), "utf-8")
 
     summaries = {}
     for budget in args.max_image_tokens:
@@ -100,7 +111,7 @@ def main() -> int:
             res["max_image_tokens"] = budget or "processor_default"
         finally:
             emb.unload()
-        (out / f"results_tokens{budget or 'default'}.json").write_text(json.dumps(res, indent=2), "utf-8")
+        (out / f"{prefix}results_tokens{budget or 'default'}.json").write_text(json.dumps(res, indent=2), "utf-8")
         summaries[str(budget or "default")] = {k: v["pairwise_accuracy"] for k, v in res["by_type"].items()}
         print(
             json.dumps(
@@ -115,7 +126,7 @@ def main() -> int:
         "artifacts": sorted(p.name for p in out.iterdir()),
         "summary_pairwise_accuracy": summaries,
     }
-    (out / "registry_entry.json").write_text(json.dumps(entry, indent=2), "utf-8")
+    (out / f"{prefix}registry_entry.json").write_text(json.dumps(entry, indent=2), "utf-8")
     return 0
 
 

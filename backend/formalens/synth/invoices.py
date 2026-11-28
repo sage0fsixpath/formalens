@@ -117,9 +117,56 @@ def random_spec(rng: random.Random, spec_id: str) -> InvoiceSpec:
     )
 
 
-def counterfactual(spec: InvoiceSpec, attribute: str, rng: random.Random) -> InvoiceSpec:
-    """Change exactly ``attribute`` (the rendered value is guaranteed to differ)."""
+# Finer-grained edit kinds used only by the stress test set (never by the 0.1.0 training data).
+# ``kind=None`` is the original edit; its random-number use is unchanged so old datasets rebuild identically.
+EDIT_KINDS: dict[str, tuple[str, ...]] = {
+    "issue_date": ("month", "day"),  # month ±1 or day ±1, same year
+    "invoice_id": ("digit",),  # last digit only
+    "total": ("small",),  # one unit price ±0.01 on the smallest-quantity line → change < 1.00
+    "vendor": ("word",),  # second word of the name only
+}
+
+
+def edit_name(attribute: str, kind: str | None) -> str:
+    return attribute if kind is None else f"{attribute}@{kind}"
+
+
+def _subtle(spec: InvoiceSpec, attribute: str, kind: str, rng: random.Random) -> InvoiceSpec:
+    if attribute == "issue_date":
+        y, m, d = (int(x) for x in spec.issue_date.split("-"))
+        if kind == "month":
+            m = m + rng.choice([-1, 1]) if 1 < m < 12 else (2 if m == 1 else 11)
+        else:
+            d = d + rng.choice([-1, 1]) if 1 < d < 28 else (2 if d == 1 else 27)
+        return replace(spec, issue_date=f"{y}-{m:02d}-{d:02d}")
+    if attribute == "invoice_id":
+        last = spec.invoice_id[-1]
+        return replace(spec, invoice_id=spec.invoice_id[:-1] + rng.choice([c for c in "0123456789" if c != last]))
+    if attribute == "total":
+        k = min(range(len(spec.items)), key=lambda i: (spec.items[i].quantity, i))
+        it = spec.items[k]
+        step = Decimal("0.01") * rng.choice([-1, 1])
+        price = it.unit_price + step if it.unit_price + step > 0 else it.unit_price - step
+        return replace(spec, items=spec.items[:k] + (replace(it, unit_price=price),) + spec.items[k + 1 :])
+    if attribute == "vendor":
+        first, second, suffix = spec.vendor.split(" ", 2)
+        return replace(spec, vendor=f"{first} {rng.choice([w for w in _VENDOR_B if w != second])} {suffix}")
+    raise ValueError(f"{attribute}@{kind}")
+
+
+def counterfactual(spec: InvoiceSpec, attribute: str, rng: random.Random, kind: str | None = None) -> InvoiceSpec:
+    """Change exactly ``attribute`` (the rendered value is guaranteed to differ).
+
+    ``kind`` selects a finer edit from :data:`EDIT_KINDS`; the default is the original, coarser edit.
+    """
     old = spec.field_text()[attribute]
+    if kind is not None:
+        if kind not in EDIT_KINDS.get(attribute, ()):
+            raise ValueError(f"unknown edit {attribute}@{kind}")
+        new = _subtle(spec, attribute, kind, rng)
+        if new.field_text()[attribute] == old:  # pragma: no cover - every subtle edit changes the string
+            raise RuntimeError(f"could not change {attribute}@{kind}")
+        return replace(new, spec_id=f"{spec.spec_id}__{edit_name(attribute, kind)}")
     for _ in range(100):
         if attribute == "invoice_id":
             year = spec.invoice_id.split("-")[1]
