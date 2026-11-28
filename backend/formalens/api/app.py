@@ -310,6 +310,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 out.extend(Region.model_validate(r) for r in json.loads(f.read_text("utf-8")))
         return out
 
+    @app.get(f"{API}/graphs/{{document_id}}")
+    def document_graph(doc: Annotated[DocumentRecord, Depends(document)], ws: WS) -> dict:
+        """Evidence graph (node-link JSON). Inferred edges have ``explicit: false``; weights are heuristic scores."""
+        from formalens.evidence_graph.builder import build_graph, to_json
+
+        return to_json(build_graph(doc.document_id, document_regions(doc, ws)))
+
     @app.delete(f"{API}/documents/{{document_id}}", status_code=204)
     def delete_document(doc: Annotated[DocumentRecord, Depends(document)], ws: WS) -> None:
         svc.store.delete_document(ws, doc.document_id)  # removes images, text, regions, embeddings, dedup entry

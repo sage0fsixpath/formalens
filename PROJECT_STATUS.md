@@ -4,7 +4,7 @@ Last updated: 2026-11-28. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED
 Software tests do **not** imply scientific validation. **No experiments have run yet.**
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 107 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 110 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
@@ -30,7 +30,8 @@ Software tests do **not** imply scientific validation. **No experiments have run
 | QLoRA training script | IMPLEMENTED (not run) | 4-bit NF4 + released ColQwen2 adapter, explicit negatives (counterfactual / random / none), resumable checkpoints, profiling mode | must be profiled on the GPU |
 | Research review | IN PROGRESS (round 1 done) | literature review (40 works, abstract/snippet level), novelty matrix, gaps, revised hypotheses | round 2: full-text reads, licenses |
 | VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; alternative: 2B locally, 7B via remote endpoint |
-| AGR, LACEG, MAHR | NOT STARTED | | **not novel** (see research/NOVELTY_MATRIX.md); built as baselines |
+| Evidence graph (`formalens.evidence_graph`) | TESTED | NetworkX graph: contains, reading order, adjacency, caption→figure, explicit "Figure N" references (cross-page), same reporting period; provenance + explicit flag + heuristic weight; bounded expansion, personalized PageRank; `GET /api/v1/graphs/{id}` | baseline (not novel); not yet evaluated on real documents |
+| AGR, learned MAHR | NOT STARTED | | **not novel** (see research/NOVELTY_MATRIX.md); planned as baselines |
 | REST API (`formalens.api`) | TESTED | workspaces, upload (streamed size limit), documents, pages, page images, regions, jobs, history, text/visual/hybrid search, API key, rate limit, request IDs, structured errors, workspace isolation; checked live with uvicorn | sync ingestion; query/compare/extract not built; see docs/API_REFERENCE.md |
 | Database (`formalens.database`) | TESTED | SQLAlchemy: workspaces, jobs, query history (SQLite) | no migrations yet |
 | Python SDK (`formalens.client`) | TESTED | sync + async clients, typed responses, retries with backoff, structured errors | wraps only existing endpoints |

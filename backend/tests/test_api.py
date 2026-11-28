@@ -67,6 +67,8 @@ def test_upload_list_pages_regions_search_delete(client):
     assert img.status_code == 200 and img.headers["content-type"] == "image/png"
     assert client.get(f"{API}/documents/{doc}/pages/2/image?size=../x", headers=h).status_code == 422
     assert client.get(f"{API}/documents/{doc}/regions", headers=h).json()
+    graph = client.get(f"{API}/graphs/{doc}", headers=h).json()
+    assert any(n["id"] == f"doc:{doc}" for n in graph["nodes"]) and graph["edges"]
 
     res = client.post(f"{API}/search", headers=h, json={"query": "Who must approve large purchases?", "top_k": 3})
     hits = res.json()["hits"]
