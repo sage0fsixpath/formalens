@@ -34,3 +34,29 @@ Runtime: 396 s (default) and 179 s (256 tokens) for 280 pages + 240 queries; pea
 
 **Limitations.** n = 40 pairs per type for most types; one document type; synthetic pages from 2 templates; test and train
 splits pooled (no training was involved); the default visual-token count was not recorded.
+
+## EXP-0002 — pretrained ColQwen2 on the held-out template family (H2 baseline)
+
+| Field | Value |
+|---|---|
+| Date | 2026-11-28 |
+| Code | commit `6f07451` (recorded in `config.json`) |
+| Dataset | FormaLens-HardNegatives 0.1.0-pilot, seed 2026, 400 source invoices; **test split only** = template family `invoice_b`, never used in training: 200 invoices, 1,400 pages, 1,200 queries |
+| Model | `vidore/colqwen2-v1.0`, bf16, no fine-tuning, `max_num_visual_tokens=512` (mean 505 tokens per page) |
+| Status | completed; 1,109 s, peak VRAM 4.46 GB |
+
+| Negative type | pairs | pairwise accuracy | 95% CI | mean margin |
+|---|---|---|---|---|
+| all | 1,800 | **0.982** | 0.976–0.988 | — |
+| entity (vendor name) | 600 | 1.000 | 1.000–1.000 | 4.39 |
+| form value (payment terms) | 200 | 1.000 | 1.000–1.000 | 1.25 |
+| unit (currency) | 400 | 0.998 | 0.993–1.000 | 0.83 |
+| numeric value (total) | 200 | 0.990 | 0.975–1.000 | 1.09 |
+| invoice ID | 200 | 0.970 | 0.940–0.990 | 1.32 |
+| reporting period (issue year ±1) | 200 | **0.885** | 0.840–0.925 | 0.72 |
+
+**Observation.** With 200 independent invoices, the reporting-period failure seen in the pilot holds up: about 1 in 9
+period-shifted pages outranks the correct page. Every other attribute is ≥ 0.97. The date is drawn in
+the same font, size and colour as the invoice ID (0.97) and is close in size to the total (0.99), so text size alone does
+not explain it. One untested explanation: a ±1-year change alters a single digit inside a date string. Diagnosing this
+needs a controlled follow-up (for example, changing the day vs. the year, and the digit position).
