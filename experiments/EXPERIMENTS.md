@@ -149,3 +149,12 @@ and test families, and 239 query strings occur in both splits. One seed per arm.
 base and evaluated on a bf16 base. Loss saturated early in both arms with micro-batch 1. The number of comparisons
 (7 types × 3 contrasts) is not corrected for; the two headline contrasts (all, reporting period) were the ones named in
 advance after EXP-0002.
+
+## EXP-0005 / EXP-0006 — stress test and seed replication (IN PROGRESS, started 2026-11-28 19:11)
+
+Code `6ac3873`, `training/scripts/run_stress_pipeline.py`. No results yet.
+- EXP-0005: pretrained, counterfactual (seed 42) and random (seed 42) models on the stress sets
+  (`stress_0.2.0-stress_s3030_n100_{clean,scan}`, 100 new `invoice_b` invoices, original + finer edits), at 512 and 256 tokens.
+- EXP-0006: both arms retrained with training seeds 43 and 44; evaluated on the original test split and the stress sets.
+- Comparisons are written to `experiments/STRESS_comparison.json` after each stage.
+- Resume after an interruption by re-running the same command: finished stages are skipped and training resumes from checkpoints.
