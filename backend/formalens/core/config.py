@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     max_pages: int = Field(500, ge=1, le=10000)
     # Guard against decompression bombs (raster images and rendered pages).
     max_image_pixels: int = Field(80_000_000, ge=1_000_000)
+    reject_active_pdf: bool = False  # reject PDFs declaring JavaScript / launch actions / embedded files / XFA
 
     render_dpi_preview: int = Field(48, ge=24, le=150)
     render_dpi_retrieval: int = Field(110, ge=48, le=300)

@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from formalens.core.config import Settings
+from formalens.core.errors import ValidationFailed
 from formalens.core.hashing import sha256_bytes
 from formalens.ingestion.storage import DocumentStore
 from formalens.layout.heuristic import detect_regions
@@ -27,6 +28,7 @@ from formalens.schemas.document import (
     ProcessingStatus,
 )
 from formalens.security.files import check_safe_id, sanitize_filename, validate_upload
+from formalens.security.pdf_audit import audit_pdf
 
 log = logging.getLogger(__name__)
 
@@ -57,6 +59,14 @@ def ingest_bytes(
     if existing:
         return IngestResult(store.load_manifest(workspace_id, existing), duplicate=True)
 
+    metadata: dict[str, str] = {}
+    if kind == FileKind.PDF:
+        audit = audit_pdf(data)
+        metadata["active_content"] = ",".join(sorted(audit.findings)) or "none"
+        metadata["encrypted"] = str(audit.encrypted).lower()
+        if settings.reject_active_pdf and audit.has_active_content:
+            raise ValidationFailed(f"PDF declares active content: {metadata['active_content']}")
+
     document_id = uuid.uuid4().hex
     ddir = store.document_dir(workspace_id, document_id)
     ddir.mkdir(parents=True, exist_ok=False)
@@ -72,6 +82,7 @@ def ingest_bytes(
         size_bytes=len(data),
         page_count=0,
         status=ProcessingStatus.PROCESSING,
+        metadata=metadata,
     )
     store.save_manifest(record)
     try:

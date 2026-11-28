@@ -28,7 +28,15 @@ jobs:
       - name: Type check
         run: mypy backend/formalens training/scripts training/losses
       - name: Tests (mock and deterministic only; real-model tests are skipped)
-        run: pytest
+        shell: bash
+        run: |
+          set -o pipefail
+          pytest -rfE --tb=short 2>&1 | tee pytest.log || {
+            # Surface each failure as a public annotation (logs need auth to read).
+            grep -E "^(FAILED|ERROR) " pytest.log | head -20 | sed 's/^/::error::/'
+            grep -E "^E  " pytest.log | head -30 | sed 's/^/::error::/'
+            exit 1
+          }
       - name: Dependency audit
         run: |
           pip install pip-audit
