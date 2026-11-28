@@ -91,6 +91,10 @@ class RetrievalRecord(BaseModel):
     query: str = Field(min_length=1)
     positives: list[PageRef] = Field(min_length=1)
     negatives: list[NegativeRef] = Field(default_factory=list)
+    # Modified pages that still answer the query identically: never use as negatives (false-negative control).
+    also_relevant: list[PageRef] = Field(default_factory=list)
+    # Modified pages that match the query but give a different answer: excluded from training and pair evaluation.
+    conflicting: list[PageRef] = Field(default_factory=list)
     answer: Answer | None = None
     is_synthetic: bool = False
     generation: GenerationInfo | None = None
@@ -106,7 +110,7 @@ class RetrievalRecord(BaseModel):
             and self.answer.annotation_source == AnnotationSource.HUMAN_DATASET
         ):
             raise ValueError("synthetic records cannot carry human annotations")
-        pos = {(p.document_id, p.page_number) for p in self.positives}
+        pos = {(p.document_id, p.page_number) for p in [*self.positives, *self.also_relevant, *self.conflicting]}
         for n in self.negatives:
             if (n.document_id, n.page_number) in pos:
                 raise ValueError(f"page {n.document_id}#{n.page_number} is both positive and negative")

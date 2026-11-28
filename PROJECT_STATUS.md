@@ -4,8 +4,8 @@ Last updated: 2026-11-28. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED
 Software tests do **not** imply scientific validation. **No experiments have run yet.**
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 75 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
-- With `--run-real-models`: the RapidOCR test passes (real CPU model). The ColQwen2 test waits on the model download.
+- `pytest`: 96 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
 
@@ -22,10 +22,13 @@ Software tests do **not** imply scientific validation. **No experiments have run
 | Layout (`formalens.layout`) | TESTED | deterministic heading / paragraph / table-candidate regions | learned DocLayNet detector not yet evaluated; heuristic accuracy unmeasured |
 | BM25 + metrics | TESTED | BM25, Recall/Precision/HitRate@k, MRR, MAP, nDCG@k, page-level text baseline | dense text (BGE-M3) pending |
 | Multi-vector index | TESTED | exact NumPy MaxSim (equal to the loop reference), persistence, removal by document | Qdrant multivector not yet integrated |
-| ColQwen2 embedder + visual page retrieval | IMPLEMENTED | lazy load/unload, bf16 on Ampere, padding removed, per-model embedding cache | real-model test pending the download |
+| ColQwen2 embedder + visual page retrieval | TESTED (real model) | lazy load/unload, bf16 on Ampere, padding removed, per-model embedding cache; real test ranks the right page first for 2/2 queries | measured peak 4.60 GB VRAM |
+| Hybrid fusion (`formalens.fusion`) | TESTED | min–max / z-score normalisation, RRF, weighted fusion with non-negative, sum-to-one weights | learned routing not started (baseline only, not novel) |
+| FormaLens-HardNegatives generator (`formalens.synth`) | TESTED | invoices, 2 templates, 6 single-attribute counterfactuals, three-way labels (irrelevant / still_relevant / conflicting), verified negatives, field boxes, template-family hold-out | pilot only: one document type, no scan noise; see docs/DATASET_GUIDE.md |
+| Sensitivity evaluation (`formalens.synth.evaluate`) | TESTED (mock) | pairwise accuracy per attribute, document-group bootstrap CI | EXP-0001 running |
+| Retrieval losses (`training/losses`) | TESTED | masked MaxSim, InfoNCE with false-negative masking, hard-negative margin; gradient and optimisation tests | region loss not implemented |
+| QLoRA training script | IMPLEMENTED (not run) | 4-bit NF4 + released ColQwen2 adapter, explicit negatives (counterfactual / random / none), resumable checkpoints, profiling mode | must be profiled on the GPU |
 | Research review | IN PROGRESS (round 1 done) | literature review (40 works, abstract/snippet level), novelty matrix, gaps, revised hypotheses | round 2: full-text reads, licenses |
-| Datasets / FormaLens-HardNegatives | NOT STARTED | schema only | now the primary research artifact |
-| Fine-tuning (ColQwen2 QLoRA) | NOT STARTED | | needs measured VRAM first |
 | VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; alternative: 2B locally, 7B via remote endpoint |
 | AGR, LACEG, MAHR | NOT STARTED | | **not novel** (see research/NOVELTY_MATRIX.md); built as baselines |
 | API, frontend, SDK, CLI, Docker, CI | NOT STARTED | | Docker not installed |

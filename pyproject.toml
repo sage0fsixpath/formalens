@@ -42,7 +42,7 @@ where = ["backend"]
 include = ["formalens*"]
 
 [tool.pytest.ini_options]
-testpaths = ["backend/tests"]
+testpaths = ["backend/tests", "training/tests"]
 addopts = "-q"
 markers = [
   "real_model: requires downloading/running real model weights (skipped by default)",
@@ -58,10 +58,12 @@ select = ["E", "F", "I", "B", "UP", "SIM", "S"]
 ignore = ["S101"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["formalens", "pdf_factory"]
+known-first-party = ["formalens", "pdf_factory", "losses"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S", "E501"]
+"backend/formalens/synth/**" = ["S311"]  # seeded PRNG for reproducible synthetic data, not cryptography
+"training/scripts/**" = ["S603", "S607", "S311"]  # local developer scripts calling git
 
 [tool.mypy]
 python_version = "3.11"
