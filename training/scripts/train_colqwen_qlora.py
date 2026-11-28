@@ -192,7 +192,7 @@ def main() -> int:
                 "elapsed_s": round(time.time() - t0, 1),
             }
         )
-        print(json.dumps(log[-1]))
+        print(json.dumps(log[-1]), flush=True)
         if step % args.save_every == 0 or step == args.max_steps:
             from peft import get_peft_model_state_dict
 
