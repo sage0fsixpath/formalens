@@ -61,13 +61,17 @@ def evaluate(
     # Embed each distinct page once.
     page_paths = sorted({p.image_path for r in records for p in [*r.positives, *r.negatives]})
     index = MultiVectorIndex()
+    n_tokens = []
     for path in page_paths:
         with Image.open(Path(root) / path) as im:
-            index.add(path, embedder.embed_images([im.convert("RGB")])[0])
+            v = embedder.embed_images([im.convert("RGB")])[0]
+        n_tokens.append(int(v.shape[0]))
+        index.add(path, v)
     qvecs = embedder.embed_queries([r.query for r in records])
 
     pairs: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     margins: dict[str, list[float]] = defaultdict(list)
+    rows = []
     for r, q in zip(records, qvecs, strict=True):
         sc = dict(zip(index.unit_ids, index.scores(q).tolist(), strict=True))
         pos = sc[r.positives[0].image_path]
@@ -78,8 +82,25 @@ def evaluate(
             for key in (n.negative_type.value, "all"):
                 pairs[key][r.document_group_id].append(float(m > 0))
             margins[n.negative_type.value].append(m)
+            rows.append(
+                {
+                    "record_id": r.id,
+                    "group": r.document_group_id,
+                    "split": r.split.value,
+                    "negative_type": n.negative_type.value,
+                    "negative": n.image_path,
+                    "pos_score": round(pos, 5),
+                    "neg_score": round(sc[n.image_path], 5),
+                }
+            )
 
-    result: dict = {"n_records": len(records), "n_pages": len(page_paths), "model": embedder.model_id, "by_type": {}}
+    result: dict = {
+        "n_records": len(records),
+        "n_pages": len(page_paths),
+        "model": embedder.model_id,
+        "mean_page_tokens": round(float(np.mean(n_tokens)), 1) if n_tokens else None,
+        "by_type": {},
+    }
     for key, groups in sorted(pairs.items()):
         mean, lo, hi = group_bootstrap_ci(groups)
         result["by_type"][key] = {
@@ -89,7 +110,47 @@ def evaluate(
             "n_groups": len(groups),
             "mean_margin": round(float(np.mean(margins[key])), 4) if key in margins else None,
         }
+    result["pairs"] = rows
     if out_json:
         Path(out_json).parent.mkdir(parents=True, exist_ok=True)
         Path(out_json).write_text(json.dumps(result, indent=2), "utf-8")
     return result
+
+
+def paired_comparison(
+    a_pairs: list[dict], b_pairs: list[dict], negative_type: str | None = None, n_boot: int = 5000, seed: int = 0
+) -> dict:
+    """Paired difference in pairwise accuracy (B − A) on identical pairs, with a document-group bootstrap CI and a
+    two-sided bootstrap p-value (fraction of resamples whose difference has the opposite sign, ×2, capped at 1)."""
+
+    def key(p: dict) -> tuple[str, str]:
+        return (p["record_id"], p["negative"])
+
+    a = {key(p): p for p in a_pairs if negative_type in (None, p["negative_type"])}
+    b = {key(p): p for p in b_pairs if negative_type in (None, p["negative_type"])}
+    common = sorted(set(a) & set(b))
+    if not common:
+        raise ValueError("no common pairs")
+    by_group: dict[str, list[float]] = defaultdict(list)
+    for k in common:
+        da = float(a[k]["pos_score"] > a[k]["neg_score"])
+        db = float(b[k]["pos_score"] > b[k]["neg_score"])
+        by_group[a[k]["group"]].append(db - da)
+    groups = list(by_group)
+    rng = random.Random(seed)
+    diff = float(np.mean([v for g in groups for v in by_group[g]]))
+    boots = []
+    for _ in range(n_boot):
+        boots.append(float(np.mean([v for _ in groups for v in by_group[rng.choice(groups)]])))
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    opposite = sum(1 for x in boots if (x <= 0 if diff > 0 else x >= 0)) / n_boot
+    return {
+        "negative_type": negative_type or "all",
+        "n_pairs": len(common),
+        "n_groups": len(groups),
+        "acc_a": round(float(np.mean([a[k]["pos_score"] > a[k]["neg_score"] for k in common])), 4),
+        "acc_b": round(float(np.mean([b[k]["pos_score"] > b[k]["neg_score"] for k in common])), 4),
+        "diff_b_minus_a": round(diff, 4),
+        "ci95": [round(float(lo), 4), round(float(hi), 4)],
+        "p_bootstrap": round(min(1.0, 2 * opposite), 4) if diff != 0 else 1.0,
+    }

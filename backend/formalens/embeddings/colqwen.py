@@ -21,8 +21,17 @@ DEFAULT_MODEL = "vidore/colqwen2-v1.0"
 
 
 class ColQwen2Embedder:
-    def __init__(self, model_id: str = DEFAULT_MODEL, device: str | None = None, max_image_tokens: int | None = None):
+    def __init__(
+        self,
+        model_id: str = DEFAULT_MODEL,
+        device: str | None = None,
+        max_image_tokens: int | None = None,
+        processor_id: str | None = None,
+    ):
+        """``model_id`` may be a Hub id or a local PEFT adapter directory; the processor defaults to ``model_id``
+        and should point to the released checkpoint when loading a locally fine-tuned adapter."""
         self.model_id = model_id
+        self.processor_id = processor_id or model_id
         self.device = device
         self.max_image_tokens = max_image_tokens
         self._model: Any = None
@@ -46,7 +55,7 @@ class ColQwen2Embedder:
             self.model_id, torch_dtype=dtype, device_map=device, low_cpu_mem_usage=True
         ).eval()
         kwargs = {"max_num_visual_tokens": self.max_image_tokens} if self.max_image_tokens else {}
-        self._processor = ColQwen2Processor.from_pretrained(self.model_id, **kwargs)
+        self._processor = ColQwen2Processor.from_pretrained(self.processor_id, **kwargs)
 
     def unload(self) -> None:
         self._model = None

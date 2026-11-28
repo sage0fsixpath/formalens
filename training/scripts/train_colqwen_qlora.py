@@ -71,11 +71,11 @@ def main() -> int:
     ap.add_argument("--negatives", choices=["counterfactual", "random", "none"], default="counterfactual")
     ap.add_argument("--micro-batch", type=int, default=2)
     ap.add_argument("--grad-accum", type=int, default=8)
-    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--lr", type=float, default=5e-5)
     ap.add_argument("--max-steps", type=int, default=200, help="optimizer steps")
     ap.add_argument("--max-image-tokens", type=int, default=512)
     ap.add_argument("--lambda-h", type=float, default=1.0)
-    ap.add_argument("--margin", type=float, default=0.5)
+    ap.add_argument("--margin", type=float, default=0.05, help="on query-length-normalised scores")
     ap.add_argument("--temperature", type=float, default=0.02)
     ap.add_argument("--lora-r", type=int, default=32)
     ap.add_argument("--save-every", type=int, default=25)
@@ -165,7 +165,7 @@ def main() -> int:
             )
             (out["loss"] / args.grad_accum).backward()
             for k in acc:
-                acc[k] += float(out[k]) / args.grad_accum
+                acc[k] += float(out[k].detach()) / args.grad_accum
             micro += 1
             if args.profile_steps and micro >= args.profile_steps:
                 rep = {

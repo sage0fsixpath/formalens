@@ -1,0 +1,80 @@
+{
+  "n_records": 240,
+  "n_pages": 280,
+  "model": "vidore/colqwen2-v1.0",
+  "by_type": {
+    "all": {
+      "pairwise_accuracy": 0.9889,
+      "ci95": [
+        0.9778,
+        0.9972
+      ],
+      "n_pairs": 360,
+      "n_groups": 40,
+      "mean_margin": null
+    },
+    "entity_substitution": {
+      "pairwise_accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n_pairs": 120,
+      "n_groups": 40,
+      "mean_margin": 4.37
+    },
+    "form_value_change": {
+      "pairwise_accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n_pairs": 40,
+      "n_groups": 40,
+      "mean_margin": 1.1832
+    },
+    "invoice_id_change": {
+      "pairwise_accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n_pairs": 40,
+      "n_groups": 40,
+      "mean_margin": 1.5554
+    },
+    "numeric_value_change": {
+      "pairwise_accuracy": 0.95,
+      "ci95": [
+        0.875,
+        1.0
+      ],
+      "n_pairs": 40,
+      "n_groups": 40,
+      "mean_margin": 0.9501
+    },
+    "reporting_period_mismatch": {
+      "pairwise_accuracy": 0.975,
+      "ci95": [
+        0.925,
+        1.0
+      ],
+      "n_pairs": 40,
+      "n_groups": 40,
+      "mean_margin": 0.747
+    },
+    "unit_change": {
+      "pairwise_accuracy": 0.9875,
+      "ci95": [
+        0.9625,
+        1.0
+      ],
+      "n_pairs": 80,
+      "n_groups": 40,
+      "mean_margin": 0.8414
+    }
+  },
+  "seconds": 396.4,
+  "peak_vram_gb": 4.6,
+  "max_image_tokens": "processor_default"
+}

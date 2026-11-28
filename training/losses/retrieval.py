@@ -9,7 +9,7 @@ Contrastive (InfoNCE over in-batch documents plus explicit negatives)
     pages) are removed from that query's softmax.
 
 Hard-negative margin (only verified negatives)
-    L_hn = mean_{(b, n)} max(0, δ − S(q_b, d⁺_b) + S(q_b, d⁻_{b,n}))
+    L_hn = mean_{(b, n)} max(0, δ − S̄(q_b, d⁺_b) + S̄(q_b, d⁻_{b,n}))   with S̄ = S / |q| (see total_loss)
 
 Total
     L = L_ret + λ_h · L_hn
@@ -63,19 +63,24 @@ def total_loss(
     neg_owner: torch.Tensor,
     false_negative: torch.Tensor | None = None,
     lambda_h: float = 1.0,
-    margin: float = 0.2,
+    margin: float = 0.05,
     temperature: float = 0.02,
+    normalize_by_query_len: bool = True,
 ) -> dict[str, torch.Tensor]:
     """Batch of B queries with one positive each and K explicit negatives (``neg_owner[k]`` = query index).
 
     Candidates = [B positives] + [K negatives]. For query b the softmax includes all in-batch positives and all
     negatives, except entries marked in ``false_negative`` [B, B + K] (bool, True = drop).
-    Margin loss uses only each query's own negatives. Margin δ is in raw score units (not divided by τ).
+    Margin loss uses only each query's own negatives.
+    With ``normalize_by_query_len`` (default, as in colpali-engine) scores are divided by the number of valid
+    query tokens, so they lie in [−1, 1] for unit vectors; temperature and margin δ apply to these normalised scores.
     """
     B, K = q.shape[0], neg_docs.shape[0]
     docs = torch.cat([pos_docs, neg_docs], dim=0) if K else pos_docs
     dmask = torch.cat([pos_mask, neg_mask_tokens], dim=0) if K else pos_mask
     scores = maxsim(q, q_mask, docs, dmask)  # [B, B + K]
+    if normalize_by_query_len:
+        scores = scores / q_mask.sum(dim=1, keepdim=True).clamp(min=1).to(scores.dtype)
     idx = torch.arange(B, device=q.device)
     valid = torch.ones_like(scores, dtype=torch.bool)
     if false_negative is not None:

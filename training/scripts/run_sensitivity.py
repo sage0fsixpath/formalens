@@ -48,6 +48,7 @@ def main() -> int:
     ap.add_argument("--model-id", default=DEFAULT_MODEL)
     ap.add_argument("--max-image-tokens", type=int, nargs="+", default=[0])
     ap.add_argument("--splits", nargs="*", default=[], help="restrict to splits (default: all)")
+    ap.add_argument("--processor-id", default=DEFAULT_MODEL, help="processor source (use with a local adapter dir)")
     args = ap.parse_args()
 
     data_dir = ROOT / "datasets" / "generated" / f"hardnegatives_{VERSION}_s{args.seed}_n{args.n_specs}"
@@ -73,6 +74,7 @@ def main() -> int:
             "n_records": len(records),
         },
         "model_id": args.model_id,
+        "processor_id": args.processor_id,
         "max_image_tokens": args.max_image_tokens,
         "hardware": {
             "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
@@ -85,7 +87,7 @@ def main() -> int:
 
     summaries = {}
     for budget in args.max_image_tokens:
-        emb = ColQwen2Embedder(args.model_id, max_image_tokens=budget or None)
+        emb = ColQwen2Embedder(args.model_id, max_image_tokens=budget or None, processor_id=args.processor_id)
         t0 = time.time()
         try:
             if torch.cuda.is_available():

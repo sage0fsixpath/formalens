@@ -1,0 +1,50 @@
+{
+  "exp_id": "EXP-0001",
+  "git_commit": "35d72420c03b2e41a7978bbde2415557213e7669",
+  "dataset": {
+    "version": "0.1.0-pilot",
+    "seed": 1234,
+    "n_specs": 40,
+    "manifest_sha256": "fcd8f917e91b9ff9084b13dd33666d05eb48b7624de469e60049da517a6af992",
+    "splits": "all",
+    "n_records": 240
+  },
+  "model_id": "vidore/colqwen2-v1.0",
+  "max_image_tokens": [
+    0,
+    256
+  ],
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128"
+  },
+  "started_utc": "2026-11-28T07:17:29Z",
+  "finished_utc": "2026-11-28T07:27:06Z",
+  "status": "completed",
+  "artifacts": [
+    "config.json",
+    "results_tokens256.json",
+    "results_tokensdefault.json"
+  ],
+  "summary_pairwise_accuracy": {
+    "default": {
+      "all": 0.9889,
+      "entity_substitution": 1.0,
+      "form_value_change": 1.0,
+      "invoice_id_change": 1.0,
+      "numeric_value_change": 0.95,
+      "reporting_period_mismatch": 0.975,
+      "unit_change": 0.9875
+    },
+    "256": {
+      "all": 0.9611,
+      "entity_substitution": 1.0,
+      "form_value_change": 0.925,
+      "invoice_id_change": 0.975,
+      "numeric_value_change": 0.95,
+      "reporting_period_mismatch": 0.85,
+      "unit_change": 0.975
+    }
+  }
+}
