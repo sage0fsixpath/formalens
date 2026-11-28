@@ -49,3 +49,7 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# experiment run logs (large, local)
+experiments/*.log
+experiments/env/*.log

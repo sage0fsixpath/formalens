@@ -33,6 +33,12 @@ class Settings(BaseSettings):
     render_dpi_retrieval: int = Field(110, ge=48, le=300)
     render_dpi_detail: int = Field(200, ge=72, le=600)
 
+    # API
+    api_key: str | None = None  # when set, every /api/v1 request except health must send X-API-Key
+    rate_limit_per_minute: int = Field(120, ge=1)
+    visual_retrieval: bool = False  # load ColQwen2 in the API process for visual / hybrid search
+    ocr_enabled: bool = True
+
     inference_mode: InferenceMode = InferenceMode.RETRIEVAL_ONLY
     remote_inference_url: str | None = None
     remote_inference_allowed_hosts: str = "localhost,127.0.0.1"

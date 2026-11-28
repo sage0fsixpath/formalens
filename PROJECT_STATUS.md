@@ -4,7 +4,7 @@ Last updated: 2026-11-28. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED
 Software tests do **not** imply scientific validation. **No experiments have run yet.**
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 96 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 102 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
@@ -31,7 +31,9 @@ Software tests do **not** imply scientific validation. **No experiments have run
 | Research review | IN PROGRESS (round 1 done) | literature review (40 works, abstract/snippet level), novelty matrix, gaps, revised hypotheses | round 2: full-text reads, licenses |
 | VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; alternative: 2B locally, 7B via remote endpoint |
 | AGR, LACEG, MAHR | NOT STARTED | | **not novel** (see research/NOVELTY_MATRIX.md); built as baselines |
-| API, frontend, SDK, CLI, Docker, CI | NOT STARTED | | Docker not installed |
+| REST API (`formalens.api`) | TESTED | workspaces, upload (streamed size limit), documents, pages, page images, regions, jobs, history, text/visual/hybrid search, API key, rate limit, request IDs, structured errors, workspace isolation; checked live with uvicorn | sync ingestion; query/compare/extract not built; see docs/API_REFERENCE.md |
+| Database (`formalens.database`) | TESTED | SQLAlchemy: workspaces, jobs, query history (SQLite) | no migrations yet |
+| Frontend, SDK, CLI, Docker, CI | NOT STARTED | | Docker not installed |
 
 ## Research direction change (2026-11-28)
 Literature round 1 found that region-level retrieval (RegionRAG, multi-granularity frameworks), layout evidence graphs with

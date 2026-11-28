@@ -44,6 +44,7 @@ include = ["formalens*"]
 [tool.pytest.ini_options]
 testpaths = ["backend/tests", "training/tests"]
 addopts = "-q"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`:DeprecationWarning"]
 markers = [
   "real_model: requires downloading/running real model weights (skipped by default)",
 ]
