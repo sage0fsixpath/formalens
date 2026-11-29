@@ -1,0 +1,44 @@
+{
+  "exp_id": "EXP-0006/random_s44",
+  "git_commit": "9cf772dea97daf0292c4e92f37ace98bdab290f0",
+  "dataset": {
+    "version": "0.1.0-pilot",
+    "path": "datasets/generated/hardnegatives_0.1.0-pilot_s2026_n400",
+    "seed": 2026,
+    "n_specs": 400,
+    "manifest_sha256": "c02717c7c05f68c6f2865aec2450a07012efd08bdf8e55a7974d56784cdb5732",
+    "splits": [
+      "test"
+    ],
+    "n_records": 1200
+  },
+  "model_id": "G:\\formalens\\checkpoints\\EXP-0006_random_s44\\adapter",
+  "processor_id": "vidore/colqwen2-v1.0",
+  "max_image_tokens": [
+    512
+  ],
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128"
+  },
+  "condition": null,
+  "started_utc": "2026-11-29T03:49:44Z",
+  "finished_utc": "2026-11-29T04:08:01Z",
+  "status": "completed",
+  "artifacts": [
+    "config.json",
+    "results_tokens512.json"
+  ],
+  "summary_pairwise_accuracy": {
+    "512": {
+      "all": 0.9944,
+      "entity_substitution": 1.0,
+      "form_value_change": 1.0,
+      "invoice_id_change": 1.0,
+      "numeric_value_change": 1.0,
+      "reporting_period_mismatch": 0.95,
+      "unit_change": 1.0
+    }
+  }
+}

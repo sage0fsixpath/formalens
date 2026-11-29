@@ -64,7 +64,11 @@ Full records: `experiments/EXPERIMENTS.md`. All synthetic (FormaLens-HardNegativ
 | EXP-0002 | pretrained ColQwen2, held-out template family, 512 tokens | all 0.982; reporting period 0.885 |
 | EXP-0003 | QLoRA, counterfactual negatives | all 1.000 (ceiling) |
 | EXP-0004 | QLoRA, random negatives (control) | all 0.986; reporting period 0.870 |
+| EXP-0005/0006 | stress sets (finer edits, scan, 256 tokens) + training seeds 43, 44 | year-shift gain replicates; counterfactual arm is worse than random on untrained day/month edits |
 
-**H2: partially supported (synthetic, one seed).** Counterfactual − random: +0.014 overall (95% CI +0.009 to +0.019),
-+0.130 on reporting period (+0.085 to +0.175). Missing: mined-negative arm, ViDoRe no-regression check, more seeds,
-a non-saturated test set. (`experiments/env/*.json` are hardware measurements, not experiments.)
+**H2: not supported as stated; narrower finding supported (synthetic, 3 seeds).** Counterfactual negatives fix the
+edit used in training (year shift: +0.08 to +0.27 over random negatives across the original test and all four stress
+conditions). On untrained edits of the same field (day or month ±1) they are worse than random negatives
+(−0.03 to −0.30), and on scanned or 256-token pages worse than the pretrained model. Overall stress accuracy:
+counterfactual ≈ random at clean 512, lower elsewhere. Next: counterfactuals with edit diversity, tested on held-out
+edit kinds. (`experiments/env/*.json` are hardware measurements, not experiments.)

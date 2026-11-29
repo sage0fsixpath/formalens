@@ -1,0 +1,53 @@
+{
+  "exp_id": "EXP-0005/base",
+  "git_commit": "9cf772dea97daf0292c4e92f37ace98bdab290f0",
+  "dataset": {
+    "version": "0.2.0-stress",
+    "path": "datasets/generated/stress_0.2.0-stress_s3030_n100_clean",
+    "seed": 3030,
+    "n_specs": 100,
+    "manifest_sha256": "6a95fc42437b2c9bd27979def0cee08b56aa93ef37d0231be5b42076b6a8cf44",
+    "splits": "all",
+    "n_records": 600
+  },
+  "model_id": "vidore/colqwen2-v1.0",
+  "processor_id": "vidore/colqwen2-v1.0",
+  "max_image_tokens": [
+    512,
+    256
+  ],
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128"
+  },
+  "condition": "stress_clean",
+  "started_utc": "2026-11-28T13:23:16Z",
+  "finished_utc": "2026-11-28T13:46:59Z",
+  "status": "completed",
+  "artifacts": [
+    "stress_clean_config.json",
+    "stress_clean_results_tokens256.json",
+    "stress_clean_results_tokens512.json"
+  ],
+  "summary_pairwise_accuracy": {
+    "512": {
+      "all": 0.925,
+      "entity_substitution": 1.0,
+      "form_value_change": 1.0,
+      "invoice_id_change": 0.785,
+      "numeric_value_change": 0.86,
+      "reporting_period_mismatch": 0.8433,
+      "unit_change": 0.99
+    },
+    "256": {
+      "all": 0.9175,
+      "entity_substitution": 1.0,
+      "form_value_change": 0.98,
+      "invoice_id_change": 0.79,
+      "numeric_value_change": 0.9,
+      "reporting_period_mismatch": 0.7933,
+      "unit_change": 0.97
+    }
+  }
+}

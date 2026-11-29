@@ -150,11 +150,81 @@ base and evaluated on a bf16 base. Loss saturated early in both arms with micro-
 (7 types × 3 contrasts) is not corrected for; the two headline contrasts (all, reporting period) were the ones named in
 advance after EXP-0002.
 
-## EXP-0005 / EXP-0006 — stress test and seed replication (IN PROGRESS, started 2026-11-28 19:11)
+## EXP-0005 / EXP-0006 — stress test and seed replication
 
-Code `6ac3873`, `training/scripts/run_stress_pipeline.py`. No results yet.
-- EXP-0005: pretrained, counterfactual (seed 42) and random (seed 42) models on the stress sets
-  (`stress_0.2.0-stress_s3030_n100_{clean,scan}`, 100 new `invoice_b` invoices, original + finer edits), at 512 and 256 tokens.
-- EXP-0006: both arms retrained with training seeds 43 and 44; evaluated on the original test split and the stress sets.
-- Comparisons are written to `experiments/STRESS_comparison.json` after each stage.
-- Resume after an interruption by re-running the same command: finished stages are skipped and training resumes from checkpoints.
+| Field | Value |
+|---|---|
+| Dates | 2026-11-28 19:11 to 2026-11-29 10:58 |
+| Code | commit `6ac3873` (`training/scripts/run_stress_pipeline.py`); summary by `training/scripts/summarise_stress.py` |
+| Stress sets | `stress_0.2.0-stress_s3030_n100_{clean,scan}`: 100 **new** invoices (data seed 3030) from the held-out family `invoice_b`, never used in training. Per invoice: the original six edits plus five finer edits **never used in training**: date day ±1, date month ±1 (same year), last invoice-ID digit, total change < 1.00, one vendor word. 1,200 pages, 600 queries, 1,600 verified pairs per condition. `scan` = the same pages with skew, paper tint, lower contrast, ~80 dpi resampling, blur, noise and JPEG q30–45 (values stay legible to a person) |
+| Conditions | {clean, scan} × {512, 256} visual tokens. All adapters were trained at 512 tokens on clean pages |
+| Models | pretrained; counterfactual-negative QLoRA, training seeds 42 (= EXP-0003), 43, 44; random-negative QLoRA, seeds 42 (= EXP-0004), 43, 44. Same data (seed 2026 train split) and hyper-parameters as EXP-0003 |
+| Statistics | per pair, correctness averaged over the 3 seeds of an arm; paired difference bootstrapped over document groups (5,000 resamples). The per-seed range is the min–max of single-seed differences. Full numbers: `experiments/STRESS_summary.json`; single-seed contrasts: `experiments/STRESS_comparison.json` |
+| Status | completed |
+
+### Original test split (EXP-0002 protocol), 3 training seeds per arm
+
+| Negative type | pretrained | random (seeds 42/43/44) | counterfactual (42/43/44) | cf − random (95% CI) | per-seed range |
+|---|---|---|---|---|---|
+| all | 0.982 | 0.991 (0.986 / 0.993 / 0.994) | 1.000 (1.000 / 1.000 / 1.000) | +0.009 (+0.006 to +0.012) | +0.006 to +0.014 |
+| reporting period (year ±1) | 0.885 | 0.920 (0.870 / 0.940 / 0.950) | 1.000 (all seeds) | +0.080 (+0.052 to +0.110) | +0.050 to +0.130 |
+| every other type | 0.97–1.00 | 1.000 | 1.000 | 0 | 0 |
+
+The EXP-0003 result replicates across training seeds. The random-arm seed 42 (EXP-0004) was the weakest of three on
+reporting period, so the single-seed gap (+0.130) overstated the seed-averaged one (+0.080).
+
+### Stress sets: accuracy of the seed-averaged arms
+
+| Edit (trained on?) | clean 512: base / rnd / cf | scan 512: base / rnd / cf | clean 256: base / rnd / cf | scan 256: base / rnd / cf |
+|---|---|---|---|---|
+| all | 0.925 / 0.984 / 0.985 | 0.913 / 0.971 / 0.962 | 0.917 / 0.968 / 0.946 | 0.890 / 0.936 / 0.926 |
+| date, year ±1 (yes) | 0.860 / 0.873 / **1.000** | 0.650 / 0.760 / **1.000** | 0.760 / 0.803 / **0.957** | 0.700 / 0.680 / **0.953** |
+| date, day ±1 (no) | 0.790 / **0.997** / 0.957 | 0.820 / **0.997** / 0.770 | 0.720 / **0.997** / 0.730 | 0.840 / **0.977** / 0.677 |
+| date, month ±1 (no) | 0.880 / **0.997** / 0.963 | 0.880 / **0.993** / 0.813 | 0.900 / **0.970** / 0.710 | 0.850 / **0.890** / 0.667 |
+| invoice ID, last digit (no) | 0.620 / 0.890 / 0.847 | 0.670 / 0.867 / 0.853 | 0.610 / 0.780 / 0.780 | 0.620 / 0.703 / 0.693 |
+| total, change < 1.00 (no) | 0.720 / 0.987 / 0.993 | 0.740 / 0.943 / 0.963 | 0.830 / 0.967 / 0.987 | 0.680 / 0.907 / 0.873 |
+| other original edits: invoice ID, total, currency, terms, vendor (yes) | 0.95–1.00 / 1.00 / 1.00 | 0.95–1.00 / 1.00 / 0.99–1.00 | 0.97–1.00 / 0.99–1.00 / 0.98–1.00 | 0.88–1.00 / 0.97–1.00 / 0.99–1.00 |
+| vendor, one word (no) | 1.000 / 1.000 / 1.000 | 1.000 / 0.996 / 1.000 | 1.000 / 0.999 / 1.000 | 0.990 / 0.976 / 0.993 |
+
+### Key paired contrasts (seed-averaged; 95% CI)
+
+| Contrast | clean 512 | scan 512 | clean 256 | scan 256 |
+|---|---|---|---|---|
+| cf − random, year ±1 | +0.127 (+0.083, +0.173) | +0.240 (+0.170, +0.313) | +0.153 (+0.090, +0.217) | +0.273 (+0.193, +0.357) |
+| cf − random, day ±1 | −0.040 (−0.070, −0.017) | −0.227 (−0.290, −0.163) | −0.267 (−0.343, −0.197) | −0.300 (−0.377, −0.223) |
+| cf − random, month ±1 | −0.033 (−0.063, −0.007) | −0.180 (−0.250, −0.113) | −0.260 (−0.347, −0.177) | −0.223 (−0.300, −0.150) |
+| cf − pretrained, day ±1 | +0.167 (+0.093, +0.250) | −0.050 (−0.150, +0.053) | +0.010 (−0.097, +0.123) | **−0.163 (−0.240, −0.083)** |
+| cf − pretrained, month ±1 | +0.083 (+0.017, +0.157) | −0.067 (−0.163, +0.037) | **−0.190 (−0.280, −0.100)** | **−0.183 (−0.267, −0.100)** |
+| cf − random, all | +0.001 (−0.004, +0.005) | −0.009 (−0.018, −0.000) | −0.022 (−0.031, −0.013) | −0.010 (−0.020, +0.001) |
+
+**Findings.**
+1. **The counterfactual effect is edit-specific.** Training with year-shifted negatives makes year shifts almost
+   perfectly separable in every condition and seed, including scanned pages and 256 tokens, where the random arm
+   stays at 0.68–0.87.
+2. **It transfers negatively to other edits of the same field.** For day and month changes, which were never used
+   as negatives, the counterfactual arm is below the random arm in all four conditions. Under scan or 256 tokens,
+   it is even below the *pretrained* model (for example month ±1 at clean 256: 0.710 vs 0.900; day ±1 at scan 256:
+   0.677 vs 0.840). Random-negative fine-tuning instead makes day and month changes almost perfectly separable.
+   A plausible (untested) explanation: the only date negatives in training differ in the year digits, so the
+   adapter learns to weight the year more and the rest of the date string less.
+3. **Most other gains come from generic fine-tuning.** Small total changes, ID-digit changes and currency improve
+   by similar amounts in both arms (for example total < 1.00 at clean 512: +0.27 for both). On these, cf − random
+   is within ±0.04 and mostly not significant.
+4. **Overall, counterfactual negatives do not beat random negatives on the stress sets.** The difference is about
+   zero at clean 512 and negative at 256 tokens (−0.022) and on scanned pages at 512 (−0.009).
+5. **Scan degradation and fewer tokens hurt every model**, but the fine-tuned models stay above the pretrained one
+   overall (+0.03 to +0.06).
+
+**Consequence for H2.** On the edit seen in training, counterfactual negatives help robustly, across 3 seeds, an
+unseen template, scanned pages and fewer tokens. As a way to make a retriever sensitive to *the attribute* (the
+date), single-edit counterfactuals fail: they help the trained edit and harm untrained edits of the same field,
+while random negatives do not cause this harm. H2 is therefore **not supported as stated** (an attribute-level
+claim) and is replaced by a narrower, supported finding plus a negative result. The obvious next test is
+counterfactuals with **edit diversity** (several edit kinds per attribute, possibly mixed with random negatives),
+evaluated on edit kinds held out from training.
+
+**Threats to validity.** One synthetic generator and one document type. The finer edit kinds were designed after
+EXP-0003 (but before any stress result was seen). 11 edit labels × 4 conditions × 3 contrasts are not
+multiplicity-corrected; the day/month harm is consistent in direction across all four conditions, and in all
+per-seed differences except one (day ±1 at clean 512, seed range −0.07 to +0.01). Training ran at 512 tokens on
+clean pages only. Adapters were trained on a 4-bit base and evaluated on a bf16 base. No real documents were used.

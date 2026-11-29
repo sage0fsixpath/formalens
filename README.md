@@ -41,8 +41,12 @@ invoice template, 512 visual tokens:
 | fine-tuned, random negatives | 0.986 | 0.870 |
 | fine-tuned, counterfactual negatives | **1.000** | **1.000** |
 
-Counterfactual − random, paired group bootstrap: +0.130 on reporting period (95% CI +0.085 to +0.175). One seed, one
-synthetic generator, and the test set is now saturated, so this is preliminary evidence, not a general result.
+This gain replicates over 3 training seeds (+0.080 over random negatives, 95% CI +0.052 to +0.110). However, a
+harder stress set (EXP-0005/0006: new invoices, finer edits never used in training, scanned pages, 256 tokens)
+shows the effect is **edit-specific**. Year shifts stay almost perfectly separable, but day and month changes
+become *harder* than with random negatives (for example 0.68 vs 0.98 on day ±1 for scanned pages at 256 tokens).
+Overall, counterfactual negatives do not beat random negatives there. See
+[experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md#exp-0005--exp-0006--stress-test-and-seed-replication).
 
 ## What works now (tested)
 - **Ingestion:** signature-checked PDF/PNG/JPEG/TIFF intake with size, page and pixel limits; PDF active-content audit;

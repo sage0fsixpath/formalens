@@ -1,0 +1,6965 @@
+{
+ "stress": {
+  "clean_512": {
+   "42": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.925,
+      "acc_b": 0.9775,
+      "diff_b_minus_a": 0.0525,
+      "ci95": [
+       0.0406,
+       0.0644
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.025
+      ],
+      "p_bootstrap": 0.2496
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0116
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.75,
+      "diff_b_minus_a": 0.13,
+      "ci95": [
+       0.02,
+       0.23
+      ],
+      "p_bootstrap": 0.0268
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.14,
+      "ci95": [
+       0.08,
+       0.21
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.79,
+      "acc_b": 0.93,
+      "diff_b_minus_a": 0.14,
+      "ci95": [
+       0.06,
+       0.23
+      ],
+      "p_bootstrap": 0.0024
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.01,
+       0.16
+      ],
+      "p_bootstrap": 0.0492
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.28,
+      "ci95": [
+       0.19,
+       0.37
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.925,
+      "acc_b": 0.9762,
+      "diff_b_minus_a": 0.0512,
+      "ci95": [
+       0.0381,
+       0.065
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.025
+      ],
+      "p_bootstrap": 0.2496
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0116
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.87,
+      "diff_b_minus_a": 0.25,
+      "ci95": [
+       0.15,
+       0.35
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 0.76,
+      "diff_b_minus_a": -0.1,
+      "ci95": [
+       -0.1902,
+       -0.01
+      ],
+      "p_bootstrap": 0.0468
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.79,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.21,
+      "ci95": [
+       0.13,
+       0.29
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.12,
+      "ci95": [
+       0.06,
+       0.19
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.27,
+      "ci95": [
+       0.18,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9762,
+      "acc_b": 0.9775,
+      "diff_b_minus_a": 0.0013,
+      "ci95": [
+       -0.0069,
+       0.0094
+      ],
+      "p_bootstrap": 0.8256
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.87,
+      "acc_b": 0.75,
+      "diff_b_minus_a": -0.12,
+      "ci95": [
+       -0.21,
+       -0.03
+      ],
+      "p_bootstrap": 0.0084
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.76,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.24,
+      "ci95": [
+       0.16,
+       0.33
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.93,
+      "diff_b_minus_a": -0.07,
+      "ci95": [
+       -0.12,
+       -0.02
+      ],
+      "p_bootstrap": 0.0028
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.96,
+      "diff_b_minus_a": -0.04,
+      "ci95": [
+       -0.08,
+       -0.01
+      ],
+      "p_bootstrap": 0.0384
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7488
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   },
+   "43": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.925,
+      "acc_b": 0.9888,
+      "diff_b_minus_a": 0.0638,
+      "ci95": [
+       0.0506,
+       0.0769
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.025
+      ],
+      "p_bootstrap": 0.2496
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0116
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.32,
+      "ci95": [
+       0.21,
+       0.42
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.14,
+      "ci95": [
+       0.08,
+       0.21
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.79,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.15,
+      "ci95": [
+       0.06,
+       0.24
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.95,
+      "diff_b_minus_a": 0.07,
+      "ci95": [
+       -0.01,
+       0.15
+      ],
+      "p_bootstrap": 0.098
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.27,
+      "ci95": [
+       0.18,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.925,
+      "acc_b": 0.9862,
+      "diff_b_minus_a": 0.0612,
+      "ci95": [
+       0.0494,
+       0.0744
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.025
+      ],
+      "p_bootstrap": 0.2496
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0116
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.86,
+      "diff_b_minus_a": 0.24,
+      "ci95": [
+       0.15,
+       0.34
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.01,
+       0.1502
+      ],
+      "p_bootstrap": 0.0348
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.79,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.21,
+      "ci95": [
+       0.13,
+       0.29
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.12,
+      "ci95": [
+       0.06,
+       0.19
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.26,
+      "ci95": [
+       0.1798,
+       0.35
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9862,
+      "acc_b": 0.9888,
+      "diff_b_minus_a": 0.0025,
+      "ci95": [
+       -0.0044,
+       0.0094
+      ],
+      "p_bootstrap": 0.53
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.01,
+       0.15
+      ],
+      "p_bootstrap": 0.0404
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       0.02,
+       0.11
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.94,
+      "diff_b_minus_a": -0.06,
+      "ci95": [
+       -0.11,
+       -0.02
+      ],
+      "p_bootstrap": 0.0048
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.95,
+      "diff_b_minus_a": -0.05,
+      "ci95": [
+       -0.1,
+       -0.01
+      ],
+      "p_bootstrap": 0.0164
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       -0.02,
+       0.05
+      ],
+      "p_bootstrap": 0.7964
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   },
+   "44": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.925,
+      "acc_b": 0.9888,
+      "diff_b_minus_a": 0.0638,
+      "ci95": [
+       0.0512,
+       0.0769
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.025
+      ],
+      "p_bootstrap": 0.2496
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0116
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.85,
+      "diff_b_minus_a": 0.23,
+      "ci95": [
+       0.12,
+       0.33
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.14,
+      "ci95": [
+       0.08,
+       0.21
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.79,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.21,
+      "ci95": [
+       0.13,
+       0.29
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.1,
+      "ci95": [
+       0.03,
+       0.17
+      ],
+      "p_bootstrap": 0.0068
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.27,
+      "ci95": [
+       0.18,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.925,
+      "acc_b": 0.9894,
+      "diff_b_minus_a": 0.0644,
+      "ci95": [
+       0.0512,
+       0.0769
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.025
+      ],
+      "p_bootstrap": 0.2496
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0116
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.32,
+      "ci95": [
+       0.22,
+       0.42
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 0.92,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       -0.02,
+       0.14
+      ],
+      "p_bootstrap": 0.164
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.79,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.2,
+      "ci95": [
+       0.12,
+       0.28
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.11,
+      "ci95": [
+       0.05,
+       0.18
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.27,
+      "ci95": [
+       0.18,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9894,
+      "acc_b": 0.9888,
+      "diff_b_minus_a": -0.0006,
+      "ci95": [
+       -0.0063,
+       0.0056
+      ],
+      "p_bootstrap": 0.9372
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 0.85,
+      "diff_b_minus_a": -0.09,
+      "ci95": [
+       -0.16,
+       -0.02
+      ],
+      "p_bootstrap": 0.0088
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.03,
+       0.14
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7188
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.98,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.04,
+       0.02
+      ],
+      "p_bootstrap": 0.7952
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   }
+  },
+  "scan_512": {
+   "42": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9131,
+      "acc_b": 0.9494,
+      "diff_b_minus_a": 0.0362,
+      "ci95": [
+       0.0169,
+       0.0563
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0108
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.77,
+      "diff_b_minus_a": 0.1,
+      "ci95": [
+       -0.02,
+       0.21
+      ],
+      "p_bootstrap": 0.1164
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.65,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.35,
+      "ci95": [
+       0.26,
+       0.44
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.82,
+      "acc_b": 0.65,
+      "diff_b_minus_a": -0.17,
+      "ci95": [
+       -0.29,
+       -0.04
+      ],
+      "p_bootstrap": 0.01
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.8,
+      "diff_b_minus_a": -0.08,
+      "ci95": [
+       -0.19,
+       0.03
+      ],
+      "p_bootstrap": 0.1836
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7264
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1064
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.74,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.23,
+      "ci95": [
+       0.14,
+       0.32
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9131,
+      "acc_b": 0.9675,
+      "diff_b_minus_a": 0.0544,
+      "ci95": [
+       0.0394,
+       0.0694
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0108
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.86,
+      "diff_b_minus_a": 0.19,
+      "ci95": [
+       0.09,
+       0.29
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.65,
+      "acc_b": 0.69,
+      "diff_b_minus_a": 0.04,
+      "ci95": [
+       -0.09,
+       0.17
+      ],
+      "p_bootstrap": 0.6172
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.82,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.18,
+      "ci95": [
+       0.11,
+       0.26
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.11,
+      "ci95": [
+       0.05,
+       0.18
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7264
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1064
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.74,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.2,
+      "ci95": [
+       0.11,
+       0.29
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9675,
+      "acc_b": 0.9494,
+      "diff_b_minus_a": -0.0181,
+      "ci95": [
+       -0.0294,
+       -0.0063
+      ],
+      "p_bootstrap": 0.0032
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.86,
+      "acc_b": 0.77,
+      "diff_b_minus_a": -0.09,
+      "ci95": [
+       -0.17,
+       -0.01
+      ],
+      "p_bootstrap": 0.0404
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.69,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.31,
+      "ci95": [
+       0.22,
+       0.41
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.65,
+      "diff_b_minus_a": -0.35,
+      "ci95": [
+       -0.45,
+       -0.26
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.8,
+      "diff_b_minus_a": -0.19,
+      "ci95": [
+       -0.27,
+       -0.11
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       -0.01,
+       0.08
+      ],
+      "p_bootstrap": 0.2428
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   },
+   "43": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9131,
+      "acc_b": 0.9625,
+      "diff_b_minus_a": 0.0494,
+      "ci95": [
+       0.0319,
+       0.0675
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0108
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.95,
+      "diff_b_minus_a": 0.28,
+      "ci95": [
+       0.18,
+       0.38
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.65,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.35,
+      "ci95": [
+       0.26,
+       0.44
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.82,
+      "acc_b": 0.72,
+      "diff_b_minus_a": -0.1,
+      "ci95": [
+       -0.22,
+       0.02
+      ],
+      "p_bootstrap": 0.1284
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.78,
+      "diff_b_minus_a": -0.1,
+      "ci95": [
+       -0.21,
+       0.01
+      ],
+      "p_bootstrap": 0.0932
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7264
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       -0.02,
+       0.06
+      ],
+      "p_bootstrap": 0.4496
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.74,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.22,
+      "ci95": [
+       0.13,
+       0.31
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9131,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.0569,
+      "ci95": [
+       0.0425,
+       0.0719
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.995,
+      "diff_b_minus_a": 0.025,
+      "ci95": [
+       0.0,
+       0.05
+      ],
+      "p_bootstrap": 0.0724
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.04,
+      "ci95": [
+       0.01,
+       0.08
+      ],
+      "p_bootstrap": 0.0332
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.83,
+      "diff_b_minus_a": 0.16,
+      "ci95": [
+       0.05,
+       0.27
+      ],
+      "p_bootstrap": 0.004
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.65,
+      "acc_b": 0.81,
+      "diff_b_minus_a": 0.16,
+      "ci95": [
+       0.05,
+       0.27
+      ],
+      "p_bootstrap": 0.0064
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.82,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.17,
+      "ci95": [
+       0.09,
+       0.25
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.11,
+      "ci95": [
+       0.05,
+       0.18
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7264
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1064
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.74,
+      "acc_b": 0.92,
+      "diff_b_minus_a": 0.18,
+      "ci95": [
+       0.08,
+       0.28
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.9625,
+      "diff_b_minus_a": -0.0075,
+      "ci95": [
+       -0.0206,
+       0.0056
+      ],
+      "p_bootstrap": 0.2796
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.995,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.005,
+      "ci95": [
+       0.0,
+       0.015
+      ],
+      "p_bootstrap": 0.7504
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7508
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.95,
+      "diff_b_minus_a": 0.12,
+      "ci95": [
+       0.05,
+       0.19
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.81,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.19,
+      "ci95": [
+       0.12,
+       0.27
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.72,
+      "diff_b_minus_a": -0.27,
+      "ci95": [
+       -0.36,
+       -0.18
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.78,
+      "diff_b_minus_a": -0.21,
+      "ci95": [
+       -0.3,
+       -0.13
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.99,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.714
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.04,
+      "ci95": [
+       -0.02,
+       0.1
+      ],
+      "p_bootstrap": 0.2648
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   },
+   "44": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9131,
+      "acc_b": 0.9744,
+      "diff_b_minus_a": 0.0612,
+      "ci95": [
+       0.0456,
+       0.0775
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0108
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.84,
+      "diff_b_minus_a": 0.17,
+      "ci95": [
+       0.08,
+       0.26
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.65,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.35,
+      "ci95": [
+       0.26,
+       0.44
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.82,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.12,
+      "ci95": [
+       0.04,
+       0.2
+      ],
+      "p_bootstrap": 0.004
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.86,
+      "diff_b_minus_a": -0.02,
+      "ci95": [
+       -0.12,
+       0.08
+      ],
+      "p_bootstrap": 0.7796
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7264
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       -0.02,
+       0.06
+      ],
+      "p_bootstrap": 0.4496
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.74,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.22,
+      "ci95": [
+       0.13,
+       0.31
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9131,
+      "acc_b": 0.9762,
+      "diff_b_minus_a": 0.0631,
+      "ci95": [
+       0.0494,
+       0.0769
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0108
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.91,
+      "diff_b_minus_a": 0.24,
+      "ci95": [
+       0.14,
+       0.34
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.65,
+      "acc_b": 0.78,
+      "diff_b_minus_a": 0.13,
+      "ci95": [
+       0.0,
+       0.25
+      ],
+      "p_bootstrap": 0.0504
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.82,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.18,
+      "ci95": [
+       0.11,
+       0.26
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.12,
+      "ci95": [
+       0.06,
+       0.19
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7264
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1064
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.74,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.23,
+      "ci95": [
+       0.14,
+       0.32
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.9867,
+      "diff_b_minus_a": -0.0133,
+      "ci95": [
+       -0.0267,
+       -0.0033
+      ],
+      "p_bootstrap": 0.0328
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9762,
+      "acc_b": 0.9744,
+      "diff_b_minus_a": -0.0019,
+      "ci95": [
+       -0.0106,
+       0.0069
+      ],
+      "p_bootstrap": 0.7352
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.91,
+      "acc_b": 0.84,
+      "diff_b_minus_a": -0.07,
+      "ci95": [
+       -0.13,
+       -0.02
+      ],
+      "p_bootstrap": 0.0204
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.78,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.22,
+      "ci95": [
+       0.14,
+       0.31
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.94,
+      "diff_b_minus_a": -0.06,
+      "ci95": [
+       -0.11,
+       -0.02
+      ],
+      "p_bootstrap": 0.0032
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.86,
+      "diff_b_minus_a": -0.14,
+      "ci95": [
+       -0.21,
+       -0.07
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.99,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.714
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.96,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.7424
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9867,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0133,
+      "ci95": [
+       0.0033,
+       0.0267
+      ],
+      "p_bootstrap": 0.0328
+     }
+    ]
+   }
+  },
+  "clean_256": {
+   "42": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9175,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.0225,
+      "ci95": [
+       0.0094,
+       0.0356
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0032
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.0988
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.61,
+      "acc_b": 0.69,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       -0.01,
+       0.17
+      ],
+      "p_bootstrap": 0.1028
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.76,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.21,
+      "ci95": [
+       0.13,
+       0.29
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.67,
+      "diff_b_minus_a": -0.05,
+      "ci95": [
+       -0.17,
+       0.07
+      ],
+      "p_bootstrap": 0.466
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.9,
+      "acc_b": 0.75,
+      "diff_b_minus_a": -0.15,
+      "ci95": [
+       -0.25,
+       -0.05
+      ],
+      "p_bootstrap": 0.0036
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       -0.03,
+       0.03
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1048
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.15,
+      "ci95": [
+       0.07,
+       0.23
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9175,
+      "acc_b": 0.9631,
+      "diff_b_minus_a": 0.0456,
+      "ci95": [
+       0.0338,
+       0.0575
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0032
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.0988
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.61,
+      "acc_b": 0.72,
+      "diff_b_minus_a": 0.11,
+      "ci95": [
+       0.02,
+       0.2
+      ],
+      "p_bootstrap": 0.024
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.76,
+      "acc_b": 0.77,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       -0.1,
+       0.11
+      ],
+      "p_bootstrap": 0.9432
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.28,
+      "ci95": [
+       0.19,
+       0.37
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.9,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.07,
+      "ci95": [
+       0.01,
+       0.13
+      ],
+      "p_bootstrap": 0.04
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7468
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1048
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.13,
+      "ci95": [
+       0.06,
+       0.21
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9631,
+      "acc_b": 0.94,
+      "diff_b_minus_a": -0.0231,
+      "ci95": [
+       -0.0344,
+       -0.0119
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.69,
+      "diff_b_minus_a": -0.03,
+      "ci95": [
+       -0.12,
+       0.05
+      ],
+      "p_bootstrap": 0.5616
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.77,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.2,
+      "ci95": [
+       0.12,
+       0.29
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.67,
+      "diff_b_minus_a": -0.33,
+      "ci95": [
+       -0.42,
+       -0.23
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.75,
+      "diff_b_minus_a": -0.22,
+      "ci95": [
+       -0.31,
+       -0.13
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.98,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.73
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.96,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       -0.03,
+       0.07
+      ],
+      "p_bootstrap": 0.5456
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   },
+   "43": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9175,
+      "acc_b": 0.9469,
+      "diff_b_minus_a": 0.0294,
+      "ci95": [
+       0.0144,
+       0.0444
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0032
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       -0.02,
+       0.06
+      ],
+      "p_bootstrap": 0.4692
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.61,
+      "acc_b": 0.84,
+      "diff_b_minus_a": 0.23,
+      "ci95": [
+       0.14,
+       0.33
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.76,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.21,
+      "ci95": [
+       0.12,
+       0.3
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.7,
+      "diff_b_minus_a": -0.02,
+      "ci95": [
+       -0.13,
+       0.09
+      ],
+      "p_bootstrap": 0.8044
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.9,
+      "acc_b": 0.69,
+      "diff_b_minus_a": -0.21,
+      "ci95": [
+       -0.31,
+       -0.11
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.97,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.05,
+       0.02
+      ],
+      "p_bootstrap": 0.7804
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1048
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.16,
+      "ci95": [
+       0.08,
+       0.24
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9175,
+      "acc_b": 0.9663,
+      "diff_b_minus_a": 0.0488,
+      "ci95": [
+       0.0362,
+       0.0612
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       0.0,
+       0.045
+      ],
+      "p_bootstrap": 0.1316
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       -0.03,
+       0.05
+      ],
+      "p_bootstrap": 0.8084
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.61,
+      "acc_b": 0.78,
+      "diff_b_minus_a": 0.17,
+      "ci95": [
+       0.09,
+       0.26
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.76,
+      "acc_b": 0.81,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       -0.04,
+       0.14
+      ],
+      "p_bootstrap": 0.3464
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.27,
+      "ci95": [
+       0.18,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.9,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.02,
+       0.14
+      ],
+      "p_bootstrap": 0.006
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7468
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1048
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.95,
+      "diff_b_minus_a": 0.12,
+      "ci95": [
+       0.05,
+       0.2
+      ],
+      "p_bootstrap": 0.0016
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9663,
+      "acc_b": 0.9469,
+      "diff_b_minus_a": -0.0194,
+      "ci95": [
+       -0.0319,
+       -0.0069
+      ],
+      "p_bootstrap": 0.002
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.025
+      ],
+      "p_bootstrap": 0.2652
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       -0.02,
+       0.04
+      ],
+      "p_bootstrap": 0.8264
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.78,
+      "acc_b": 0.84,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       -0.01,
+       0.13
+      ],
+      "p_bootstrap": 0.1424
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.81,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.16,
+      "ci95": [
+       0.08,
+       0.24
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.7,
+      "diff_b_minus_a": -0.29,
+      "ci95": [
+       -0.39,
+       -0.2
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.69,
+      "diff_b_minus_a": -0.29,
+      "ci95": [
+       -0.38,
+       -0.2
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.97,
+      "diff_b_minus_a": -0.02,
+      "ci95": [
+       -0.05,
+       0.0
+      ],
+      "p_bootstrap": 0.266
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.95,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.04,
+      "ci95": [
+       0.0,
+       0.09
+      ],
+      "p_bootstrap": 0.122
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   },
+   "44": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9175,
+      "acc_b": 0.9513,
+      "diff_b_minus_a": 0.0338,
+      "ci95": [
+       0.0194,
+       0.0481
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0032
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       -0.02,
+       0.06
+      ],
+      "p_bootstrap": 0.4692
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.61,
+      "acc_b": 0.81,
+      "diff_b_minus_a": 0.2,
+      "ci95": [
+       0.12,
+       0.28
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.76,
+      "acc_b": 0.93,
+      "diff_b_minus_a": 0.17,
+      "ci95": [
+       0.08,
+       0.26
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 0.82,
+      "diff_b_minus_a": 0.1,
+      "ci95": [
+       -0.03,
+       0.22
+      ],
+      "p_bootstrap": 0.128
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.9,
+      "acc_b": 0.69,
+      "diff_b_minus_a": -0.21,
+      "ci95": [
+       -0.31,
+       -0.11
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7468
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1048
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.16,
+      "ci95": [
+       0.08,
+       0.24
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9175,
+      "acc_b": 0.9744,
+      "diff_b_minus_a": 0.0569,
+      "ci95": [
+       0.0444,
+       0.0694
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.995,
+      "diff_b_minus_a": 0.025,
+      "ci95": [
+       0.0,
+       0.05
+      ],
+      "p_bootstrap": 0.0624
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.0988
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.61,
+      "acc_b": 0.84,
+      "diff_b_minus_a": 0.23,
+      "ci95": [
+       0.13,
+       0.33
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.76,
+      "acc_b": 0.83,
+      "diff_b_minus_a": 0.07,
+      "ci95": [
+       -0.02,
+       0.16
+      ],
+      "p_bootstrap": 0.1816
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.72,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.28,
+      "ci95": [
+       0.19,
+       0.37
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.9,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       -0.01,
+       0.13
+      ],
+      "p_bootstrap": 0.11
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7468
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.1048
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.16,
+      "ci95": [
+       0.08,
+       0.24
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.9967,
+      "diff_b_minus_a": -0.0033,
+      "ci95": [
+       -0.01,
+       0.0
+      ],
+      "p_bootstrap": 0.7128
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9744,
+      "acc_b": 0.9513,
+      "diff_b_minus_a": -0.0231,
+      "ci95": [
+       -0.0331,
+       -0.0138
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.995,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.005,
+      "ci95": [
+       0.0,
+       0.015
+      ],
+      "p_bootstrap": 0.712
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.99,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.7192
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.84,
+      "acc_b": 0.81,
+      "diff_b_minus_a": -0.03,
+      "ci95": [
+       -0.1,
+       0.04
+      ],
+      "p_bootstrap": 0.4872
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.83,
+      "acc_b": 0.93,
+      "diff_b_minus_a": 0.1,
+      "ci95": [
+       0.03,
+       0.18
+      ],
+      "p_bootstrap": 0.0128
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.82,
+      "diff_b_minus_a": -0.18,
+      "ci95": [
+       -0.26,
+       -0.11
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.96,
+      "acc_b": 0.69,
+      "diff_b_minus_a": -0.27,
+      "ci95": [
+       -0.35,
+       -0.19
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       -0.03,
+       0.03
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.7128
+     }
+    ]
+   }
+  },
+  "scan_256": {
+   "42": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.89,
+      "acc_b": 0.92,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0112,
+       0.0494
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.995,
+      "diff_b_minus_a": 0.115,
+      "ci95": [
+       0.07,
+       0.165
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.0,
+       0.1
+      ],
+      "p_bootstrap": 0.0656
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.63,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       -0.09,
+       0.11
+      ],
+      "p_bootstrap": 0.9216
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.7,
+      "acc_b": 0.93,
+      "diff_b_minus_a": 0.23,
+      "ci95": [
+       0.15,
+       0.32
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.84,
+      "acc_b": 0.61,
+      "diff_b_minus_a": -0.23,
+      "ci95": [
+       -0.33,
+       -0.14
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.85,
+      "acc_b": 0.65,
+      "diff_b_minus_a": -0.2,
+      "ci95": [
+       -0.29,
+       -0.11
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.0876
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.03,
+       0.14
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.68,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.26,
+      "ci95": [
+       0.16,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.716
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.7408
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.89,
+      "acc_b": 0.9381,
+      "diff_b_minus_a": 0.0481,
+      "ci95": [
+       0.0312,
+       0.065
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.975,
+      "diff_b_minus_a": 0.095,
+      "ci95": [
+       0.05,
+       0.145
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.0,
+       0.1
+      ],
+      "p_bootstrap": 0.064
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.67,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       -0.05,
+       0.15
+      ],
+      "p_bootstrap": 0.3768
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.7,
+      "acc_b": 0.67,
+      "diff_b_minus_a": -0.03,
+      "ci95": [
+       -0.13,
+       0.06
+      ],
+      "p_bootstrap": 0.6108
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.84,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.15,
+      "ci95": [
+       0.08,
+       0.22
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.85,
+      "acc_b": 0.91,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       0.0,
+       0.12
+      ],
+      "p_bootstrap": 0.064
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.98,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7304
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.07,
+      "ci95": [
+       0.03,
+       0.12
+      ],
+      "p_bootstrap": 0.0016
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.68,
+      "acc_b": 0.88,
+      "diff_b_minus_a": 0.2,
+      "ci95": [
+       0.1,
+       0.31
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.716
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       -0.0067,
+       0.0167
+      ],
+      "p_bootstrap": 0.7884
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9381,
+      "acc_b": 0.92,
+      "diff_b_minus_a": -0.0181,
+      "ci95": [
+       -0.0319,
+       -0.0044
+      ],
+      "p_bootstrap": 0.014
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.975,
+      "acc_b": 0.995,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       0.005,
+       0.04
+      ],
+      "p_bootstrap": 0.0308
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       -0.03,
+       0.03
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.63,
+      "diff_b_minus_a": -0.04,
+      "ci95": [
+       -0.14,
+       0.06
+      ],
+      "p_bootstrap": 0.4648
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.67,
+      "acc_b": 0.93,
+      "diff_b_minus_a": 0.26,
+      "ci95": [
+       0.16,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.61,
+      "diff_b_minus_a": -0.38,
+      "ci95": [
+       -0.48,
+       -0.28
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.91,
+      "acc_b": 0.65,
+      "diff_b_minus_a": -0.26,
+      "ci95": [
+       -0.35,
+       -0.17
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.98,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       0.0,
+       0.05
+      ],
+      "p_bootstrap": 0.2564
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7188
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.94,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       0.0,
+       0.12
+      ],
+      "p_bootstrap": 0.0772
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9933,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       -0.01,
+       0.01
+      ],
+      "p_bootstrap": 1.0
+     }
+    ]
+   },
+   "43": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.89,
+      "acc_b": 0.9306,
+      "diff_b_minus_a": 0.0406,
+      "ci95": [
+       0.0213,
+       0.0606
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.11,
+      "ci95": [
+       0.065,
+       0.16
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       0.02,
+       0.11
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.76,
+      "diff_b_minus_a": 0.14,
+      "ci95": [
+       0.04,
+       0.24
+      ],
+      "p_bootstrap": 0.0072
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.7,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.27,
+      "ci95": [
+       0.19,
+       0.36
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.84,
+      "acc_b": 0.67,
+      "diff_b_minus_a": -0.17,
+      "ci95": [
+       -0.26,
+       -0.08
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.85,
+      "acc_b": 0.64,
+      "diff_b_minus_a": -0.21,
+      "ci95": [
+       -0.3,
+       -0.12
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.0876
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.03,
+       0.14
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.68,
+      "acc_b": 0.89,
+      "diff_b_minus_a": 0.21,
+      "ci95": [
+       0.12,
+       0.3
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.716
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.7408
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.89,
+      "acc_b": 0.9419,
+      "diff_b_minus_a": 0.0519,
+      "ci95": [
+       0.035,
+       0.0688
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.035,
+       0.125
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.0,
+       0.1
+      ],
+      "p_bootstrap": 0.0572
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.73,
+      "diff_b_minus_a": 0.11,
+      "ci95": [
+       0.0,
+       0.22
+      ],
+      "p_bootstrap": 0.0524
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.7,
+      "acc_b": 0.75,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       -0.04,
+       0.14
+      ],
+      "p_bootstrap": 0.3272
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.84,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.13,
+      "ci95": [
+       0.07,
+       0.2
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.85,
+      "acc_b": 0.89,
+      "diff_b_minus_a": 0.04,
+      "ci95": [
+       -0.02,
+       0.1
+      ],
+      "p_bootstrap": 0.2564
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.96,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.05,
+       0.03
+      ],
+      "p_bootstrap": 0.8252
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.07,
+      "ci95": [
+       0.0298,
+       0.13
+      ],
+      "p_bootstrap": 0.0016
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.68,
+      "acc_b": 0.91,
+      "diff_b_minus_a": 0.23,
+      "ci95": [
+       0.14,
+       0.32
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 0.9967,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       -0.01,
+       0.01
+      ],
+      "p_bootstrap": 1.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.0,
+      "ci95": [
+       -0.0133,
+       0.0133
+      ],
+      "p_bootstrap": 1.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9419,
+      "acc_b": 0.9306,
+      "diff_b_minus_a": -0.0112,
+      "ci95": [
+       -0.025,
+       0.0031
+      ],
+      "p_bootstrap": 0.1324
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.96,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.01,
+       0.055
+      ],
+      "p_bootstrap": 0.0028
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7572
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.73,
+      "acc_b": 0.76,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       -0.05,
+       0.11
+      ],
+      "p_bootstrap": 0.5628
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.75,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.22,
+      "ci95": [
+       0.14,
+       0.31
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.67,
+      "diff_b_minus_a": -0.3,
+      "ci95": [
+       -0.39,
+       -0.21
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.89,
+      "acc_b": 0.64,
+      "diff_b_minus_a": -0.25,
+      "ci95": [
+       -0.35,
+       -0.16
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.96,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.04,
+      "ci95": [
+       0.01,
+       0.08
+      ],
+      "p_bootstrap": 0.0348
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.01,
+      "ci95": [
+       0.0,
+       0.03
+      ],
+      "p_bootstrap": 0.7096
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.91,
+      "acc_b": 0.89,
+      "diff_b_minus_a": -0.02,
+      "ci95": [
+       -0.08,
+       0.04
+      ],
+      "p_bootstrap": 0.6104
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.7348
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       -0.0067,
+       0.0167
+      ],
+      "p_bootstrap": 0.776
+     }
+    ]
+   },
+   "44": {
+    "cf_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.89,
+      "acc_b": 0.9281,
+      "diff_b_minus_a": 0.0381,
+      "ci95": [
+       0.0194,
+       0.0581
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.12,
+      "ci95": [
+       0.075,
+       0.17
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ],
+      "p_bootstrap": 0.0128
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.69,
+      "diff_b_minus_a": 0.07,
+      "ci95": [
+       -0.02,
+       0.17
+      ],
+      "p_bootstrap": 0.178
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.7,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.26,
+      "ci95": [
+       0.17,
+       0.35
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.84,
+      "acc_b": 0.75,
+      "diff_b_minus_a": -0.09,
+      "ci95": [
+       -0.18,
+       -0.01
+      ],
+      "p_bootstrap": 0.0356
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.85,
+      "acc_b": 0.71,
+      "diff_b_minus_a": -0.14,
+      "ci95": [
+       -0.24,
+       -0.04
+      ],
+      "p_bootstrap": 0.008
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       -0.02,
+       0.06
+      ],
+      "p_bootstrap": 0.44
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 0.99,
+      "diff_b_minus_a": 0.07,
+      "ci95": [
+       0.0298,
+       0.13
+      ],
+      "p_bootstrap": 0.0016
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.68,
+      "acc_b": 0.79,
+      "diff_b_minus_a": 0.11,
+      "ci95": [
+       0.01,
+       0.21
+      ],
+      "p_bootstrap": 0.0332
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.716
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ],
+      "p_bootstrap": 0.7408
+     }
+    ],
+    "random_vs_base": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.89,
+      "acc_b": 0.9275,
+      "diff_b_minus_a": 0.0375,
+      "ci95": [
+       0.0187,
+       0.0563
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.88,
+      "acc_b": 0.965,
+      "diff_b_minus_a": 0.085,
+      "ci95": [
+       0.035,
+       0.135
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.94,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.06,
+      "ci95": [
+       0.02,
+       0.11
+      ],
+      "p_bootstrap": 0.0044
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.71,
+      "diff_b_minus_a": 0.09,
+      "ci95": [
+       0.0,
+       0.18
+      ],
+      "p_bootstrap": 0.0824
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.7,
+      "acc_b": 0.62,
+      "diff_b_minus_a": -0.08,
+      "ci95": [
+       -0.18,
+       0.02
+      ],
+      "p_bootstrap": 0.1424
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.84,
+      "acc_b": 0.97,
+      "diff_b_minus_a": 0.13,
+      "ci95": [
+       0.0598,
+       0.21
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.85,
+      "acc_b": 0.87,
+      "diff_b_minus_a": 0.02,
+      "ci95": [
+       -0.04,
+       0.08
+      ],
+      "p_bootstrap": 0.6464
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ],
+      "p_bootstrap": 0.0876
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.92,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.08,
+      "ci95": [
+       0.03,
+       0.14
+      ],
+      "p_bootstrap": 0.0008
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.68,
+      "acc_b": 0.93,
+      "diff_b_minus_a": 0.25,
+      "ci95": [
+       0.15,
+       0.35
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9967,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": -0.0033,
+      "ci95": [
+       -0.0133,
+       0.0067
+      ],
+      "p_bootstrap": 0.796
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.99,
+      "acc_b": 0.9433,
+      "diff_b_minus_a": -0.0467,
+      "ci95": [
+       -0.0733,
+       -0.0233
+      ],
+      "p_bootstrap": 0.0
+     }
+    ],
+    "cf_vs_random": [
+     {
+      "negative_type": "all",
+      "n_pairs": 1600,
+      "n_groups": 100,
+      "acc_a": 0.9275,
+      "acc_b": 0.9281,
+      "diff_b_minus_a": 0.0006,
+      "ci95": [
+       -0.0125,
+       0.015
+      ],
+      "p_bootstrap": 0.9496
+     },
+     {
+      "negative_type": "all",
+      "edit": "currency",
+      "n_pairs": 200,
+      "n_groups": 100,
+      "acc_a": 0.965,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.035,
+      "ci95": [
+       0.01,
+       0.06
+      ],
+      "p_bootstrap": 0.002
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.99,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.734
+     },
+     {
+      "negative_type": "all",
+      "edit": "invoice_id@digit",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.71,
+      "acc_b": 0.69,
+      "diff_b_minus_a": -0.02,
+      "ci95": [
+       -0.09,
+       0.05
+      ],
+      "p_bootstrap": 0.6572
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.62,
+      "acc_b": 0.96,
+      "diff_b_minus_a": 0.34,
+      "ci95": [
+       0.25,
+       0.44
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@day",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.97,
+      "acc_b": 0.75,
+      "diff_b_minus_a": -0.22,
+      "ci95": [
+       -0.31,
+       -0.13
+      ],
+      "p_bootstrap": 0.0
+     },
+     {
+      "negative_type": "all",
+      "edit": "issue_date@month",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.87,
+      "acc_b": 0.71,
+      "diff_b_minus_a": -0.16,
+      "ci95": [
+       -0.25,
+       -0.07
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "payment_terms",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.99,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.7368
+     },
+     {
+      "negative_type": "all",
+      "edit": "total",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 1.0,
+      "acc_b": 0.99,
+      "diff_b_minus_a": -0.01,
+      "ci95": [
+       -0.03,
+       0.0
+      ],
+      "p_bootstrap": 0.7096
+     },
+     {
+      "negative_type": "all",
+      "edit": "total@small",
+      "n_pairs": 100,
+      "n_groups": 100,
+      "acc_a": 0.93,
+      "acc_b": 0.79,
+      "diff_b_minus_a": -0.14,
+      "ci95": [
+       -0.21,
+       -0.07
+      ],
+      "p_bootstrap": 0.0004
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9933,
+      "acc_b": 1.0,
+      "diff_b_minus_a": 0.0067,
+      "ci95": [
+       0.0,
+       0.0167
+      ],
+      "p_bootstrap": 0.2644
+     },
+     {
+      "negative_type": "all",
+      "edit": "vendor@word",
+      "n_pairs": 300,
+      "n_groups": 100,
+      "acc_a": 0.9433,
+      "acc_b": 0.9933,
+      "diff_b_minus_a": 0.05,
+      "ci95": [
+       0.03,
+       0.0733
+      ],
+      "p_bootstrap": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "original_test": {
+  "42": {
+   "cf_vs_base": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9822,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0178,
+     "ci95": [
+      0.0117,
+      0.0244
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.97,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.03,
+     "ci95": [
+      0.01,
+      0.055
+     ],
+     "p_bootstrap": 0.004
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.99,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.01,
+     "ci95": [
+      0.0,
+      0.025
+     ],
+     "p_bootstrap": 0.2616
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.885,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.115,
+     "ci95": [
+      0.07,
+      0.16
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 0.9975,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0025,
+     "ci95": [
+      0.0,
+      0.0075
+     ],
+     "p_bootstrap": 0.746
+    }
+   ],
+   "random_vs_base": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9822,
+     "acc_b": 0.9856,
+     "diff_b_minus_a": 0.0033,
+     "ci95": [
+      -0.0044,
+      0.0106
+     ],
+     "p_bootstrap": 0.4168
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.97,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.03,
+     "ci95": [
+      0.01,
+      0.055
+     ],
+     "p_bootstrap": 0.004
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.99,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.01,
+     "ci95": [
+      0.0,
+      0.025
+     ],
+     "p_bootstrap": 0.2616
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.885,
+     "acc_b": 0.87,
+     "diff_b_minus_a": -0.015,
+     "ci95": [
+      -0.075,
+      0.045
+     ],
+     "p_bootstrap": 0.6748
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 0.9975,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0025,
+     "ci95": [
+      0.0,
+      0.0075
+     ],
+     "p_bootstrap": 0.746
+    }
+   ],
+   "cf_vs_random": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9856,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0144,
+     "ci95": [
+      0.0094,
+      0.0194
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.87,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.13,
+     "ci95": [
+      0.085,
+      0.175
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    }
+   ]
+  },
+  "43": {
+   "cf_vs_base": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9822,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0178,
+     "ci95": [
+      0.0117,
+      0.0244
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.97,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.03,
+     "ci95": [
+      0.01,
+      0.055
+     ],
+     "p_bootstrap": 0.004
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.99,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.01,
+     "ci95": [
+      0.0,
+      0.025
+     ],
+     "p_bootstrap": 0.2616
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.885,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.115,
+     "ci95": [
+      0.07,
+      0.16
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 0.9975,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0025,
+     "ci95": [
+      0.0,
+      0.0075
+     ],
+     "p_bootstrap": 0.746
+    }
+   ],
+   "random_vs_base": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9822,
+     "acc_b": 0.9933,
+     "diff_b_minus_a": 0.0111,
+     "ci95": [
+      0.0044,
+      0.0178
+     ],
+     "p_bootstrap": 0.0016
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.97,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.03,
+     "ci95": [
+      0.01,
+      0.055
+     ],
+     "p_bootstrap": 0.004
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.99,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.01,
+     "ci95": [
+      0.0,
+      0.025
+     ],
+     "p_bootstrap": 0.2616
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.885,
+     "acc_b": 0.94,
+     "diff_b_minus_a": 0.055,
+     "ci95": [
+      0.005,
+      0.105
+     ],
+     "p_bootstrap": 0.0404
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 0.9975,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0025,
+     "ci95": [
+      0.0,
+      0.0075
+     ],
+     "p_bootstrap": 0.746
+    }
+   ],
+   "cf_vs_random": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9933,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0067,
+     "ci95": [
+      0.0033,
+      0.0106
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.94,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.06,
+     "ci95": [
+      0.03,
+      0.095
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    }
+   ]
+  },
+  "44": {
+   "cf_vs_base": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9822,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0178,
+     "ci95": [
+      0.0117,
+      0.0244
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.97,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.03,
+     "ci95": [
+      0.01,
+      0.055
+     ],
+     "p_bootstrap": 0.004
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.99,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.01,
+     "ci95": [
+      0.0,
+      0.025
+     ],
+     "p_bootstrap": 0.2616
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.885,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.115,
+     "ci95": [
+      0.07,
+      0.16
+     ],
+     "p_bootstrap": 0.0
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 0.9975,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0025,
+     "ci95": [
+      0.0,
+      0.0075
+     ],
+     "p_bootstrap": 0.746
+    }
+   ],
+   "random_vs_base": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9822,
+     "acc_b": 0.9944,
+     "diff_b_minus_a": 0.0122,
+     "ci95": [
+      0.0056,
+      0.0189
+     ],
+     "p_bootstrap": 0.0004
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.97,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.03,
+     "ci95": [
+      0.01,
+      0.055
+     ],
+     "p_bootstrap": 0.004
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.99,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.01,
+     "ci95": [
+      0.0,
+      0.025
+     ],
+     "p_bootstrap": 0.2616
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.885,
+     "acc_b": 0.95,
+     "diff_b_minus_a": 0.065,
+     "ci95": [
+      0.015,
+      0.115
+     ],
+     "p_bootstrap": 0.0144
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 0.9975,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0025,
+     "ci95": [
+      0.0,
+      0.0075
+     ],
+     "p_bootstrap": 0.746
+    }
+   ],
+   "cf_vs_random": [
+    {
+     "negative_type": "all",
+     "n_pairs": 1800,
+     "n_groups": 200,
+     "acc_a": 0.9944,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0056,
+     "ci95": [
+      0.0022,
+      0.0094
+     ],
+     "p_bootstrap": 0.0004
+    },
+    {
+     "negative_type": "entity_substitution",
+     "n_pairs": 600,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "form_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "invoice_id_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "numeric_value_change",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    },
+    {
+     "negative_type": "reporting_period_mismatch",
+     "n_pairs": 200,
+     "n_groups": 200,
+     "acc_a": 0.95,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.05,
+     "ci95": [
+      0.02,
+      0.085
+     ],
+     "p_bootstrap": 0.0004
+    },
+    {
+     "negative_type": "unit_change",
+     "n_pairs": 400,
+     "n_groups": 200,
+     "acc_a": 1.0,
+     "acc_b": 1.0,
+     "diff_b_minus_a": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_bootstrap": 1.0
+    }
+   ]
+  }
+ }
+}
