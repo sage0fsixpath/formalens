@@ -228,3 +228,11 @@ EXP-0003 (but before any stress result was seen). 11 edit labels × 4 conditions
 multiplicity-corrected; the day/month harm is consistent in direction across all four conditions, and in all
 per-seed differences except one (day ±1 at clean 512, seed range −0.07 to +0.01). Training ran at 512 tokens on
 clean pages only. Adapters were trained on a 4-bit base and evaluated on a bf16 base. No real documents were used.
+
+## EXP-0007 / EXP-0008 — H2b: edit-diverse counterfactuals on held-out date edits (IN PROGRESS)
+
+Pre-registered in `research/HYPOTHESES.md` (H2b) and `training/scripts/summarise_h2b.py` before any result.
+Pipeline: `training/scripts/run_h2b_pipeline.py`. Training data: `hardnegatives_0.2.0-fine_s2026_n400`
+(the EXP-0003 invoices, splits and queries plus finer-edit pages). Folds `holdout_day`, `holdout_month` and
+`holdout_year` (`training/negatives.py`). EXP-0007: counterfactual only. EXP-0008: 50 % random negatives.
+No results yet.

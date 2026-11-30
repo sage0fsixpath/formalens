@@ -23,6 +23,19 @@ better than with random negatives. Untested: (c) mined negatives, the real-docum
 dates: year, month, day), optionally mixed with random negatives, improve discrimination on edit kinds **held out
 from training** over random negatives alone, without the negative transfer seen in EXP-0005/0006.
 
+*Pre-registration (2026-11-30, committed before any EXP-0007/0008 result).* Design: three folds, each training with
+two of the three date edits as counterfactual negatives (other attributes: default edit only), seed 42, otherwise
+the EXP-0003 recipe. EXP-0007 uses counterfactual negatives only; EXP-0008 makes half of the negatives random.
+Evaluation on the four EXP-0005 stress conditions. Endpoint: accuracy on each fold's **held-out** date edit, pooled
+over folds (300 pairs per condition). References: random negatives and year-only counterfactuals, each averaged
+over 3 seeds. Analysis code: `training/scripts/summarise_h2b.py`.
+- **P1 (no negative transfer):** in every condition, diverse − random ≥ −0.03 (95% CI lower bound).
+- **P2 (superiority):** pooled over conditions, diverse − random has a CI lower bound > 0.
+- **P3 (diversity helps):** on the day and month folds pooled over conditions, diverse − year-only has a CI lower bound > 0.
+H2b counts as supported for an arm if P1 and P2 hold. P3 alone shows that diversity reduces harm without
+beating random negatives. Results are reported whatever the outcome. Expected difficulty: random negatives are
+already at 0.89–1.00 on day and month edits, so P2 depends mostly on the year fold.
+
 **H3 (false-negative control).** Filtering "still relevant" variants (edits that do not change the answer) before training
 gives higher held-out discrimination than treating every edited page as a negative.
 

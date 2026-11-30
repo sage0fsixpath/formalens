@@ -7,9 +7,10 @@ Design for a 6 GB GPU (RTX 3050): 4-bit NF4 base (bitsandbytes), bf16 compute, g
 micro-batch of B queries, each with its positive page and one verified negative; gradient accumulation.
 Resumable: adapter + optimizer + scheduler + RNG + data cursor saved every ``--save-every`` optimizer steps.
 
-Negative strategies (for the H2 comparison):
-  counterfactual – one verified FormaLens negative per query (sampled)
+Negative strategies (see ``training/negatives.py``):
+  counterfactual – one verified FormaLens negative per query (sampled), optionally limited by ``--edits``
   random         – a random page from another document group
+  mixed          – random with probability ``--mix-random-p``, otherwise counterfactual
   none           – in-batch negatives only (standard fine-tuning)
 
 False negatives: any candidate whose image is the query's positive, an ``also_relevant`` page or a
@@ -32,9 +33,10 @@ sys.path.insert(0, str(ROOT / "training"))
 import torch  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from formalens.schemas.training import Split, ValidationStatus  # noqa: E402
+from formalens.schemas.training import Split  # noqa: E402
 from formalens.synth.evaluate import load_records  # noqa: E402
 from losses.retrieval import total_loss  # noqa: E402
+from negatives import MODES, allowed_negatives, choose_negative, resolve_edits  # noqa: E402
 
 BASE_ID = "vidore/colqwen2-base"
 ADAPTER_ID = "vidore/colqwen2-v1.0"
@@ -68,7 +70,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--negatives", choices=["counterfactual", "random", "none"], default="counterfactual")
+    ap.add_argument("--negatives", choices=MODES, default="counterfactual")
+    ap.add_argument("--edits", default="", help="allowed counterfactual edits: a fold name or comma-separated list")
+    ap.add_argument("--mix-random-p", type=float, default=0.5, help="random-negative probability for 'mixed'")
     ap.add_argument("--micro-batch", type=int, default=2)
     ap.add_argument("--grad-accum", type=int, default=8)
     ap.add_argument("--lr", type=float, default=5e-5)
@@ -86,8 +90,16 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(args.seed)
     torch.manual_seed(args.seed)
+    edits = resolve_edits(args.edits)
     records = [r for r in load_records(args.data / "manifest.jsonl", [Split.TRAIN]) if r.negatives]
     all_pages = sorted({p.image_path for r in records for p in r.positives})
+    if edits is not None:
+        unknown = edits - {n.edit for r in records for n in r.negatives}
+        if unknown:
+            raise SystemExit(f"--edits names not in the manifest: {sorted(unknown)}")
+        if args.negatives in ("counterfactual", "mixed"):
+            records = [r for r in records if allowed_negatives(r, edits)]
+    print(f"{len(records)} training queries; negatives={args.negatives}; edits={sorted(edits) if edits else 'all'}")
 
     model, processor = load_model(args.max_image_tokens, args.lora_r)
     trainable = [p for p in model.parameters() if p.requires_grad]
@@ -131,13 +143,9 @@ def main() -> int:
             pos_paths = [r.positives[0].image_path for r in batch]
             neg_paths, owner = [], []
             for b, r in enumerate(batch):
-                if args.negatives == "counterfactual":
-                    ver = [n for n in r.negatives if n.validation_status == ValidationStatus.VERIFIED]
-                    neg_paths.append(rng.choice(ver).image_path)
-                    owner.append(b)
-                elif args.negatives == "random":
-                    others = [p for p in all_pages if not p.startswith(f"images/{r.document_group_id}")]
-                    neg_paths.append(rng.choice(others))
+                neg = choose_negative(r, args.negatives, rng, all_pages, edits, args.mix_random_p)
+                if neg is not None:
+                    neg_paths.append(neg)
                     owner.append(b)
             cand = pos_paths + neg_paths
             fn = torch.zeros(len(batch), len(cand), dtype=torch.bool)
