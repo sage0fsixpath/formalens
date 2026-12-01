@@ -20,7 +20,7 @@ import argparse
 import sys
 import time
 
-from run_stress_pipeline import PY, ROOT, ensure_stress_sets, run, stress_eval
+from run_stress_pipeline import PY, ROOT, ensure_stress_sets, keep_awake, run, stress_eval
 
 sys.path.insert(0, str(ROOT / "training"))
 from negatives import FOLDS  # noqa: E402
@@ -75,6 +75,7 @@ def main() -> int:
     args = ap.parse_args()
     if not (DATA / "manifest.jsonl").exists():
         raise SystemExit(f"dataset missing: {DATA}")
+    keep_awake()
     ensure_stress_sets()
     phases = [("1", "EXP-0007", "counterfactual"), ("2", "EXP-0008", "mixed")]
     for phase, exp, negatives in phases:

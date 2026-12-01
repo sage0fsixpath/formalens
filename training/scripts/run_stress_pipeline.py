@@ -41,6 +41,18 @@ BASE_MODEL = "vidore/colqwen2-v1.0"
 SEED0 = 42  # training seed used by EXP-0003 / EXP-0004
 
 
+def keep_awake() -> None:
+    """Ask Windows not to idle-sleep while this process runs (released automatically when it exits).
+
+    No admin rights needed. A closed lid or a manual Sleep still suspends the machine; the pipelines resume on re-run.
+    """
+    if sys.platform == "win32":
+        import ctypes
+
+        es_continuous, es_system_required = 0x80000000, 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(es_continuous | es_system_required)
+
+
 def run(cmd: list[str], log: Path) -> None:
     print(time.strftime("%H:%M:%S"), " ".join(cmd), flush=True)
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -212,6 +224,7 @@ def main() -> int:
     ap.add_argument("--steps", type=int, default=100)
     ap.add_argument("--phase", choices=["A", "B", "all"], default="all")
     args = ap.parse_args()
+    keep_awake()
     ensure_stress_sets()
 
     if args.phase in ("A", "all"):
