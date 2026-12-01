@@ -28,7 +28,7 @@
      "diff": 0.1,
      "ci95": [
       0.0533,
-      0.15
+      0.1467
      ]
     },
     "holdout_day": {
@@ -58,6 +58,64 @@
      "acc_all": 0.985,
      "acc_all_random": 0.984
     }
+   },
+   "mixed": {
+    "n_pairs": 300,
+    "acc": 0.8833,
+    "acc_random": 0.9556,
+    "vs_random": {
+     "n_pairs": 300,
+     "diff": -0.0722,
+     "ci95": [
+      -0.1,
+      -0.0456
+     ]
+    },
+    "acc_single": 0.9733,
+    "vs_single": {
+     "n_pairs": 300,
+     "diff": -0.09,
+     "ci95": [
+      -0.1244,
+      -0.0556
+     ]
+    },
+    "acc_base": 0.8433,
+    "vs_base": {
+     "n_pairs": 300,
+     "diff": 0.04,
+     "ci95": [
+      -0.0133,
+      0.0967
+     ]
+    },
+    "holdout_day": {
+     "heldout_edit": "issue_date@day",
+     "acc_heldout": 0.99,
+     "acc_heldout_random": 0.9967,
+     "acc_heldout_single": 0.9567,
+     "acc_trained_date_edits": 1.0,
+     "acc_all": 0.9881,
+     "acc_all_random": 0.984
+    },
+    "holdout_month": {
+     "heldout_edit": "issue_date@month",
+     "acc_heldout": 0.99,
+     "acc_heldout_random": 0.9967,
+     "acc_heldout_single": 0.9633,
+     "acc_trained_date_edits": 1.0,
+     "acc_all": 0.9781,
+     "acc_all_random": 0.984
+    },
+    "holdout_year": {
+     "heldout_edit": "issue_date",
+     "acc_heldout": 0.67,
+     "acc_heldout_random": 0.8733,
+     "acc_heldout_single": 1.0,
+     "acc_trained_date_edits": 0.99,
+     "acc_all": 0.9669,
+     "acc_all_random": 0.984
+    }
    }
   },
   "scan_512": {
@@ -70,7 +128,7 @@
      "diff": -0.13,
      "ci95": [
       -0.1778,
-      -0.0844
+      -0.0833
      ]
     },
     "acc_single": 0.8611,
@@ -78,8 +136,8 @@
      "n_pairs": 300,
      "diff": -0.0744,
      "ci95": [
-      -0.1233,
-      -0.0278
+      -0.1244,
+      -0.0244
      ]
     },
     "acc_base": 0.7833,
@@ -87,8 +145,8 @@
      "n_pairs": 300,
      "diff": 0.0033,
      "ci95": [
-      -0.0767,
-      0.08
+      -0.0733,
+      0.0833
      ]
     },
     "holdout_day": {
@@ -118,6 +176,64 @@
      "acc_all": 0.9706,
      "acc_all_random": 0.9712
     }
+   },
+   "mixed": {
+    "n_pairs": 300,
+    "acc": 0.83,
+    "acc_random": 0.9167,
+    "vs_random": {
+     "n_pairs": 300,
+     "diff": -0.0867,
+     "ci95": [
+      -0.1333,
+      -0.04
+     ]
+    },
+    "acc_single": 0.8611,
+    "vs_single": {
+     "n_pairs": 300,
+     "diff": -0.0311,
+     "ci95": [
+      -0.0778,
+      0.0156
+     ]
+    },
+    "acc_base": 0.7833,
+    "vs_base": {
+     "n_pairs": 300,
+     "diff": 0.0467,
+     "ci95": [
+      -0.0167,
+      0.1101
+     ]
+    },
+    "holdout_day": {
+     "heldout_edit": "issue_date@day",
+     "acc_heldout": 0.9,
+     "acc_heldout_random": 0.9967,
+     "acc_heldout_single": 0.77,
+     "acc_trained_date_edits": 1.0,
+     "acc_all": 0.9738,
+     "acc_all_random": 0.9712
+    },
+    "holdout_month": {
+     "heldout_edit": "issue_date@month",
+     "acc_heldout": 0.9,
+     "acc_heldout_random": 0.9933,
+     "acc_heldout_single": 0.8133,
+     "acc_trained_date_edits": 1.0,
+     "acc_all": 0.9706,
+     "acc_all_random": 0.9712
+    },
+    "holdout_year": {
+     "heldout_edit": "issue_date",
+     "acc_heldout": 0.69,
+     "acc_heldout_random": 0.76,
+     "acc_heldout_single": 1.0,
+     "acc_trained_date_edits": 0.97,
+     "acc_all": 0.9581,
+     "acc_all_random": 0.9712
+    }
    }
   },
   "clean_256": {
@@ -129,7 +245,7 @@
      "n_pairs": 300,
      "diff": -0.1433,
      "ci95": [
-      -0.1889,
+      -0.19,
       -0.1
      ]
     },
@@ -138,8 +254,8 @@
      "n_pairs": 300,
      "diff": -0.0189,
      "ci95": [
-      -0.0633,
-      0.0267
+      -0.0644,
+      0.0256
      ]
     },
     "acc_base": 0.7933,
@@ -148,7 +264,7 @@
      "diff": -0.0133,
      "ci95": [
       -0.07,
-      0.0433
+      0.04
      ]
     },
     "holdout_day": {
@@ -178,6 +294,64 @@
      "acc_all": 0.96,
      "acc_all_random": 0.9679
     }
+   },
+   "mixed": {
+    "n_pairs": 300,
+    "acc": 0.8167,
+    "acc_random": 0.9233,
+    "vs_random": {
+     "n_pairs": 300,
+     "diff": -0.1067,
+     "ci95": [
+      -0.1489,
+      -0.0678
+     ]
+    },
+    "acc_single": 0.7989,
+    "vs_single": {
+     "n_pairs": 300,
+     "diff": 0.0178,
+     "ci95": [
+      -0.03,
+      0.0667
+     ]
+    },
+    "acc_base": 0.7933,
+    "vs_base": {
+     "n_pairs": 300,
+     "diff": 0.0233,
+     "ci95": [
+      -0.03,
+      0.0767
+     ]
+    },
+    "holdout_day": {
+     "heldout_edit": "issue_date@day",
+     "acc_heldout": 0.89,
+     "acc_heldout_random": 0.9967,
+     "acc_heldout_single": 0.73,
+     "acc_trained_date_edits": 0.96,
+     "acc_all": 0.9613,
+     "acc_all_random": 0.9679
+    },
+    "holdout_month": {
+     "heldout_edit": "issue_date@month",
+     "acc_heldout": 0.79,
+     "acc_heldout_random": 0.97,
+     "acc_heldout_single": 0.71,
+     "acc_trained_date_edits": 0.94,
+     "acc_all": 0.9487,
+     "acc_all_random": 0.9679
+    },
+    "holdout_year": {
+     "heldout_edit": "issue_date",
+     "acc_heldout": 0.77,
+     "acc_heldout_random": 0.8033,
+     "acc_heldout_single": 0.9567,
+     "acc_trained_date_edits": 0.99,
+     "acc_all": 0.9631,
+     "acc_all_random": 0.9679
+    }
    }
   },
   "scan_256": {
@@ -190,7 +364,7 @@
      "diff": -0.2222,
      "ci95": [
       -0.27,
-      -0.1744
+      -0.1733
      ]
     },
     "acc_single": 0.7656,
@@ -198,8 +372,8 @@
      "n_pairs": 300,
      "diff": -0.1389,
      "ci95": [
-      -0.1956,
-      -0.0811
+      -0.1933,
+      -0.0833
      ]
     },
     "acc_base": 0.7967,
@@ -238,6 +412,64 @@
      "acc_all": 0.9406,
      "acc_all_random": 0.9358
     }
+   },
+   "mixed": {
+    "n_pairs": 300,
+    "acc": 0.66,
+    "acc_random": 0.8489,
+    "vs_random": {
+     "n_pairs": 300,
+     "diff": -0.1889,
+     "ci95": [
+      -0.2378,
+      -0.1411
+     ]
+    },
+    "acc_single": 0.7656,
+    "vs_single": {
+     "n_pairs": 300,
+     "diff": -0.1056,
+     "ci95": [
+      -0.1656,
+      -0.0456
+     ]
+    },
+    "acc_base": 0.7967,
+    "vs_base": {
+     "n_pairs": 300,
+     "diff": -0.1367,
+     "ci95": [
+      -0.1967,
+      -0.08
+     ]
+    },
+    "holdout_day": {
+     "heldout_edit": "issue_date@day",
+     "acc_heldout": 0.66,
+     "acc_heldout_random": 0.9767,
+     "acc_heldout_single": 0.6767,
+     "acc_trained_date_edits": 0.9,
+     "acc_all": 0.9256,
+     "acc_all_random": 0.9358
+    },
+    "holdout_month": {
+     "heldout_edit": "issue_date@month",
+     "acc_heldout": 0.67,
+     "acc_heldout_random": 0.89,
+     "acc_heldout_single": 0.6667,
+     "acc_trained_date_edits": 0.88,
+     "acc_all": 0.925,
+     "acc_all_random": 0.9358
+    },
+    "holdout_year": {
+     "heldout_edit": "issue_date",
+     "acc_heldout": 0.65,
+     "acc_heldout_random": 0.68,
+     "acc_heldout_single": 0.9533,
+     "acc_trained_date_edits": 0.965,
+     "acc_all": 0.935,
+     "acc_all_random": 0.9358
+    }
    }
   }
  },
@@ -248,24 +480,51 @@
     "n_pairs": 1200,
     "diff": -0.1269,
     "ci95": [
-     -0.1511,
-     -0.1025
+     -0.1514,
+     -0.1019
     ]
    },
    "vs_single_all_conditions": {
     "n_pairs": 1200,
     "diff": -0.0656,
     "ci95": [
-     -0.09,
-     -0.04
+     -0.0903,
+     -0.0397
     ]
    },
    "day_month_vs_single": {
     "n_pairs": 800,
     "diff": 0.0017,
     "ci95": [
-     -0.0292,
-     0.0338
+     -0.0287,
+     0.0333
+    ]
+   }
+  },
+  "mixed": {
+   "n_pairs": 1200,
+   "vs_random_all_conditions": {
+    "n_pairs": 1200,
+    "diff": -0.1136,
+    "ci95": [
+     -0.1378,
+     -0.0903
+    ]
+   },
+   "vs_single_all_conditions": {
+    "n_pairs": 1200,
+    "diff": -0.0522,
+    "ci95": [
+     -0.0792,
+     -0.0247
+    ]
+   },
+   "day_month_vs_single": {
+    "n_pairs": 800,
+    "diff": 0.0629,
+    "ci95": [
+     0.0304,
+     0.0967
     ]
    }
   }
@@ -282,6 +541,18 @@
    "P1": false,
    "P2_superiority_vs_random": false,
    "P3_diversity_beats_single_on_day_month": false
+  },
+  "mixed": {
+   "complete": true,
+   "P1_no_negative_transfer_each_condition": {
+    "clean_512": false,
+    "scan_512": false,
+    "clean_256": false,
+    "scan_256": false
+   },
+   "P1": false,
+   "P2_superiority_vs_random": false,
+   "P3_diversity_beats_single_on_day_month": true
   }
  }
 }

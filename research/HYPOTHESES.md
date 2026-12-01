@@ -36,7 +36,8 @@ H2b counts as supported for an arm if P1 and P2 hold. P3 alone shows that divers
 beating random negatives. Results are reported whatever the outcome. Expected difficulty: random negatives are
 already at 0.89–1.00 on day and month edits, so P2 depends mostly on the year fold.
 
-*Status 2026-12-01, counterfactual-only arm (EXP-0007): not supported; P1, P2 and P3 all fail.* Held-out date edit, diverse − random: −0.012 (CI −0.038 to +0.011) at clean 512, −0.13 to −0.22 under scan or 256 tokens; pooled −0.127 (−0.151 to −0.103). Day/month folds versus year-only: +0.002 (−0.029 to +0.034). Mixed arm (EXP-0008): running.
+*Status 2026-12-01, counterfactual-only arm (EXP-0007): not supported; P1, P2 and P3 all fail.* Held-out date edit, diverse − random: −0.012 (CI −0.038 to +0.011) at clean 512, −0.13 to −0.22 under scan or 256 tokens; pooled −0.127 (−0.151 to −0.103). Day/month folds versus year-only: +0.002 (−0.029 to +0.034). 
+*Status 2026-12-02, mixed arm (EXP-0008): not supported; P1 and P2 fail, P3 holds* (day/month vs year-only +0.063, CI +0.031 to +0.096). Held-out date edit, mixed − random pooled −0.114 (−0.138 to −0.091). **H2b is not supported for either arm.**
 
 **H3 (false-negative control).** Filtering "still relevant" variants (edits that do not change the answer) before training
 gives higher held-out discrimination than treating every edited page as a negative.

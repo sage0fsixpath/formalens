@@ -75,6 +75,7 @@ def _restrict(d: dict, keys: dict) -> dict:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     per_cond = {c: load_condition(c) for c in CONDITIONS}
     summary: dict[str, Any] = {"conditions": {}, "pooled": {}, "criteria": {}}
     for cond, arms in per_cond.items():

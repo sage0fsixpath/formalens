@@ -287,6 +287,47 @@ checkpoint; adapter, optimiser, scheduler, Python and torch CPU RNG state and da
 `experiments/H2B_pipeline.log` contains mixed UTF-8 / UTF-16 text after the restarts (Windows PowerShell 5.1
 append); per-run logs and result files are unaffected.
 
-## EXP-0008 — H2b: mixed negatives (IN PROGRESS)
+## EXP-0008 — H2b: mixed negatives (random with probability 0.5)
 
-As EXP-0007, but each negative is random with probability 0.5. Same folds, seed and evaluation. Running; no results yet.
+As EXP-0007 (same folds, seed 42, hyper-parameters, evaluation and pre-registered analysis), but each training
+negative is a random page with probability 0.5, otherwise a counterfactual from the fold's allowed edits. No run was
+interrupted. Results: `experiments/EXP-0008/<fold>/`, `experiments/H2B_summary.json`.
+
+**Held-out date edit, pooled over folds**
+
+| condition | mixed | random | year-only | pretrained | mixed − random (95% CI) |
+|---|---|---|---|---|---|
+| clean 512 | 0.883 | 0.956 | 0.973 | 0.843 | −0.072 (−0.100 to −0.044) |
+| scan 512 | 0.830 | 0.917 | 0.861 | 0.783 | −0.087 (−0.134 to −0.040) |
+| clean 256 | 0.817 | 0.923 | 0.799 | 0.793 | −0.107 (−0.151 to −0.069) |
+| scan 256 | 0.660 | 0.849 | 0.766 | 0.797 | −0.189 (−0.238 to −0.140) |
+
+Pooled over conditions: mixed − random −0.114 (−0.138 to −0.091). Day and month folds only: mixed − year-only
++0.063 (+0.031 to +0.096).
+
+**Pre-registered criteria:** P1 **fails** in all four conditions; P2 **fails** (significantly negative); P3 **holds**.
+H2b is **not supported** for the mixed arm either. Per the pre-registration, P3 alone means diversity plus random
+negatives reduces the harm of single-edit training on day/month edits without reaching random negatives.
+
+**Per fold, held-out edit accuracy** (clean 512 / scan 512 / clean 256 / scan 256)
+
+| fold (held-out edit) | mixed | random | trained date edits (mixed) |
+|---|---|---|---|
+| day ±1 | 0.99 / 0.90 / 0.89 / 0.66 | 0.997 / 0.997 / 0.997 / 0.977 | 1.0 / 1.0 / 0.96 / 0.90 |
+| month ±1 | 0.99 / 0.90 / 0.79 / 0.67 | 0.997 / 0.993 / 0.97 / 0.89 | 1.0 / 1.0 / 0.94 / 0.88 |
+| year ±1 | 0.67 / 0.69 / 0.77 / 0.65 | 0.873 / 0.76 / 0.803 / 0.68 | 0.99 / 0.97 / 0.99 / 0.965 |
+
+Observations (descriptive):
+- Mixing in random negatives raised day and month held-out accuracy over EXP-0007 in 6 of 8 fold × condition
+  cells (all four day cells; month fell at 256 tokens), but it stays below random negatives under scan or 256 tokens.
+- The year fold got *worse* than in EXP-0007 (0.93→0.67 at clean 512) and is below random negatives in every
+  condition. Half the negatives being random did not recover the random arm's year accuracy.
+- Overall stress accuracy (all edits) is within −0.02 to +0.004 of random negatives.
+
+**H2b conclusion (EXP-0007 + EXP-0008).** Neither counterfactual-only nor mixed edit-diverse training generalises to
+a held-out date edit better than random negatives; both are worse, most clearly on scanned or 256-token pages.
+On this synthetic data, counterfactual negatives improve the edits they contain and do not produce a general
+sensitivity to date changes. The supported claim stays the narrow one from EXP-0005/0006.
+
+**Threats to validity.** As EXP-0007: one seed per fold, synthetic data, one document type. The large year-fold
+drop between EXP-0007 and EXP-0008 rests on one seed each and is not explained; treat it as unreplicated.

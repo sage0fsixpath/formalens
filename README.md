@@ -47,7 +47,8 @@ shows the effect is **edit-specific**. Year shifts stay almost perfectly separab
 become *harder* than with random negatives (for example 0.68 vs 0.98 on day ±1 for scanned pages at 256 tokens).
 Overall, counterfactual negatives do not beat random negatives there. A pre-registered follow-up (EXP-0007) trained
 on two of three date edits and tested on the third: edit diversity did not help (held-out accuracy below random
-negatives by 0.13 to 0.22 on scanned or 256-token pages). See
+negatives by 0.13 to 0.22 on scanned or 256-token pages), and mixing in 50 % random negatives (EXP-0008) did not
+close the gap. See
 [experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md#exp-0005--exp-0006--stress-test-and-seed-replication).
 
 ## What works now (tested)

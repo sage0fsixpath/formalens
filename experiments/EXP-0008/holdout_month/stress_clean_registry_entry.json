@@ -1,0 +1,53 @@
+{
+  "exp_id": "EXP-0008/holdout_month",
+  "git_commit": "7b9217586e6e66ac8dc2c31ae147e54a2c5c28b4",
+  "dataset": {
+    "version": "0.2.0-stress",
+    "path": "datasets/generated/stress_0.2.0-stress_s3030_n100_clean",
+    "seed": 3030,
+    "n_specs": 100,
+    "manifest_sha256": "6a95fc42437b2c9bd27979def0cee08b56aa93ef37d0231be5b42076b6a8cf44",
+    "splits": "all",
+    "n_records": 600
+  },
+  "model_id": "G:\\formalens\\checkpoints\\EXP-0008_holdout_month\\adapter",
+  "processor_id": "vidore/colqwen2-v1.0",
+  "max_image_tokens": [
+    512,
+    256
+  ],
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128"
+  },
+  "condition": "stress_clean",
+  "started_utc": "2026-12-01T18:20:07Z",
+  "finished_utc": "2026-12-01T18:44:01Z",
+  "status": "completed",
+  "artifacts": [
+    "stress_clean_config.json",
+    "stress_clean_results_tokens256.json",
+    "stress_clean_results_tokens512.json"
+  ],
+  "summary_pairwise_accuracy": {
+    "512": {
+      "all": 0.9781,
+      "entity_substitution": 1.0,
+      "form_value_change": 1.0,
+      "invoice_id_change": 0.83,
+      "numeric_value_change": 1.0,
+      "reporting_period_mismatch": 0.9967,
+      "unit_change": 1.0
+    },
+    "256": {
+      "all": 0.9487,
+      "entity_substitution": 1.0,
+      "form_value_change": 0.99,
+      "invoice_id_change": 0.77,
+      "numeric_value_change": 0.99,
+      "reporting_period_mismatch": 0.89,
+      "unit_change": 1.0
+    }
+  }
+}
