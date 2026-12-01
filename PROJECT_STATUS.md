@@ -4,7 +4,7 @@ Last updated: 2026-11-28. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED
 Software tests do **not** imply scientific validation. Experiments so far are synthetic only (see `experiments/EXPERIMENTS.md`).
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 117 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 135 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
@@ -65,10 +65,13 @@ Full records: `experiments/EXPERIMENTS.md`. All synthetic (FormaLens-HardNegativ
 | EXP-0003 | QLoRA, counterfactual negatives | all 1.000 (ceiling) |
 | EXP-0004 | QLoRA, random negatives (control) | all 0.986; reporting period 0.870 |
 | EXP-0005/0006 | stress sets (finer edits, scan, 256 tokens) + training seeds 43, 44 | year-shift gain replicates; counterfactual arm is worse than random on untrained day/month edits |
+| EXP-0007 | H2b: edit-diverse date counterfactuals, held-out date edit (3 folds) | pre-registered criteria all fail; worse than random negatives except at clean 512 |
+| EXP-0008 | H2b: as EXP-0007 with 50 % random negatives | IN PROGRESS |
 
 **H2: not supported as stated; narrower finding supported (synthetic, 3 seeds).** Counterfactual negatives fix the
 edit used in training (year shift: +0.08 to +0.27 over random negatives across the original test and all four stress
 conditions). On untrained edits of the same field (day or month ±1) they are worse than random negatives
 (−0.03 to −0.30), and on scanned or 256-token pages worse than the pretrained model. Overall stress accuracy:
-counterfactual ≈ random at clean 512, lower elsewhere. Next: counterfactuals with edit diversity, tested on held-out
-edit kinds. (`experiments/env/*.json` are hardware measurements, not experiments.)
+counterfactual ≈ random at clean 512, lower elsewhere. **H2b (edit-diverse date counterfactuals, held-out date edit): not supported for counterfactual-only negatives
+(EXP-0007, pre-registered P1–P3 all fail; pooled −0.127 vs random, CI −0.151 to −0.103).** Mixed negatives
+(EXP-0008) running. (`experiments/env/*.json` are hardware measurements, not experiments.)

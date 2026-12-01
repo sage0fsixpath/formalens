@@ -229,10 +229,64 @@ multiplicity-corrected; the day/month harm is consistent in direction across all
 per-seed differences except one (day ±1 at clean 512, seed range −0.07 to +0.01). Training ran at 512 tokens on
 clean pages only. Adapters were trained on a 4-bit base and evaluated on a bf16 base. No real documents were used.
 
-## EXP-0007 / EXP-0008 — H2b: edit-diverse counterfactuals on held-out date edits (IN PROGRESS)
+## EXP-0007 — H2b: edit-diverse counterfactuals on held-out date edits
 
-Pre-registered in `research/HYPOTHESES.md` (H2b) and `training/scripts/summarise_h2b.py` before any result.
-Pipeline: `training/scripts/run_h2b_pipeline.py`. Training data: `hardnegatives_0.2.0-fine_s2026_n400`
-(the EXP-0003 invoices, splits and queries plus finer-edit pages). Folds `holdout_day`, `holdout_month` and
-`holdout_year` (`training/negatives.py`). EXP-0007: counterfactual only. EXP-0008: 50 % random negatives.
-No results yet.
+Pre-registered in `research/HYPOTHESES.md` (H2b) and `training/scripts/summarise_h2b.py`, both committed before any
+result (e8572ce). Pipeline: `training/scripts/run_h2b_pipeline.py`. Training data: `hardnegatives_0.2.0-fine_s2026_n400`
+(the EXP-0003 invoices, splits and queries plus finer-edit pages). Three folds (`training/negatives.py`): each trains
+with two of the three date edits (year, month, day ±1) as counterfactual negatives and holds out the third; other
+attributes use their default edit only. EXP-0003 hyper-parameters, training seed 42, one model per fold. Evaluation:
+the four EXP-0005 stress conditions. Endpoint: each fold's held-out date edit, scored by that fold's model and pooled
+over folds (300 pairs per condition, 1,200 pooled). References: random negatives and year-only counterfactuals
+(EXP-0005/0006), seed-averaged over 3 seeds. CIs: 5,000 document-group bootstrap resamples.
+Results: `experiments/EXP-0007/<fold>/`, `experiments/H2B_summary.json`.
+
+**Held-out date edit, pooled over folds**
+
+| condition | diverse | random | year-only | pretrained | diverse − random (95% CI) |
+|---|---|---|---|---|---|
+| clean 512 | 0.943 | 0.956 | 0.973 | 0.843 | −0.012 (−0.038 to +0.011) |
+| scan 512 | 0.787 | 0.917 | 0.861 | 0.783 | −0.130 (−0.178 to −0.084) |
+| clean 256 | 0.780 | 0.923 | 0.799 | 0.793 | −0.143 (−0.189 to −0.100) |
+| scan 256 | 0.627 | 0.849 | 0.766 | 0.797 | −0.222 (−0.270 to −0.174) |
+
+Pooled over conditions: diverse − random −0.127 (−0.151 to −0.103); diverse − year-only −0.066 (−0.090 to −0.040),
+but this includes the year fold, where year-only trained on the held-out edit. Day and month folds only:
+diverse − year-only +0.002 (−0.029 to +0.034).
+
+**Pre-registered criteria: none met.**
+- P1 (no negative transfer, CI lower bound ≥ −0.03 in every condition): **fails in all four conditions**.
+- P2 (superiority over random, pooled): **fails**; the effect is significantly negative.
+- P3 (diversity beats year-only on day/month): **fails**; no difference.
+
+H2b is **not supported** for the counterfactual-only arm.
+
+**Per fold, held-out edit accuracy** (clean 512 / scan 512 / clean 256 / scan 256)
+
+| fold (held-out edit) | diverse | random | year-only | trained date edits (diverse) |
+|---|---|---|---|---|
+| day ±1 | 0.92 / 0.71 / 0.76 / 0.55 | 0.997 / 0.997 / 0.997 / 0.977 | 0.957 / 0.77 / 0.73 / 0.677 | 1.0 / 0.995 / 0.95 / 0.905 |
+| month ±1 | 0.98 / 0.87 / 0.80 / 0.71 | 0.997 / 0.993 / 0.97 / 0.89 | 0.963 / 0.813 / 0.71 / 0.667 | 1.0 / 1.0 / 0.935 / 0.92 |
+| year ±1 | 0.93 / 0.78 / 0.78 / 0.62 | 0.873 / 0.76 / 0.803 / 0.68 | 1.0 / 1.0 / 0.957 / 0.953 | 1.0 / 1.0 / 1.0 / 0.955 |
+
+Observations (descriptive):
+- Training on day *and* month did not transfer to year: the year fold is no better than random negatives
+  (+0.06, +0.02, −0.02, −0.06) and far below models that trained on year.
+- Adding a second date edit did not protect the third: day and month held-out accuracy is on average the same as with year-only training
+  (day lower, month higher), i.e. the EXP-0005/0006 negative transfer remains.
+- Trained edits stay near ceiling at clean 512 and degrade under scan and 256 tokens, but less than held-out edits.
+- Overall stress accuracy (all edits) is within ±0.02 of random negatives in every fold and condition.
+
+Interpretation: on this data, counterfactual negatives teach the specific visual change they contain. Edit
+diversity among dates did not produce a general "date changed" sensitivity. Random negatives remain the best
+reference for untrained date edits.
+
+**Threats to validity.** One training seed per fold (reference arms have three). Synthetic invoices, one document
+type, one held-out template family. The `holdout_month` run was interrupted twice and resumed from its step-30
+checkpoint; adapter, optimiser, scheduler, Python and torch CPU RNG state and data cursor are restored, CUDA RNG is not.
+`experiments/H2B_pipeline.log` contains mixed UTF-8 / UTF-16 text after the restarts (Windows PowerShell 5.1
+append); per-run logs and result files are unaffected.
+
+## EXP-0008 — H2b: mixed negatives (IN PROGRESS)
+
+As EXP-0007, but each negative is random with probability 0.5. Same folds, seed and evaluation. Running; no results yet.

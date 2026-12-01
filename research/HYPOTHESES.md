@@ -19,7 +19,7 @@ untrained edits of the same attribute (day or month ±1) the counterfactual arm 
 four stress conditions, and worse than the pretrained model under scan or 256 tokens. Overall stress accuracy is no
 better than with random negatives. Untested: (c) mined negatives, the real-document check.
 
-**H2b (replacement, not yet tested).** Counterfactual negatives drawn from *several* edit kinds per attribute (for
+**H2b (replacement).** Counterfactual negatives drawn from *several* edit kinds per attribute (for
 dates: year, month, day), optionally mixed with random negatives, improve discrimination on edit kinds **held out
 from training** over random negatives alone, without the negative transfer seen in EXP-0005/0006.
 
@@ -35,6 +35,8 @@ over 3 seeds. Analysis code: `training/scripts/summarise_h2b.py`.
 H2b counts as supported for an arm if P1 and P2 hold. P3 alone shows that diversity reduces harm without
 beating random negatives. Results are reported whatever the outcome. Expected difficulty: random negatives are
 already at 0.89–1.00 on day and month edits, so P2 depends mostly on the year fold.
+
+*Status 2026-12-01, counterfactual-only arm (EXP-0007): not supported; P1, P2 and P3 all fail.* Held-out date edit, diverse − random: −0.012 (CI −0.038 to +0.011) at clean 512, −0.13 to −0.22 under scan or 256 tokens; pooled −0.127 (−0.151 to −0.103). Day/month folds versus year-only: +0.002 (−0.029 to +0.034). Mixed arm (EXP-0008): running.
 
 **H3 (false-negative control).** Filtering "still relevant" variants (edits that do not change the answer) before training
 gives higher held-out discrimination than treating every edited page as a negative.
