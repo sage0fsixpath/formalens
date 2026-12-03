@@ -1,10 +1,10 @@
 # Project status
 
-Last updated: 2026-11-28. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED / TESTED / EXPERIMENTALLY VALIDATED / BLOCKED.
+Last updated: 2026-12-03. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED / TESTED / EXPERIMENTALLY VALIDATED / BLOCKED.
 Software tests do **not** imply scientific validation. Experiments so far are synthetic only (see `experiments/EXPERIMENTS.md`).
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 135 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 140 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.

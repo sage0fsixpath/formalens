@@ -284,8 +284,8 @@ reference for untrained date edits.
 **Threats to validity.** One training seed per fold (reference arms have three). Synthetic invoices, one document
 type, one held-out template family. The `holdout_month` run was interrupted twice and resumed from its step-30
 checkpoint; adapter, optimiser, scheduler, Python and torch CPU RNG state and data cursor are restored, CUDA RNG is not.
-`experiments/H2B_pipeline.log` contains mixed UTF-8 / UTF-16 text after the restarts (Windows PowerShell 5.1
-append); per-run logs and result files are unaffected.
+`experiments/H2B_pipeline.log` (local only, git-ignored) got UTF-16 text after the restarts (Windows PowerShell 5.1
+append); it was converted back to UTF-8 on 2026-12-03. Per-run logs and result files were never affected.
 
 ## EXP-0008 — H2b: mixed negatives (random with probability 0.5)
 

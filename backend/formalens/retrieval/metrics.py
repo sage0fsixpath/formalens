@@ -59,11 +59,15 @@ def average_precision(ranking: Sequence[str], relevant: set[str]) -> float:
     return total / len(relevant)
 
 
-def ndcg_at_k(ranking: Sequence[str], relevance: Mapping[str, float], k: int) -> float:
+def ndcg_at_k(ranking: Sequence[str], relevance: Mapping[str, float], k: int, gain_fn: str = "exponential") -> float:
+    """nDCG@k. ``gain_fn="exponential"`` uses 2^r − 1; ``"linear"`` uses r, as trec_eval / pytrec_eval (and so the
+    ViDoRe and MTEB leaderboards) do. The two agree for binary relevance."""
     _check_k(k)
+    if gain_fn not in ("exponential", "linear"):
+        raise ValueError(gain_fn)
 
     def gain(r: float) -> float:
-        return 2.0**r - 1.0
+        return 2.0**r - 1.0 if gain_fn == "exponential" else r
 
     dcg = sum(gain(relevance.get(d, 0.0)) / math.log2(i + 1) for i, d in enumerate(ranking[:k], start=1))
     ideal = sorted((r for r in relevance.values() if r > 0), reverse=True)[:k]

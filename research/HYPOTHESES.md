@@ -19,6 +19,15 @@ untrained edits of the same attribute (day or month ±1) the counterfactual arm 
 four stress conditions, and worse than the pretrained model under scan or 256 tokens. Overall stress accuracy is no
 better than with random negatives. Untested: (c) mined negatives, the real-document check.
 
+*Real-document side condition, test fixed 2026-12-03 before any ViDoRe result (EXP-0009,
+`training/scripts/run_vidore_pipeline.py`).* ViDoRe V3 `finance_en` and `hr` (CC-BY-4.0), English queries, full
+subset corpus, 512 visual tokens (the training budget). Arms: pretrained; counterfactual adapters (seeds 42/43/44);
+random-negative adapters (seeds 42/43/44), seed-averaged per query. Endpoint nDCG@5 with linear gain. "No harm" for an
+arm on a subset if the 95% CI lower bound of arm − pretrained is ≥ −0.01 (paired bootstrap over queries, 5,000
+resamples). The pretrained model at the default budget is a sanity check only. The H2 text says "ViDoRe V3
+enterprise subsets"; finance_en and hr were chosen as the two smallest enterprise subsets that fit the local
+compute budget.
+
 **H2b (replacement).** Counterfactual negatives drawn from *several* edit kinds per attribute (for
 dates: year, month, day), optionally mixed with random negatives, improve discrimination on edit kinds **held out
 from training** over random negatives alone, without the negative transfer seen in EXP-0005/0006.

@@ -58,6 +58,20 @@ def test_metrics_known_values():
         recall_at_k(ranking, set(), 1)
 
 
+def test_ndcg_linear_gain_for_graded_relevance():
+    rel = {"a": 2, "b": 1}
+    # Linear gain (trec_eval): DCG = 1 + 2/log2(3), IDCG = 2 + 1/log2(3).
+    assert ndcg_at_k(["b", "a"], rel, 2, gain_fn="linear") == pytest.approx(
+        (1 + 2 / math.log2(3)) / (2 + 1 / math.log2(3))
+    )
+    # Exponential gain: DCG = 1 + 3/log2(3), IDCG = 3 + 1/log2(3).
+    assert ndcg_at_k(["b", "a"], rel, 2) == pytest.approx((1 + 3 / math.log2(3)) / (3 + 1 / math.log2(3)))
+    # Binary relevance: both agree.
+    assert ndcg_at_k(["x", "a"], {"a": 1}, 2, gain_fn="linear") == ndcg_at_k(["x", "a"], {"a": 1}, 2)
+    with pytest.raises(ValueError):
+        ndcg_at_k(["a"], rel, 1, gain_fn="log")
+
+
 def test_evaluate_run_counts_missing_queries_as_zero():
     out = evaluate_run({"q1": ["a"]}, {"q1": {"a": 1}, "q2": {"b": 1}}, ks=(1,))
     assert out["recall@1"] == 0.5 and out["mrr"] == 0.5
