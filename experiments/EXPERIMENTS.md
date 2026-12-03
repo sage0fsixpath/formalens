@@ -331,3 +331,51 @@ sensitivity to date changes. The supported claim stays the narrow one from EXP-0
 
 **Threats to validity.** As EXP-0007: one seed per fold, synthetic data, one document type. The large year-fold
 drop between EXP-0007 and EXP-0008 rests on one seed each and is not explained; treat it as unreplicated.
+
+## EXP-0009 — real-document side condition: ViDoRe V3 finance_en and hr
+
+Pre-registered 2026-12-03 before any ViDoRe result (research/HYPOTHESES.md, real-document side condition). Full
+subset corpora (finance_en 2,942 pages, 309 English queries; hr 1,110 pages, 318 English queries), 512 visual tokens,
+exact MaxSim, nDCG with linear gain. Arms: pretrained; counterfactual adapters (EXP-0003/0006, seeds 42/43/44);
+random-negative adapters (EXP-0004/0006, seeds 42/43/44), seed-averaged per query. Paired query bootstrap, 5,000
+resamples. Results: `experiments/EXP-0009/<arm>/vidore_<subset>_tokens*.json`, `experiments/VIDORE_summary.json`.
+No run was interrupted.
+
+| subset | metric | pretrained | counterfactual | random |
+|---|---|---|---|---|
+| finance_en | nDCG@5 | 0.462 | 0.469 | 0.460 |
+| finance_en | nDCG@10 | 0.493 | 0.495 | 0.490 |
+| finance_en | recall@5 | 0.452 | 0.457 | 0.453 |
+| hr | nDCG@5 | 0.476 | 0.464 | 0.472 |
+| hr | nDCG@10 | 0.505 | 0.502 | 0.504 |
+| hr | recall@5 | 0.425 | 0.407 | 0.422 |
+
+Per-seed nDCG@5 spread is ≤ 0.013 in every arm (finance_en cf 0.466–0.472, random 0.453–0.466; hr cf 0.463–0.465,
+random 0.469–0.475).
+
+**Pre-registered test (arm − pretrained nDCG@5, "no harm" if the 95% CI lower bound ≥ −0.01)**
+
+| subset | arm | difference | 95% CI | no harm shown? |
+|---|---|---|---|---|
+| finance_en | counterfactual | +0.007 | −0.007 to +0.021 | **yes** |
+| finance_en | random | −0.002 | −0.014 to +0.010 | no (inconclusive) |
+| hr | counterfactual | −0.012 | −0.024 to −0.001 | **no** (small, significant drop) |
+| hr | random | −0.003 | −0.015 to +0.007 | no (inconclusive) |
+
+Descriptive: counterfactual − random nDCG@5 is +0.009 (+0.001 to +0.018) on finance_en and −0.009 (−0.017 to
+−0.001) on hr.
+
+**Result.** The side condition is met only for the counterfactual arm on finance_en. On hr the counterfactual
+adapters lower nDCG@5 by about 1.2 points (CI excludes zero); random-negative adapters are inconclusive on both
+subsets (point estimates near zero, CIs reach below −0.01). Every difference between arms is about one nDCG point,
+far smaller than the cost of the 512-token budget itself: the pretrained model at its default budget scores nDCG@5
+0.498 (finance_en) and 0.532 (hr), +0.036 and +0.056 over 512 tokens.
+
+**Sanity check.** Pretrained finance_en nDCG@10 at 512 tokens is 0.493. The ViDoRe V3 paper reports roughly 0.51 for
+ColQwen2 on English finance queries at full resolution (figure taken from a summary of the paper, not verified
+against its table; treat as approximate). Our pretrained run at the default budget gives finance_en nDCG@10 0.530, so the
+evaluation reproduces the expected scale. UNVERIFIED: exact agreement with the leaderboard protocol.
+
+**Threats to validity.** Two subsets out of the ViDoRe V3 enterprise set, English queries only; adapters trained at
+512 tokens are not tested at full resolution; the no-harm margin (−0.01) was set by us; arm differences are close
+to the margin, so the verdicts for random negatives are inconclusive rather than negative.

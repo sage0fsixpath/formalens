@@ -67,6 +67,7 @@ Full records: `experiments/EXPERIMENTS.md`. All synthetic (FormaLens-HardNegativ
 | EXP-0005/0006 | stress sets (finer edits, scan, 256 tokens) + training seeds 43, 44 | year-shift gain replicates; counterfactual arm is worse than random on untrained day/month edits |
 | EXP-0007 | H2b: edit-diverse date counterfactuals, held-out date edit (3 folds) | pre-registered criteria all fail; worse than random negatives except at clean 512 |
 | EXP-0008 | H2b: as EXP-0007 with 50 % random negatives | P1, P2 fail, P3 holds; still below random negatives on held-out date edits |
+| EXP-0009 | real documents: ViDoRe V3 finance_en + hr, all H2 adapters, 512 tokens | no harm shown only for counterfactual on finance_en; counterfactual −0.012 nDCG@5 on hr (CI −0.024 to −0.001); 512 tokens costs 0.04–0.06 vs default |
 
 **H2: not supported as stated; narrower finding supported (synthetic, 3 seeds).** Counterfactual negatives fix the
 edit used in training (year shift: +0.08 to +0.27 over random negatives across the original test and all four stress
@@ -74,4 +75,4 @@ conditions). On untrained edits of the same field (day or month ±1) they are wo
 (−0.03 to −0.30), and on scanned or 256-token pages worse than the pretrained model. Overall stress accuracy:
 counterfactual ≈ random at clean 512, lower elsewhere. **H2b (edit-diverse date counterfactuals, held-out date edit): not supported for counterfactual-only negatives
 (EXP-0007, pre-registered P1–P3 all fail; pooled −0.127 vs random, CI −0.151 to −0.103).** Mixed negatives
-(EXP-0008): also not supported (P1, P2 fail; P3 holds; pooled −0.114 vs random, CI −0.138 to −0.091). (`experiments/env/*.json` are hardware measurements, not experiments.)
+(EXP-0008): also not supported (P1, P2 fail; P3 holds; pooled −0.114 vs random, CI −0.138 to −0.091). **Real-document side condition (EXP-0009, ViDoRe V3):** met only for counterfactual adapters on finance_en; on hr they cost 1.2 nDCG@5 points; random-negative adapters inconclusive. (`experiments/env/*.json` are hardware measurements, not experiments.)

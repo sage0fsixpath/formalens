@@ -40,6 +40,9 @@ arm on a subset if the 95% CI lower bound of arm − pretrained is ≥ −0.01 (
 resamples). The pretrained model at the default budget is a sanity check only. The H2 text says "ViDoRe V3
 enterprise subsets"; finance_en and hr were chosen as the two smallest enterprise subsets that fit the local
 compute budget.
+**Result (EXP-0009, 2026-12-03):** no harm shown for counterfactual adapters on finance_en (+0.007, CI −0.007 to
++0.021); not met on hr (−0.012, CI −0.024 to −0.001). Random-negative adapters: inconclusive on both (CI lower bounds
+−0.014, −0.015). See experiments/EXPERIMENTS.md#exp-0009.
 
 **H2b (replacement).** Counterfactual negatives drawn from *several* edit kinds per attribute (for
 dates: year, month, day), optionally mixed with random negatives, improve discrimination on edit kinds **held out

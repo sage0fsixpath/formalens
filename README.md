@@ -48,7 +48,8 @@ become *harder* than with random negatives (for example 0.68 vs 0.98 on day ±1 
 Overall, counterfactual negatives do not beat random negatives there. A pre-registered follow-up (EXP-0007) trained
 on two of three date edits and tested on the third: edit diversity did not help (held-out accuracy below random
 negatives by 0.13 to 0.22 on scanned or 256-token pages), and mixing in 50 % random negatives (EXP-0008) did not
-close the gap. See
+close the gap. On real enterprise pages (ViDoRe V3 finance and HR, EXP-0009) the adapters change nDCG@5 by about
+one point either way: no harm shown on finance, a small drop (−0.012) on HR for counterfactual training. See
 [experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md#exp-0005--exp-0006--stress-test-and-seed-replication).
 
 ## What works now (tested)
