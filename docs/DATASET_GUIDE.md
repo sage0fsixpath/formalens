@@ -37,6 +37,30 @@ Records store these boxes as `form_field` regions of the positive and negative p
 ```
 Images are git-ignored. `stats.json` holds label counts; the manifest SHA-256 is recorded by each experiment.
 
-### Known limitations of the pilot
-- One document type (invoices), two templates, one bundled font. No scan noise or other meaning-preserving augmentations yet.
+## Second document type: income statements (v0.3.0, `doc_type="statement"`)
+
+`formalens.synth.statements`: a one-period consolidated income statement (7 lines: revenue, cost of sales, gross
+profit, operating expenses, operating profit, income tax, net income) whose figures are internally consistent.
+Two template families: `statement_a` (`fs_classic`, train/validation/controller) and `statement_b` (`fs_banded`,
+shaded rows, right-aligned header, larger font; **held out for test**). Spec ids start with `fs`.
+
+| Edit | What changes | Kept consistent |
+|---|---|---|
+| `company` | fictitious company name | — |
+| `period` | fiscal year ±1 (all period strings on the page) | — |
+| `revenue` | revenue and cost of sales by the same amount | gross profit and every line below |
+| `net_income` | income tax and net income by opposite amounts | operating profit and above |
+| `unit` | stated unit / scale (e.g. "USD millions" → "EUR thousands") | **every number** |
+
+Queries (one per attribute) and answers are in `statements.QUERY_TEMPLATES` / `ANSWER_ATTRIBUTES`; the three-way
+labels follow the same rules as invoices. Every negative records its `edit` name. Invoice builds are unchanged by
+this addition (checked byte-for-byte against a reference build).
+
+```powershell
+.\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0,'backend'); from formalens.synth.hardnegatives import build; build('datasets/generated/statements_0.3.0-statement_s2027_n200', 200, 2027, doc_type='statement', version='0.3.0-statement')"
+```
+
+### Known limitations
+- Two document types (invoices, income statements), two templates each, one bundled font. Scan noise exists only
+  for the stress sets (`degrade=True`).
 - Synthetic results must not be presented as real-world generalisation. Real-document evaluation (ViDoRe V3 enterprise subsets) is separate.

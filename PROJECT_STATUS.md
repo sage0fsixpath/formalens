@@ -4,7 +4,7 @@ Last updated: 2026-12-03. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED
 Software tests do **not** imply scientific validation. Experiments so far are synthetic only (see `experiments/EXPERIMENTS.md`).
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 145 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 188 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
@@ -24,7 +24,7 @@ Software tests do **not** imply scientific validation. Experiments so far are sy
 | Multi-vector index | TESTED | exact NumPy MaxSim (equal to the loop reference), persistence, removal by document | Qdrant multivector not yet integrated |
 | ColQwen2 embedder + visual page retrieval | TESTED (real model) | lazy load/unload, bf16 on Ampere, padding removed, per-model embedding cache; real test ranks the right page first for 2/2 queries | measured peak 4.60 GB VRAM |
 | Hybrid fusion (`formalens.fusion`) | TESTED | min–max / z-score normalisation, RRF, weighted fusion with non-negative, sum-to-one weights | learned routing not started (baseline only, not novel) |
-| FormaLens-HardNegatives generator (`formalens.synth`) | TESTED | invoices, 2 templates, 6 single-attribute counterfactuals, three-way labels (irrelevant / still_relevant / conflicting), verified negatives, field boxes, template-family hold-out | pilot only: one document type, no scan noise; see docs/DATASET_GUIDE.md |
+| FormaLens-HardNegatives generator (`formalens.synth`) | TESTED | invoices (2 templates, 6 single-attribute counterfactuals) and income statements (2 templates, 5 counterfactuals incl. unit/scale change with identical numbers), three-way labels (irrelevant / still_relevant / conflicting), verified negatives, field boxes, template-family hold-out | synthetic only; statements not yet used in training or experiments; see docs/DATASET_GUIDE.md |
 | Sensitivity evaluation (`formalens.synth.evaluate`) | TESTED | pairwise accuracy per attribute, document-group bootstrap CI, paired bootstrap comparison | used in EXP-0001 to EXP-0004 |
 | Retrieval losses (`training/losses`) | TESTED | masked MaxSim, InfoNCE with false-negative masking, hard-negative margin; gradient and optimisation tests | region loss not implemented |
 | QLoRA training script | TESTED (real runs) | 4-bit NF4 + released ColQwen2 adapter, explicit negatives (counterfactual / random / none), resumable checkpoints, profiling mode; 3.34 GB peak VRAM, ~77 s per step (8 queries) | micro-batch 1 saturates the loss early; mined-negative arm not implemented |

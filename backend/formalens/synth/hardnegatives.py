@@ -1,9 +1,12 @@
-"""Build FormaLens-HardNegatives (pilot: invoices) as images + a JSONL manifest of RetrievalRecord.
+"""Build FormaLens-HardNegatives as images + a JSONL manifest of RetrievalRecord.
+
+Document types: ``invoice`` (default; the 0.1.0 pilot) and ``statement`` (income statements), see
+:mod:`formalens.synth.doctypes`.
 
 Leakage control: the split is decided per *source spec* and per *template family* **before** variants are made,
-and every variant inherits its source's split and ``document_group_id``. The ``inv_modern`` template family is
-held out entirely for test (cross-template generalisation); ``inv_classic`` specs are split train / validation /
-controller by a seeded hash of the spec id.
+and every variant inherits its source's split and ``document_group_id``. Each type has one template family held out
+entirely for test (cross-template generalisation: ``invoice_b``, ``statement_b``); the other family's specs are
+split train / validation / controller by a seeded hash of the spec id.
 """
 
 from __future__ import annotations
@@ -14,13 +17,13 @@ import random
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
-from formalens.schemas.common import AnnotationSource, Domain, RegionType
+from formalens.schemas.common import AnnotationSource, RegionType
 from formalens.schemas.training import (
     Answer,
     GenerationInfo,
     NegativeRef,
-    NegativeType,
     PageRef,
     RegionRef,
     RetrievalRecord,
@@ -28,34 +31,13 @@ from formalens.schemas.training import (
     ValidationStatus,
 )
 from formalens.synth.degrade import scan_degrade
-from formalens.synth.invoices import (
-    ATTRIBUTES,
-    CONFLICTING,
-    EDIT_KINDS,
-    IRRELEVANT,
-    STILL_RELEVANT,
-    TEMPLATES,
-    InvoiceSpec,
-    counterfactual,
-    make_answer,
-    make_query,
-    query_attributes,
-    random_spec,
-    relevance,
-    render,
-)
+from formalens.synth.doctypes import DOC_TYPES
+from formalens.synth.invoices import CONFLICTING, IRRELEVANT, STILL_RELEVANT
 
 DATASET = "formalens_hardnegatives"
 VERSION = "0.1.0-pilot"
 
-NEG_TYPE = {
-    "invoice_id": NegativeType.INVOICE_ID_CHANGE,
-    "issue_date": NegativeType.REPORTING_PERIOD_MISMATCH,
-    "vendor": NegativeType.ENTITY_SUBSTITUTION,
-    "total": NegativeType.NUMERIC_VALUE_CHANGE,
-    "currency": NegativeType.UNIT_CHANGE,
-    "payment_terms": NegativeType.FORM_VALUE_CHANGE,
-}
+NEG_TYPE = DOC_TYPES["invoice"].neg_type  # kept for importers of the invoice-only API
 
 
 @dataclass
@@ -68,20 +50,20 @@ class BuildStats:
 
 
 def assign_split(spec_id: str, template_family: str, seed: int) -> Split:
-    if template_family == "invoice_b":
+    if template_family in {dt.test_family for dt in DOC_TYPES.values()}:
         return Split.TEST
     h = int(hashlib.sha256(f"{seed}:{spec_id}".encode()).hexdigest(), 16) % 100
     return Split.VALIDATION if h < 15 else Split.CONTROLLER if h < 25 else Split.TRAIN
 
 
-def _verify(query_spec: InvoiceSpec, attr: str, neg: InvoiceSpec) -> ValidationStatus:
+def _verify(query_spec: Any, attr: str, neg: Any, query_attributes: Any) -> ValidationStatus:
     """Independent check on rendered strings: a query value must be missing from the negative's fields."""
     q, n = query_spec.field_text(), neg.field_text()
     differs = [k for k in query_attributes(attr) if q[k] != n[k]]
     return ValidationStatus.VERIFIED if differs else ValidationStatus.REJECTED
 
 
-def _page_ref(pages: dict[str, tuple[InvoiceSpec, dict]], s: InvoiceSpec, attr: str) -> PageRef:
+def _page_ref(pages: dict[str, tuple[Any, dict]], s: Any, attr: str, query_attributes: Any) -> PageRef:
     """Page reference whose regions are the boxes of the attributes named in (or decisive for) the query."""
     boxes = pages[s.spec_id][1]["boxes"]
     regs = [
@@ -101,13 +83,19 @@ def build(
     fine_edits: bool = False,
     degrade: bool = False,
     version: str = VERSION,
+    doc_type: str = "invoice",
 ) -> BuildStats:
     """Build the dataset. The keyword options define stress test sets (defaults reproduce the 0.1.0 pilot exactly).
 
     families   – restrict to these template families (e.g. ``("invoice_b",)`` = held-out test family only);
     fine_edits – also make the finer edits in :data:`EDIT_KINDS`, and record each negative's ``edit`` name;
-    degrade    – apply :func:`scan_degrade` to every page (own seeded stream, so specs and values are unchanged).
+    degrade    – apply :func:`scan_degrade` to every page (own seeded stream, so specs and values are unchanged);
+    doc_type   – ``invoice`` (default) or ``statement``.
     """
+    dt = DOC_TYPES[doc_type]
+    mod = dt.module
+    TEMPLATES, ATTRIBUTES, EDIT_KINDS = mod.TEMPLATES, mod.ATTRIBUTES, mod.EDIT_KINDS
+    query_attributes = mod.query_attributes
     out_dir = Path(out_dir)
     img_dir = out_dir / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
@@ -127,12 +115,12 @@ def build(
             tpl = TEMPLATES[tpl_ids[i % len(tpl_ids)]]
             spec_seed = rng.randrange(2**31)
             srng = random.Random(spec_seed)
-            spec = random_spec(srng, f"inv{i:05d}")
+            spec = mod.random_spec(srng, f"{dt.id_prefix}{i:05d}")
             split = assign_split(spec.spec_id, tpl.family, seed)
 
-            pages: dict[str, tuple[InvoiceSpec, dict]] = {}
-            for s in [spec] + [counterfactual(spec, a, srng, k) for a, k in edits]:
-                r = render(s, tpl)
+            pages: dict[str, tuple[Any, dict]] = {}
+            for s in [spec] + [mod.counterfactual(spec, a, srng, k) for a, k in edits]:
+                r = mod.render(s, tpl)
                 image, boxes = r.image, r.field_boxes
                 if degrade:
                     drng = random.Random(f"degrade:{seed}:{s.spec_id}")
@@ -142,8 +130,8 @@ def build(
                 pages[s.spec_id] = (s, {"path": rel, "boxes": boxes})
                 n_images += 1
 
-            def ref(s: InvoiceSpec, attr: str) -> PageRef:
-                return _page_ref(pages, s, attr)  # noqa: B023 - called only within this iteration
+            def ref(s: Any, attr: str) -> PageRef:
+                return _page_ref(pages, s, attr, query_attributes)  # noqa: B023 - called only within this iteration
 
             for attr in ATTRIBUTES:
                 negs, also, conf = [], [], []
@@ -152,16 +140,16 @@ def build(
                         continue
                     edit = vid.rsplit("__", 1)[1]
                     changed = edit.split("@", 1)[0]
-                    lab = relevance(spec, attr, v)
+                    lab = mod.relevance(spec, attr, v)
                     labels[(attr, edit, lab)] += 1
                     if lab == IRRELEVANT:
                         neg_ref = ref(v, attr)
                         negs.append(
                             NegativeRef(
                                 **neg_ref.model_dump(),
-                                negative_type=NEG_TYPE[changed],
-                                validation_status=_verify(spec, attr, v),
-                                edit=edit if fine_edits else None,
+                                negative_type=dt.neg_type[changed],
+                                validation_status=_verify(spec, attr, v, query_attributes),
+                                edit=edit if fine_edits or dt.record_edit_always else None,
                             )
                         )
                     elif lab == STILL_RELEVANT:
@@ -174,13 +162,15 @@ def build(
                     source_document_id=spec.spec_id,
                     document_group_id=spec.spec_id,
                     split=split,
-                    domain=Domain.INVOICE,
-                    query=make_query(spec, attr),
+                    domain=dt.domain,
+                    query=mod.make_query(spec, attr),
                     positives=[ref(spec, attr)],
                     negatives=negs,
                     also_relevant=also,
                     conflicting=conf,
-                    answer=Answer(text=make_answer(spec, attr), annotation_source=AnnotationSource.VERIFIED_REFERENCE),
+                    answer=Answer(
+                        text=mod.make_answer(spec, attr), annotation_source=AnnotationSource.VERIFIED_REFERENCE
+                    ),
                     is_synthetic=True,
                     generation=GenerationInfo(
                         template_id=tpl.template_id,
@@ -192,6 +182,7 @@ def build(
                         expected_relevance="positive",
                     ),
                     provenance=f"formalens.synth.hardnegatives {version} seed={seed}"
+                    + (f" doc_type={doc_type}" if doc_type != "invoice" else "")
                     + (f" families={','.join(families)}" if families else "")
                     + (" fine_edits" if fine_edits else "")
                     + (" scan_degraded" if degrade else ""),
@@ -205,6 +196,7 @@ def build(
             {
                 "dataset": DATASET,
                 "version": version,
+                **({"doc_type": doc_type} if doc_type != "invoice" else {}),
                 "seed": seed,
                 "families": list(families) if families else "all",
                 "fine_edits": fine_edits,
