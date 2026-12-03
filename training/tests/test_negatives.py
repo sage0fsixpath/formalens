@@ -15,7 +15,9 @@ from negatives import (  # noqa: E402
     HELD_OUT,
     allowed_negatives,
     choose_negative,
+    other_groups,
     resolve_edits,
+    top_k_mined,
 )
 
 
@@ -98,3 +100,26 @@ def test_resolve_edits():
     assert resolve_edits("") is None and resolve_edits(None) is None
     assert resolve_edits("holdout_month") == FOLDS["holdout_month"]
     assert resolve_edits("issue_date, total") == {"issue_date", "total"}
+
+
+def test_top_k_mined_excludes_own_group_and_ranks(pilot_records):
+    pool = _pool(pilot_records)
+    r = pilot_records[0]
+    own = f"images/{r.document_group_id}"
+    scores = [10.0 if p.startswith(own) else float(i) for i, p in enumerate(pool)]
+    got = top_k_mined(r, scores, pool, 2)
+    others = other_groups(r, pool)
+    assert got == sorted(others, key=lambda p: -pool.index(p))[:2]
+    assert not any(p.startswith(own) for p in got)
+    # Ties resolved by pool order.
+    assert top_k_mined(r, [0.0] * len(pool), pool, 1) == others[:1]
+
+
+def test_mined_mode(pilot_records):
+    pool = _pool(pilot_records)
+    r = pilot_records[0]
+    mined = {r.id: ["images/a.png", "images/b.png"]}
+    picks = {choose_negative(r, "mined", random.Random(i), pool, mined=mined) for i in range(30)}
+    assert picks == {"images/a.png", "images/b.png"}
+    with pytest.raises(ValueError):
+        choose_negative(r, "mined", random.Random(0), pool)

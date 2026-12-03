@@ -44,10 +44,18 @@ SHARD = 100
 _savez: Any = np.savez  # numpy stubs reject **kwargs of arrays
 
 
+PATTERNS = ["corpus/*", "queries/*", "qrels/*", "documents_metadata/*", "README.md"]
+
+
 def subset_dir(subset: str) -> Path:
+    """Local snapshot of the subset (page parquets only, no PDFs), downloaded beforehand with ``PATTERNS``."""
     from huggingface_hub import snapshot_download
 
-    return Path(snapshot_download(f"vidore/vidore_v3_{subset}", repo_type="dataset", local_files_only=True))
+    return Path(
+        snapshot_download(
+            f"vidore/vidore_v3_{subset}", repo_type="dataset", allow_patterns=PATTERNS, local_files_only=True
+        )
+    )
 
 
 def _slug(model_id: str) -> str:
@@ -134,9 +142,10 @@ def main() -> int:
     emb.unload()
 
     page_ids = list(pages)
-    if args.limit_pages:  # smoke test: keep only queries whose relevant pages are all in the subset
+    if args.limit_pages:  # smoke test: queries with a relevant page in the sample, judged on those pages only
         keep = set(page_ids)
-        qrels = {q: r for q, r in qrels.items() if set(r) <= keep}
+        qrels = {q: {d: s for d, s in r.items() if d in keep} for q, r in qrels.items()}
+        qrels = {q: r for q, r in qrels.items() if r}
         qids = [q for q in qids if q in qrels]
         qemb = [qemb[i] for i, q in enumerate(sorted(queries, key=int)) if q in qrels]
     scores = maxsim_matrix(qemb, [pages[p] for p in page_ids])

@@ -11,6 +11,7 @@ Negative strategies (see ``training/negatives.py``):
   counterfactual – one verified FormaLens negative per query (sampled), optionally limited by ``--edits``
   random         – a random page from another document group
   mixed          – random with probability ``--mix-random-p``, otherwise counterfactual
+  mined          – one of the pretrained model's top-k pages of other document groups (``--mined-file``)
   none           – in-batch negatives only (standard fine-tuning)
 
 False negatives: any candidate whose image is the query's positive, an ``also_relevant`` page or a
@@ -73,6 +74,7 @@ def main() -> int:
     ap.add_argument("--negatives", choices=MODES, default="counterfactual")
     ap.add_argument("--edits", default="", help="allowed counterfactual edits: a fold name or comma-separated list")
     ap.add_argument("--mix-random-p", type=float, default=0.5, help="random-negative probability for 'mixed'")
+    ap.add_argument("--mined-file", type=Path, default=None, help="JSON from mine_negatives.py (mode 'mined')")
     ap.add_argument("--micro-batch", type=int, default=2)
     ap.add_argument("--grad-accum", type=int, default=8)
     ap.add_argument("--lr", type=float, default=5e-5)
@@ -99,6 +101,14 @@ def main() -> int:
             raise SystemExit(f"--edits names not in the manifest: {sorted(unknown)}")
         if args.negatives in ("counterfactual", "mixed"):
             records = [r for r in records if allowed_negatives(r, edits)]
+    mined = None
+    if args.negatives == "mined":
+        if args.mined_file is None:
+            raise SystemExit("--negatives mined needs --mined-file")
+        mined = json.loads(args.mined_file.read_text("utf-8"))["negatives"]
+        missing = [r.id for r in records if not mined.get(r.id)]
+        if missing:
+            raise SystemExit(f"{len(missing)} training queries have no mined negatives, e.g. {missing[0]}")
     print(f"{len(records)} training queries; negatives={args.negatives}; edits={sorted(edits) if edits else 'all'}")
 
     model, processor = load_model(args.max_image_tokens, args.lora_r)
@@ -143,7 +153,7 @@ def main() -> int:
             pos_paths = [r.positives[0].image_path for r in batch]
             neg_paths, owner = [], []
             for b, r in enumerate(batch):
-                neg = choose_negative(r, args.negatives, rng, all_pages, edits, args.mix_random_p)
+                neg = choose_negative(r, args.negatives, rng, all_pages, edits, args.mix_random_p, mined)
                 if neg is not None:
                     neg_paths.append(neg)
                     owner.append(b)

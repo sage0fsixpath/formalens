@@ -19,6 +19,13 @@ untrained edits of the same attribute (day or month ±1) the counterfactual arm 
 four stress conditions, and worse than the pretrained model under scan or 256 tokens. Overall stress accuracy is no
 better than with random negatives. Untested: (c) mined negatives, the real-document check.
 
+*Control (c), mined negatives, test fixed 2026-12-03 before any EXP-0010 result
+(`training/scripts/run_mined_pipeline.py`).* Mined arm: per training query, one of the pretrained model's top-8 pages
+of other document groups (same pool as the random arm), seeds 42/43/44, otherwise the EXP-0003 recipe. Primary:
+cf − mined on the original held-out-family test, reporting-period pairs and all pairs; "cf beats mined" if the 95%
+CI lower bound (document-group bootstrap, seed-averaged pairs) is > 0. Secondary: mined − random, mined − base, the
+same per edit on the four stress conditions, and ViDoRe nDCG@5 of the mined adapters.
+
 *Real-document side condition, test fixed 2026-12-03 before any ViDoRe result (EXP-0009,
 `training/scripts/run_vidore_pipeline.py`).* ViDoRe V3 `finance_en` and `hr` (CC-BY-4.0), English queries, full
 subset corpus, 512 visual tokens (the training budget). Arms: pretrained; counterfactual adapters (seeds 42/43/44);

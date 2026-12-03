@@ -5,6 +5,8 @@ Modes
 counterfactual – one verified FormaLens negative of the query, sampled uniformly from the allowed edit kinds
 random         – the original page of another document group
 mixed          – random with probability ``mix_random_p``, otherwise counterfactual
+mined          – one of the top-k pages of *other* document groups ranked by the pretrained model for the query
+                 (pool identical to ``random``; mined once with ``training/scripts/mine_negatives.py``)
 none           – no explicit negative
 
 ``edits`` is an allow-list of edit names (``"issue_date"``, ``"issue_date@month"``, ...). It needs a manifest built
@@ -15,11 +17,11 @@ and the random-number use is identical to the original training script, so earli
 from __future__ import annotations
 
 import random
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 
 from formalens.schemas.training import NegativeRef, RetrievalRecord, ValidationStatus
 
-MODES = ("counterfactual", "random", "mixed", "none")
+MODES = ("counterfactual", "random", "mixed", "mined", "none")
 
 # Default (coarse) edit of each attribute; the edit name equals the attribute name.
 DEFAULT_EDITS = frozenset({"invoice_id", "issue_date", "vendor", "total", "currency", "payment_terms"})
@@ -51,6 +53,7 @@ def choose_negative(
     pool: Sequence[str],
     edits: Collection[str] | None = None,
     mix_random_p: float = 0.5,
+    mined: Mapping[str, Sequence[str]] | None = None,
 ) -> str | None:
     """Image path of the negative for ``record`` (``None`` for mode ``none``)."""
     if mode == "none":
@@ -63,9 +66,24 @@ def choose_negative(
             raise ValueError(f"no allowed negative for {record.id}")
         return rng.choice(cands).image_path
     if mode == "random":
-        others = [p for p in pool if not p.startswith(f"images/{record.document_group_id}")]
-        return rng.choice(others)
+        return rng.choice(other_groups(record, pool))
+    if mode == "mined":
+        if mined is None or not mined.get(record.id):
+            raise ValueError(f"no mined negatives for {record.id}")
+        return rng.choice(list(mined[record.id]))
     raise ValueError(mode)
+
+
+def other_groups(record: RetrievalRecord, pool: Sequence[str]) -> list[str]:
+    """Pages of ``pool`` that do not belong to the query's own document group (the random / mined pool)."""
+    return [p for p in pool if not p.startswith(f"images/{record.document_group_id}")]
+
+
+def top_k_mined(record: RetrievalRecord, scores: Sequence[float], pool: Sequence[str], k: int) -> list[str]:
+    """Top ``k`` pages of other document groups; ``scores`` aligned with ``pool``, ties by pool order."""
+    own = f"images/{record.document_group_id}"
+    ranked = sorted(range(len(pool)), key=lambda i: (-float(scores[i]), i))
+    return [pool[i] for i in ranked if not pool[i].startswith(own)][:k]
 
 
 def resolve_edits(spec: str | None) -> frozenset[str] | None:
