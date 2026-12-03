@@ -125,3 +125,45 @@ def test_api_key_and_rate_limit(api_settings):
     h = {"X-API-Key": "test-key"}
     codes = [c.get(f"{API}/workspaces", headers=h).status_code for _ in range(4)]
     assert codes == [200, 200, 200, 429]
+
+
+def _wait_job(client, ws, job_id, timeout=30.0):
+    import time
+
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        j = client.get(f"{API}/jobs/{job_id}", headers={"X-Workspace-ID": ws}).json()
+        if j["status"] in ("succeeded", "failed"):
+            return j
+        time.sleep(0.05)
+    raise AssertionError(f"job {job_id} still {j['status']}")
+
+
+def test_background_upload_succeeds_and_fails_cleanly(client):
+    ws = _ws(client)
+    h = {"X-Workspace-ID": ws}
+    r = client.post(f"{API}/documents/upload?wait=false", headers=h, files={"file": ("p.pdf", POLICY)})
+    assert r.status_code == 202, r.text
+    assert r.json()["status"] == "queued" and r.json()["document_id"] is None
+    done = _wait_job(client, ws, r.json()["id"])
+    assert done["status"] == "succeeded" and done["finished_at"]
+    assert done["document_id"] in {d["document_id"] for d in client.get(f"{API}/documents", headers=h).json()["items"]}
+    # A file that fails validation inside the worker is recorded as a failed job, not lost.
+    bad = client.post(f"{API}/documents/upload?wait=false", headers=h, files={"file": ("x.pdf", b"not a pdf")})
+    assert bad.status_code == 202
+    failed = _wait_job(client, ws, bad.json()["id"])
+    assert failed["status"] == "failed" and failed["error"].startswith("unsupported_file_type:")
+
+
+def test_restart_marks_unfinished_jobs_failed(api_settings):
+    from formalens.database.models import Job, make_engine, make_session_factory
+
+    c1 = TestClient(create_app(api_settings))
+    ws = _ws(c1)
+    sessions = make_session_factory(make_engine(api_settings.database_url))
+    with sessions() as s:
+        s.add(Job(id="stalejob", workspace_id=ws, kind="ingest", status="running"))
+        s.commit()
+    c2 = TestClient(create_app(api_settings))  # simulated restart
+    j = c2.get(f"{API}/jobs/stalejob", headers={"X-Workspace-ID": ws}).json()
+    assert j["status"] == "failed" and j["error"].startswith("interrupted")

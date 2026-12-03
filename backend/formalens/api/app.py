@@ -1,6 +1,8 @@
 """FormaLens REST API (``/api/v1``). Run: ``uvicorn formalens.api.app:create_app --factory``.
 
-Current scope (honest): ingestion runs synchronously inside the upload request and is recorded as a job;
+Current scope (honest): ingestion runs inside the upload request by default; with ``?wait=false`` it is queued
+on one in-process worker thread and the request returns 202 with the job (poll ``GET /jobs/{id}``). The queue is
+not durable: jobs still queued or running when the server stops are marked failed at the next start.
 search supports text (BM25 with evidence boxes), visual (ColQwen2, opt-in via FORMALENS_VISUAL_RETRIEVAL) and
 hybrid (reciprocal rank fusion of both). Answer generation, extraction and comparison endpoints are not built yet.
 """
@@ -8,10 +10,12 @@ hybrid (reciprocal rank fusion of both). Answer generation, extraction and compa
 # No `from __future__ import annotations` here: FastAPI must resolve the dependency aliases (DB, WS) defined
 # inside create_app at runtime.
 import logging
+import threading
 import time
 import uuid
 from collections import defaultdict, deque
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from typing import Annotated, Any
 
@@ -71,8 +75,51 @@ class Services:
         db_url = settings.database_url
         self.sessions: sessionmaker = make_session_factory(make_engine(db_url))
         self.limiter = RateLimiter(settings.rate_limit_per_minute)
+        # One ingestion at a time (synchronous uploads and the background worker share the lock).
+        self.ingest_lock = threading.Lock()
+        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="formalens-ingest")
+        self._fail_interrupted_jobs()
         self._ocr: Any = None
         self._embedder: Any = None
+
+    def _fail_interrupted_jobs(self) -> None:
+        with self.sessions() as s:
+            stale = s.query(Job).filter(Job.status.in_(("queued", "running"))).all()
+            for j in stale:
+                j.status, j.finished_at = "failed", _utc()
+                j.error = "interrupted: server stopped before the job finished"
+            s.commit()
+
+    def ingest(self, job_id: str, data: bytes, filename: str, workspace_id: str) -> tuple[Any, Job]:
+        """Run one ingestion job and record its outcome; re-raises ingestion errors after recording them."""
+        with self.sessions() as s:
+            job = s.get(Job, job_id)
+            assert job is not None
+            job.status = "running"
+            s.commit()
+            try:
+                with self.ingest_lock:
+                    res = ingest_bytes(data, filename, workspace_id, self.store, self.settings, ocr=self.ocr)
+            except FormaLensError as e:
+                job.status, job.error, job.finished_at = "failed", f"{e.code}: {e.message}", _utc()
+                s.commit()
+                raise
+            except Exception as e:  # background jobs must never die silently
+                job.status, job.error, job.finished_at = "failed", f"internal_error: {type(e).__name__}", _utc()
+                s.commit()
+                raise
+            job.status, job.document_id, job.finished_at = "succeeded", res.record.document_id, _utc()
+            s.commit()
+            return res, job
+
+    def ingest_background(self, job_id: str, data: bytes, filename: str, workspace_id: str) -> None:
+        def task() -> None:
+            try:
+                self.ingest(job_id, data, filename, workspace_id)
+            except Exception:
+                log.exception("background ingestion job %s failed", job_id)
+
+        self.worker.submit(task)
 
     @property
     def ocr(self) -> Any:
@@ -95,6 +142,10 @@ class Services:
 
             self._embedder = ColQwen2Embedder()
         return self._embedder
+
+
+def _utc() -> datetime:
+    return datetime.now(UTC)
 
 
 def _job_out(j: Job) -> JobOut:
@@ -235,8 +286,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ]
 
     # ------------------------------------------------------------ documents
-    @app.post(f"{API}/documents/upload", status_code=201)
-    async def upload(ws: WS, s: DB, file: Annotated[UploadFile, File()]) -> UploadOut:
+    @app.post(f"{API}/documents/upload", status_code=201, response_model=None)
+    async def upload(
+        ws: WS, s: DB, file: Annotated[UploadFile, File()], wait: Annotated[bool, Query()] = True
+    ) -> UploadOut | JSONResponse:
         limit = settings.max_upload_bytes
         chunks, size = [], 0
         while chunk := await file.read(1024 * 1024):
@@ -244,18 +297,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if size > limit:
                 raise FileTooLarge(f"upload exceeds {limit} bytes", limit=limit)
             chunks.append(chunk)
-        job = Job(id=uuid.uuid4().hex, workspace_id=ws, kind="ingest", status="running")
+        job = Job(id=uuid.uuid4().hex, workspace_id=ws, kind="ingest", status="queued")
         s.add(job)
         s.commit()
-        try:
-            res = ingest_bytes(b"".join(chunks), file.filename or "upload", ws, svc.store, settings, ocr=svc.ocr)
-        except FormaLensError as e:
-            job.status, job.error, job.finished_at = "failed", f"{e.code}: {e.message}", datetime.now(UTC)
-            s.commit()
-            raise
-        job.status, job.document_id, job.finished_at = "succeeded", res.record.document_id, datetime.now(UTC)
-        s.commit()
-        return UploadOut(document_id=res.record.document_id, duplicate=res.duplicate, job=_job_out(job))
+        data, name = b"".join(chunks), file.filename or "upload"
+        if not wait:
+            svc.ingest_background(job.id, data, name, ws)
+            return JSONResponse(status_code=202, content=_job_out(job).model_dump(mode="json"))
+        res, done = svc.ingest(job.id, data, name, ws)
+        return UploadOut(document_id=res.record.document_id, duplicate=res.duplicate, job=_job_out(done))
 
     @app.get(f"{API}/documents")
     def list_documents(

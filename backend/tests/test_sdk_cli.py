@@ -44,6 +44,18 @@ def test_sync_sdk_end_to_end(app, tmp_path):
     assert e.value.status == 404 and e.value.code == "not_found" and e.value.request_id
 
 
+def test_sync_sdk_background_submit(app, tmp_path):
+    f = tmp_path / "manual.pdf"
+    f.write_bytes(PDF)
+    fl = FormaLens(client=TestClient(app), retries=0)
+    ws = fl.create_workspace("Queue")
+    queued = fl.submit(f, ws.id)
+    assert queued.status == "queued" and queued.document_id is None
+    done = fl.wait_for_job(queued.id, ws.id, timeout=60, poll=0.05)
+    assert done.status == "succeeded" and done.document_id
+    assert fl.documents(ws.id)["total"] == 1
+
+
 def test_sdk_retries_on_503():
     calls = {"n": 0}
 

@@ -128,6 +128,26 @@ class FormaLens(_Base):
     def job(self, job_id: str, workspace_id: str) -> JobOut:
         return JobOut.model_validate(self._request("GET", f"/jobs/{job_id}", workspace_id).json())
 
+    def submit(self, path: str | Path, workspace_id: str) -> JobOut:
+        """Queue a file for background ingestion (``?wait=false``); returns the queued job."""
+        p = Path(path)
+        with p.open("rb") as f:
+            r = self._request(
+                "POST", "/documents/upload", workspace_id, params={"wait": "false"}, files={"file": (p.name, f)}
+            )
+        return JobOut.model_validate(r.json())
+
+    def wait_for_job(self, job_id: str, workspace_id: str, timeout: float = 600.0, poll: float = 0.5) -> JobOut:
+        """Poll until the job has succeeded or failed; raises ``TimeoutError`` otherwise."""
+        deadline = time.monotonic() + timeout
+        while True:
+            j = self.job(job_id, workspace_id)
+            if j.status in ("succeeded", "failed", "cancelled"):
+                return j
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"job {job_id} still {j.status} after {timeout} s")
+            time.sleep(poll)
+
     def search(
         self,
         query: str,
@@ -182,6 +202,20 @@ class AsyncFormaLens(_Base):
         p = Path(path)
         r = await self._request("POST", "/documents/upload", workspace_id, files={"file": (p.name, p.read_bytes())})
         return UploadOut.model_validate(r.json())
+
+    async def submit(self, path: str | Path, workspace_id: str) -> JobOut:
+        p = Path(path)
+        r = await self._request(
+            "POST",
+            "/documents/upload",
+            workspace_id,
+            params={"wait": "false"},
+            files={"file": (p.name, p.read_bytes())},
+        )
+        return JobOut.model_validate(r.json())
+
+    async def job(self, job_id: str, workspace_id: str) -> JobOut:
+        return JobOut.model_validate((await self._request("GET", f"/jobs/{job_id}", workspace_id)).json())
 
     async def search(self, query: str, workspace_id: str, mode: str = "text", top_k: int = 10) -> SearchOut:
         body = {"query": query, "mode": mode, "top_k": top_k}

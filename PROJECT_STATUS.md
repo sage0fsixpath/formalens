@@ -4,7 +4,7 @@ Last updated: 2026-12-03. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED
 Software tests do **not** imply scientific validation. Experiments so far are synthetic only (see `experiments/EXPERIMENTS.md`).
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 142 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 145 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
@@ -17,7 +17,7 @@ Software tests do **not** imply scientific validation. Experiments so far are sy
 | Schemas | TESTED | documents, pages, spans (+ OCR low-confidence flag), regions, retrieval training records | evidence-graph and answer schemas pending |
 | Security (files) | TESTED | signatures, size/page/pixel limits, filename sanitising, safe IDs, traversal guard | PDF active-content audit, sandboxing, rate limits pending |
 | Rendering | TESTED | pypdfium2 3-resolution, pixel budget, rotation-correct coordinates, raster + TIFF | adaptive DPI pending |
-| Ingestion | TESTED | hashing, per-workspace dedup, OCR only when needed, heuristic layout, per-page retry, deletion | synchronous; DOCX/PPTX/XLSX pending |
+| Ingestion | TESTED | hashing, per-workspace dedup, OCR only when needed, heuristic layout, per-page retry, deletion; optional background job (one in-process worker) | queue not durable, no cancel; DOCX/PPTX/XLSX pending |
 | OCR (`formalens.ocr`) | TESTED | RapidOCR (Apache-2.0, PP-OCR ONNX, CPU), engine scores kept, low-confidence flag | Tesseract not installed (admin prompt cancelled); OCR accuracy not benchmarked |
 | Layout (`formalens.layout`) | TESTED | deterministic heading / paragraph / table-candidate regions | learned DocLayNet detector not yet evaluated; heuristic accuracy unmeasured |
 | BM25 + metrics | TESTED | BM25, Recall/Precision/HitRate@k, MRR, MAP, nDCG@k, page-level text baseline | dense text (BGE-M3) pending |
@@ -32,7 +32,7 @@ Software tests do **not** imply scientific validation. Experiments so far are sy
 | VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; alternative: 2B locally, 7B via remote endpoint |
 | Evidence graph (`formalens.evidence_graph`) | TESTED | NetworkX graph: contains, reading order, adjacency, caption→figure, explicit "Figure N" references (cross-page), same reporting period; provenance + explicit flag + heuristic weight; bounded expansion, personalized PageRank; `GET /api/v1/graphs/{id}` | baseline (not novel); not yet evaluated on real documents |
 | AGR, learned MAHR | NOT STARTED | | **not novel** (see research/NOVELTY_MATRIX.md); planned as baselines |
-| REST API (`formalens.api`) | TESTED | workspaces, upload (streamed size limit), documents, pages, page images, regions, jobs, history, text/visual/hybrid search, API key, rate limit, request IDs, structured errors, workspace isolation; checked live with uvicorn | sync ingestion; query/compare/extract not built; see docs/API_REFERENCE.md |
+| REST API (`formalens.api`) | TESTED | workspaces, upload (streamed size limit), documents, pages, page images, regions, jobs, history, text/visual/hybrid search, API key, rate limit, request IDs, structured errors, workspace isolation, background upload (`?wait=false`); checked live with uvicorn | in-process job queue only; query/compare/extract not built; see docs/API_REFERENCE.md |
 | Database (`formalens.database`) | TESTED | SQLAlchemy: workspaces, jobs, query history (SQLite) | no migrations yet |
 | Python SDK (`formalens.client`) | TESTED | sync + async clients, typed responses, retries with backoff, structured errors | wraps only existing endpoints |
 | CLI (`formalens`) | TESTED | serve, workspace-create, workspaces, upload (batch), documents, search, models, doctor; JSON output; exit codes | `query`/`compare`/`extract`/`benchmark`/`export` pending |
