@@ -26,6 +26,12 @@ cf − mined on the original held-out-family test, reporting-period pairs and al
 CI lower bound (document-group bootstrap, seed-averaged pairs) is > 0. Secondary: mined − random, mined − base, the
 same per edit on the four stress conditions, and ViDoRe nDCG@5 of the mined adapters.
 
+*Transfer to a second document type, test fixed 2026-12-03 before any EXP-0011 result
+(`training/scripts/run_statement_pipeline.py`).* Income statements (`statements_0.3.0-statement_s2027_n200`, held-out
+template family `statement_b`, 500 test queries); adapters trained on invoices only. Primary: cf − random on
+fiscal-year ±1 (`period`) pairs, seed-averaged, document-group bootstrap; "transfers" if the 95% CI lower bound is
+> 0. Secondary (descriptive): every edit, all pairs, versus the pretrained model; pretrained at 256 tokens.
+
 *Real-document side condition, test fixed 2026-12-03 before any ViDoRe result (EXP-0009,
 `training/scripts/run_vidore_pipeline.py`).* ViDoRe V3 `finance_en` and `hr` (CC-BY-4.0), English queries, full
 subset corpus, 512 visual tokens (the training budget). Arms: pretrained; counterfactual adapters (seeds 42/43/44);
