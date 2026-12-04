@@ -2,14 +2,17 @@
 
 For each text line on the top retrieved pages, the line is joined with the spans to its right on the same row
 (so "Total" + "1,234.00" printed in two columns becomes one candidate), and scored by the idf-weighted share of
-query terms it contains ("coverage"). The best candidate is returned verbatim with its page and box. If no
-candidate reaches ``min_coverage`` the system abstains (``answer=None``) instead of guessing.
+query terms it supports ("coverage"). The question is split at its first locating preposition: words before it
+("total due") must be on the candidate row, words after it ("invoice INV-7") only somewhere on the same page.
+The best candidate is returned verbatim with its page and box. If no candidate reaches ``min_coverage`` the
+system abstains (``answer=None``) instead of guessing.
 
 ``confidence`` is a heuristic: coverage times the OCR score when the text came from OCR. It is not calibrated.
 """
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
@@ -64,6 +67,21 @@ def _cite(page: PageSpans, parts: list[TextSpan], coverage: float) -> Citation:
     )
 
 
+_LOCATOR = re.compile(r"\s(?:on|of|for|in|from|at)\s", re.I)
+
+
+def split_query(query: str) -> tuple[set[str], set[str]]:
+    """Split "What is the total due on invoice INV-7?" into target terms {total, due} (what is asked: chooses the
+    line) and locator terms {invoice, inv-7, …} (which document: must occur somewhere on the page). Questions
+    without a locating preposition, or whose target part has no content words, are all target."""
+    m = _LOCATOR.search(query)
+    if m:
+        target, locator = set(tokenize(query[: m.start()])), set(tokenize(query[m.end() :]))
+        if target:
+            return target, locator - target
+    return set(tokenize(query)), set()
+
+
 def answer(
     query: str,
     pages: Sequence[PageSpans],
@@ -71,20 +89,24 @@ def answer(
     min_coverage: float = 0.5,
     n_citations: int = 3,
 ) -> Answer:
-    q = set(tokenize(query))
+    target, locator = split_query(query)
+    q = target | locator
     weights = {t: max(idf(t), 1e-3) for t in q}
     total = sum(weights.values())
-    if not q or total <= 0:
+    if not target or total <= 0:
         return Answer(None, 0.0, True)
     scored: list[tuple[float, int, int, Citation]] = []
     for page in pages:
+        page_toks = set(tokenize(" ".join(s.text for s in page.spans)))
+        loc_w = sum(weights[t] for t in locator & page_toks)
         for span in page.spans:
             parts = [span, *right_of(span, page.spans)]
             toks = set(tokenize(" ".join(p.text for p in parts)))
-            hit = q & toks
+            hit = target & toks
             if not hit:
                 continue
-            cov = sum(weights[t] for t in hit) / total
+            # coverage: target terms in this row + locator terms anywhere on the same page
+            cov = (sum(weights[t] for t in hit) + loc_w) / total
             extra = len(toks - q)  # candidates that add non-query content are likelier to contain the answer
             c = _cite(page, parts, cov)
             scored.append((-cov, -min(extra, 1), page.rank, c))

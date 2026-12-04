@@ -1,0 +1,134 @@
+{
+ "config": {
+  "url": "http://127.0.0.1:8000",
+  "n_synth": 20,
+  "n_queries": 40,
+  "n_pages": 150,
+  "seed": 7,
+  "out": "G:\\formalens\\experiments\\BENCH_live_api.json"
+ },
+ "server_models": {
+  "text_retrieval": {
+   "id": "bm25-okapi",
+   "loaded": true
+  },
+  "visual_retrieval": {
+   "id": "vidore/colqwen2-v1.0",
+   "enabled": true,
+   "loaded": false
+  },
+  "ocr": {
+   "id": "rapidocr (PP-OCR onnx)",
+   "enabled": true
+  },
+  "generation": {
+   "id": null,
+   "mode": "retrieval_only",
+   "note": "answer generation not implemented yet"
+  }
+ },
+ "corpus": {
+  "synthetic_docs": 40,
+  "vidore_pages": 211,
+  "vidore_relevant_pages": 211,
+  "vidore_queries": 40
+ },
+ "ingest_seconds_per_page": {
+  "synthetic_png": {
+   "n": 40,
+   "p50": 1.856,
+   "p95": 2.16,
+   "mean": 1.9,
+   "max": 4.157
+  },
+  "vidore_png": {
+   "n": 211,
+   "p50": 5.949,
+   "p95": 9.369,
+   "mean": 6.12,
+   "max": 12.373
+  }
+ },
+ "visual_first_search_seconds": 366.1,
+ "vidore_retrieval": {
+  "text": {
+   "recall@5": 0.5765,
+   "ndcg@5": 0.6792,
+   "latency_s": {
+    "n": 40,
+    "p50": 0.517,
+    "p95": 1.157,
+    "mean": 0.671,
+    "max": 4.014
+   }
+  },
+  "visual": {
+   "recall@5": 0.6099,
+   "ndcg@5": 0.7651,
+   "latency_s": {
+    "n": 40,
+    "p50": 0.932,
+    "p95": 1.276,
+    "mean": 1.067,
+    "max": 3.927
+   }
+  },
+  "hybrid": {
+   "recall@5": 0.6112,
+   "ndcg@5": 0.7335,
+   "latency_s": {
+    "n": 40,
+    "p50": 0.962,
+    "p95": 1.255,
+    "mean": 1.014,
+    "max": 1.287
+   }
+  }
+ },
+ "query_extractive": {
+  "invoice": {
+   "n": 20,
+   "answered": 1.0,
+   "correct": 1.0,
+   "top_citation_right_document": 1.0,
+   "correct_clean": 1.0,
+   "correct_scan": 1.0
+  },
+  "statement": {
+   "n": 20,
+   "answered": 1.0,
+   "correct": 0.85,
+   "top_citation_right_document": 1.0,
+   "correct_clean": 1.0,
+   "correct_scan": 0.7
+  }
+ },
+ "query_latency_s": {
+  "n": 40,
+  "p50": 0.537,
+  "p95": 0.754,
+  "mean": 0.597,
+  "max": 0.839
+ },
+ "extract_accuracy": {
+  "invoice": {
+   "invoice_id": 0.95,
+   "issue_date": 1.0,
+   "payment_terms": 1.0,
+   "total": 1.0
+  },
+  "statement": {
+   "period": 1.0,
+   "unit": 0.95,
+   "revenue": 1.0,
+   "net_income": 1.0
+  }
+ },
+ "extract_latency_s": {
+  "n": 40,
+  "p50": 0.041,
+  "p95": 0.054,
+  "mean": 0.044,
+  "max": 0.127
+ }
+}

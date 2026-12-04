@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "formalens-api",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$env:HF_HOME='E:\\hf-cache'; $env:FORMALENS_STORAGE_DIR='storage/bench'; $env:FORMALENS_DATABASE_URL='sqlite:///./storage/bench/formalens.db'; $env:FORMALENS_VISUAL_RETRIEVAL='true'; $env:FORMALENS_OCR_ENABLED='true'; $env:FORMALENS_RATE_LIMIT_PER_MINUTE='100000'; & .\\.venv\\Scripts\\python.exe -m uvicorn formalens.api.app:create_app --factory --host 127.0.0.1 --port 8000"
+      ],
+      "port": 8000
+    }
+  ]
+}

@@ -94,3 +94,13 @@ def test_row_tolerates_scan_skew_but_not_the_next_row():
     nxt = span("(30,000)", 0.848, 0.252, 0.91)  # next row in the same column
     assert right_of(label, [label, value, nxt]) == [value]
     assert extract_field(FieldSpec("revenue", FieldType.MONEY), [(1, [label, value, nxt])]).value == "56,485"
+
+
+def test_locator_terms_pick_the_page_and_target_terms_pick_the_row():
+    from formalens.answering.extractive import split_query
+
+    assert split_query("What is the total due on invoice INV-2025-0042?")[0] == {"total", "due"}
+    assert split_query("Who approves purchases above 5,000 USD?")[1] == set()
+    other = PageSpans("d2", 1, 1, [span("Invoice number:", 0.08, 0.15, 0.25), span("INV-9", 0.4, 0.15)])
+    a = answer("What is the total due on invoice INV-2025-0042?", [other, PageSpans("d1", 1, 2, INVOICE)], _idf)
+    assert a.answer == "Total due USD 1,234.50" and a.citations[0].document_id == "d1"
