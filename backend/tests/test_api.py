@@ -228,3 +228,14 @@ def test_web_ui_and_page_text(client):
     assert any(s["text"] == "INV-2025-0042" for s in lines)
     assert all(len(s["bbox"]) == 4 and s["source"] == "embedded_pdf_text" for s in lines)
     assert client.get(f"{API}/documents/{doc}/pages/9/text", headers=h).status_code == 404
+
+
+def test_document_summary_endpoint(client):
+    ws = _ws(client)
+    h = {"X-Workspace-ID": ws}
+    doc = _upload(client, ws, INVOICE_PDF, "inv.pdf").json()["document_id"]
+    s = client.get(f"{API}/documents/{doc}/summary", headers=h).json()
+    assert s["kind"] == "invoice" and s["generated"] is False and s["method"].startswith("extractive")
+    facts = {f["name"]: f["value"] for f in s["facts"]}
+    assert facts["invoice_number"] == "INV-2025-0042" and facts["total"] == "USD 1,234.50"
+    assert s["stats"]["pages"] == 2 and all(f["page_number"] for f in s["facts"])

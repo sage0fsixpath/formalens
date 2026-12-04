@@ -17,6 +17,7 @@ carries `X-Request-ID`.
 | GET | `/api/v1/documents/{id}/status`, `/pages`, `/regions` | implemented | |
 | GET | `/api/v1/documents/{id}/pages/{n}/image?size=preview\|retrieval\|detail` | implemented | PNG |
 | GET | `/api/v1/documents/{id}/pages/{n}/text` | implemented | stored text lines of the page: `[{text, bbox, source, confidence, low_confidence}]` |
+| GET | `/api/v1/documents/{id}/summary` | implemented | extractive summary: `kind` (keyword document-type guess) + `kind_evidence`, `title`, `facts` (default business fields found by label, each with page, box and confidence), `key_sentences` (TF-IDF centrality + MMR over prose regions, with page and box), `stats`, `notes` (low resolution, low OCR confidence), `generated: false`. Nothing is generated |
 | GET | `/` → `/ui/` | implemented | web UI (static files in `formalens/web`, same origin, strict CSP, no external requests) |
 | GET | `/api/v1/jobs/{id}` | implemented | workspace-scoped |
 | GET | `/api/v1/history` | implemented | stores query text and result unit IDs (no document content) |

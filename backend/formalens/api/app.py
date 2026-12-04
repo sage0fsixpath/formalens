@@ -378,6 +378,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 out.extend(Region.model_validate(r) for r in json.loads(f.read_text("utf-8")))
         return out
 
+    @app.get(f"{API}/documents/{{document_id}}/summary")
+    def document_summary(doc: Annotated[DocumentRecord, Depends(document)], ws: WS) -> dict:
+        """Extractive summary: document-type guess, key facts quoted by label, central sentences; all cited."""
+        from dataclasses import asdict
+
+        from formalens.answering.summary import summarise
+
+        t0 = time.perf_counter()
+        tr = TextBaselineRetriever(svc.store, ws)
+        tr.build([doc.document_id])
+        spans = {p.page_number: tr.spans(f"{doc.document_id}#p{p.page_number}") for p in doc.pages}
+        out = asdict(summarise(doc.pages, spans, document_regions(doc, ws)))
+        out |= {"document_id": doc.document_id, "generated": False}
+        out["latency_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        return out
+
     @app.get(f"{API}/graphs/{{document_id}}")
     def document_graph(doc: Annotated[DocumentRecord, Depends(document)], ws: WS) -> dict:
         """Evidence graph (node-link JSON). Inferred edges have ``explicit: false``; weights are heuristic scores."""

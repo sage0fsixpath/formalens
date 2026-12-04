@@ -70,7 +70,8 @@ negatives on the year-shift edit (EXP-0010, +0.053), so the gain is not just neg
 **Web UI:** start the server and open http://localhost:8000/ (redirects to `/ui/`). Drop in a PDF, PNG, JPEG or TIFF;
 FormaLens renders and reads each page (PDF text or OCR), marks text lines, layout regions and common business fields
 (invoice number, dates, totals, tax, revenue, net income, …) on the page image, and answers questions by quoting the
-line it found, highlighted on the page. Custom fields can be added in the Fields tab. The UI loads nothing from the
+line it found, highlighted on the page. The Overview tab opens with an extractive summary (document type, key
+facts, central sentences, each linked to its place on the page); asking for a "summary" shows the same. Custom fields can be added in the Fields tab. The UI loads nothing from the
 internet (strict Content-Security-Policy).
 
 ```powershell

@@ -187,7 +187,7 @@ async function uploadOne(file) {
 // ------------------------------------------------------------------ open a document
 function closeDoc() {
   for (const url of state.images.values()) URL.revokeObjectURL(url);
-  Object.assign(state, { doc: null, page: 1, regions: [], spans: new Map(), images: new Map(), fieldResults: [], evidence: [] });
+  Object.assign(state, { doc: null, page: 1, regions: [], spans: new Map(), images: new Map(), fieldResults: [], evidence: [], summary: null });
   $("#doc-view").hidden = true;
   $("#empty").hidden = false;
   for (const id of ["overview", "fields", "text"]) {
@@ -208,6 +208,7 @@ async function openDoc(id, page = 1) {
     renderOverview();
     loadDocs();
     runExtraction();
+    loadSummary();
   }
   await showPage(page);
 }
@@ -303,6 +304,7 @@ function renderOverview() {
   for (const r of state.regions) regionCounts[r.type] = (regionCounts[r.type] || 0) + 1;
 
   const out = [
+    h("div", { id: "summary-slot" }, state.summary ? summaryView(state.summary) : h("p", { class: "placeholder", text: "Summarising…" })),
     h("h2", { text: "What was read" }),
     h("dl", { class: "facts" },
       h("dt", { text: "Pages" }), h("dd", { text: String(d.page_count) }),
@@ -383,6 +385,56 @@ function addField(ev) {
   runExtraction();
 }
 
+// ------------------------------------------------------------------ summary
+// "summary", "summery", "summarise/summarize", "overview of", "what is this about", "tl;dr", "gist", "key points"
+const SUMMARY_INTENT = /\b(summ?[ae]r(y|ies|i[sz]e)?|summari[sz]e|overview|tl;?dr|gist|key points|main points|what\s+is\s+(this|it|the)(\s+(document|file|work|page|report))?\s+about)\b/i;
+
+async function loadSummary() {
+  const id = state.doc.document_id;
+  try {
+    const s = await api(`/documents/${id}/summary`);
+    if (!state.doc || state.doc.document_id !== id) return s;
+    state.summary = s;
+    const slot = $("#summary-slot");
+    if (slot) slot.replaceChildren(summaryView(s));
+    return s;
+  } catch (e) {
+    const slot = $("#summary-slot");
+    if (slot) slot.replaceChildren(h("p", { class: "note", text: `Summary failed: ${explain(e)}` }));
+    throw e;
+  }
+}
+
+function jumpTo(page, bbox) {
+  state.evidence = [{ document_id: state.doc.document_id, page_number: page, bbox, primary: true }];
+  checkLayer("evidence");
+  showPage(page);
+}
+
+function summaryView(s) {
+  const kind = s.kind ? s.kind.charAt(0).toUpperCase() + s.kind.slice(1) : "Document";
+  const gist = [
+    `${kind}${s.stats.pages > 1 ? `, ${s.stats.pages} pages` : ""}`,
+    ...s.facts.filter((f) => ["issuer", "client", "date", "total"].includes(f.name)).map((f) => `${human(f.name)} ${f.value}`),
+  ].join(" · ");
+  return h("section", { class: "summary" },
+    h("h2", { text: "Summary" }),
+    h("p", { class: "gist", text: gist }),
+    s.kind ? h("p", { class: "fine", text: `Type guessed from the words “${s.kind_evidence}” on the first page.` }) : null,
+    s.facts.length ? h("dl", { class: "facts sfacts" }, ...s.facts.flatMap((f) => [
+      h("dt", { text: human(f.name) }),
+      h("dd", {}, h("button", { class: "linkish", type: "button", title: `Show on page ${f.page_number}`, onclick: () => jumpTo(f.page_number, f.bbox) }, f.value)),
+    ])) : h("p", { class: "missing", text: "No labelled business fields were found." }),
+    s.key_sentences.length ? h("div", {},
+      h("h2", { text: "Key sentences" }),
+      h("ul", { class: "cites" }, ...s.key_sentences.map((k) => h("li", {},
+        h("button", { class: "cite", type: "button", onclick: () => jumpTo(k.page_number, k.bbox) },
+          h("span", { class: "where", text: `p${k.page_number}` }), k.text))))) : null,
+    ...s.notes.map((n) => h("p", { class: "note", text: n })),
+    h("p", { class: "fine", text: "Built from text quoted from the document: field values by their printed labels, sentences by how central they are. Nothing is generated." }),
+  );
+}
+
 // ------------------------------------------------------------------ ask tab
 async function ask(ev) {
   ev.preventDefault();
@@ -394,6 +446,12 @@ async function ask(ev) {
   btn.disabled = true;
   btn.textContent = "Reading…";
   try {
+    if (SUMMARY_INTENT.test(q)) {
+      if (!state.doc) { toast("Open the document you want summarised first.", true); return; }
+      const s = state.summary || (await loadSummary());
+      $("#answers").prepend(h("article", { class: "answer" }, h("p", { class: "q", text: q }), summaryView(s)));
+      return;
+    }
     const res = await api("/query", {
       method: "POST",
       json: { query: q, mode: $("#ask-mode").value, top_k: 5, document_ids: scope === "doc" ? [state.doc.document_id] : null },

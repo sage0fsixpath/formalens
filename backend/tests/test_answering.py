@@ -110,3 +110,16 @@ def test_money_skips_percentages():
     spans = [span("VAT 20%", 0.1, 0.3, 0.2), span("1,640.00", 0.7, 0.3)]
     fv = extract_field(FieldSpec("tax", FieldType.MONEY, ("vat",)), [(1, spans)])
     assert (fv.value, fv.position) == ("1,640.00", "right")
+
+
+def test_money_is_never_cut_out_of_a_code():
+    spans = [span("GST No. ASDF23486DD", 0.1, 0.1, 0.4)]
+    assert extract_field(FieldSpec("tax", FieldType.MONEY, ("gst",)), [(1, spans)]).value is None
+    plain = [span("Total 15000", 0.1, 0.2), span("Total: (1,050.00) EUR", 0.1, 0.4)]
+    assert extract_field(FieldSpec("total", FieldType.MONEY), [(1, plain[:1])]).value == "15000"
+    assert extract_field(FieldSpec("total", FieldType.MONEY), [(1, plain[1:])]).value == "(1,050.00) EUR"
+
+
+def test_neighbour_value_must_dominate_its_span():
+    spans = [span("GST No. ASDF23486DD", 0.1, 0.10, 0.4), span("B-128, Rose Garden Road, New Delhi 110017", 0.1, 0.13)]
+    assert extract_field(FieldSpec("tax", FieldType.MONEY, ("gst no",)), [(1, spans)]).value is None

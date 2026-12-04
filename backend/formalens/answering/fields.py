@@ -38,7 +38,9 @@ _PATTERNS = {
         re.I,
     ),
     FieldType.MONEY: re.compile(
-        r"(?:(?:[A-Z]{3}|[$€£¥])\s?)?\(?-?\d{1,3}(?:[,.\s]\d{3})*(?:[.,]\d{1,2})?\)?(?:\s?(?:[A-Z]{3}|[$€£¥]))?"
+        # stands alone: never a piece cut out of a longer code ("ASDF23486DD" has no amount in it)
+        r"(?<![\w.,/-])(?:(?:[A-Z]{3}|[$€£¥])\s?)?\(?-?(?:\d{1,3}(?:[,.\s]\d{3})+|\d+)(?:[.,]\d{1,2})?\)?"
+        r"(?:\s?(?:[A-Z]{3}|[$€£¥]))?(?![\w])"
     ),
     FieldType.NUMBER: re.compile(r"-?\d[\d,]*(?:\.\d+)?"),
     FieldType.ID: re.compile(r"\b(?=[A-Z0-9\-/_.]*\d)[A-Z0-9][A-Z0-9\-/_.]{2,}\b", re.I),
@@ -93,6 +95,11 @@ def _match(text: str, ftype: FieldType) -> str | None:
     return None
 
 
+def _dominant(value: str, text: str) -> bool:
+    """The value makes up at least half of the neighbouring span (ignoring spaces)."""
+    return len(value.replace(" ", "")) >= 0.5 * len(text.replace(" ", ""))
+
+
 def _conf(prior: float, *spans: TextSpan) -> float:
     ocr = [s.confidence for s in spans if s.confidence is not None]
     c = prior * (min(ocr) if ocr else 1.0)
@@ -120,6 +127,8 @@ def extract_field(spec: FieldSpec, pages: Sequence[tuple[int, Sequence[TextSpan]
                 value = _match(rest if pos == "same_span" else cand.text, spec.type)
                 if value is None:
                     continue
+                if pos != "same_span" and spec.type != FieldType.TEXT and not _dominant(value, cand.text):
+                    continue  # a number buried in a neighbouring address or sentence is not this field's value
                 fv = FieldValue(
                     spec.name,
                     value,
