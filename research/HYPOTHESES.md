@@ -26,7 +26,8 @@ cf − mined on the original held-out-family test, reporting-period pairs and al
 CI lower bound (document-group bootstrap, seed-averaged pairs) is > 0. Secondary: mined − random, mined − base, the
 same per edit on the four stress conditions, and ViDoRe nDCG@5 of the mined adapters.
 **Result (EXP-0010, 2026-12-04):** cf beats mined. Reporting period +0.053 (CI +0.033 to +0.075), all pairs
-+0.007 (CI +0.004 to +0.009). On stress sets mined ≈ random. ViDoRe secondary pending.
++0.007 (CI +0.004 to +0.009). On stress sets mined ≈ random. ViDoRe: mined − pretrained
+nDCG@5 −0.006 (finance_en), −0.001 (hr); inconclusive by the no-harm rule.
 
 *Transfer to a second document type, test fixed 2026-12-03 before any EXP-0011 result
 (`training/scripts/run_statement_pipeline.py`).* Income statements (`statements_0.3.0-statement_s2027_n200`, held-out

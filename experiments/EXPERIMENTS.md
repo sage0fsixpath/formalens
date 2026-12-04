@@ -422,8 +422,17 @@ training queries the hardest mined page outranks the positive, so the mined nega
 score.
 They are not counterfactuals: they differ from the positive in many fields at once.
 
-**ViDoRe (secondary).** The first launch's ViDoRe stage failed (HF cache path not set after the reboot); it was
-relaunched on 2026-12-04 and results will be added here. PENDING.
+**ViDoRe (secondary, EXP-0009 protocol).** The first launch's ViDoRe stage failed (HF cache path not set after the
+reboot) and was rerun on 2026-12-04. Mined adapters, seed-averaged nDCG@5 at 512 tokens (per seed in
+`MINED_summary.json`):
+
+| subset | pretrained | mined | mined − pretrained (95% CI) | cf − mined (95% CI) |
+|---|---|---|---|---|
+| finance_en | 0.462 | 0.456 | −0.006 (−0.018 to +0.007) | +0.013 (+0.004 to +0.023) |
+| hr | 0.476 | 0.475 | −0.001 (−0.012 to +0.010) | −0.012 (−0.020 to −0.003) |
+
+By the EXP-0009 no-harm rule (lower bound ≥ −0.01) the mined arm is inconclusive on both subsets, like the random
+arm. Counterfactual adapters again sit about one point above the other arms on finance and one point below on hr.
 
 **Threats to validity.** Synthetic invoices, one document type for training; mining used the pretrained model once
 (static, not refreshed during training); 3 seeds.

@@ -68,7 +68,7 @@ Full records: `experiments/EXPERIMENTS.md`. All synthetic (FormaLens-HardNegativ
 | EXP-0007 | H2b: edit-diverse date counterfactuals, held-out date edit (3 folds) | pre-registered criteria all fail; worse than random negatives except at clean 512 |
 | EXP-0008 | H2b: as EXP-0007 with 50 % random negatives | P1, P2 fail, P3 holds; still below random negatives on held-out date edits |
 | EXP-0009 | real documents: ViDoRe V3 finance_en + hr, all H2 adapters, 512 tokens | no harm shown only for counterfactual on finance_en; counterfactual −0.012 nDCG@5 on hr (CI −0.024 to −0.001); 512 tokens costs 0.04–0.06 vs default |
-| EXP-0010 | H2 control (c): mined hard negatives, 3 seeds | cf beats mined on original test (period +0.053, CI +0.033 to +0.075); mined ≈ random on stress sets; ViDoRe pending |
+| EXP-0010 | H2 control (c): mined hard negatives, 3 seeds | cf beats mined on original test (period +0.053, CI +0.033 to +0.075); mined ≈ random on stress sets and on ViDoRe (inconclusive no-harm) |
 | EXP-0011 | invoice-trained adapters on income statements | no transfer in the pre-registered sense: both arms ≈ 0.998 on fiscal-year edits (pretrained 0.875) |
 
 **H2: not supported as stated; narrower finding supported (synthetic, 3 seeds).** Counterfactual negatives fix the
