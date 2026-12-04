@@ -210,3 +210,21 @@ def test_query_and_extract_are_extractive_with_citations(client):
     bad = client.post(f"{API}/documents/{doc}/extract", headers=h, json={"fields": [{"name": "x", "type": "colour"}]})
     assert bad.status_code == 422
     assert client.post(f"{API}/documents/{doc}/extract", headers=h, json={"fields": []}).status_code == 422
+
+
+def test_web_ui_and_page_text(client):
+    root = client.get("/", follow_redirects=False)
+    assert root.status_code in (302, 307) and root.headers["location"] == "/ui/"
+    ui = client.get("/ui/")
+    assert ui.status_code == 200 and "FormaLens" in ui.text
+    csp = ui.headers["content-security-policy"]
+    assert "default-src 'self'" in csp and "frame-ancestors 'none'" in csp
+    assert client.get("/ui/app.js").status_code == 200 and client.get("/ui/app.css").status_code == 200
+
+    ws = _ws(client)
+    h = {"X-Workspace-ID": ws}
+    doc = _upload(client, ws, INVOICE_PDF, "inv.pdf").json()["document_id"]
+    lines = client.get(f"{API}/documents/{doc}/pages/1/text", headers=h).json()
+    assert any(s["text"] == "INV-2025-0042" for s in lines)
+    assert all(len(s["bbox"]) == 4 and s["source"] == "embedded_pdf_text" for s in lines)
+    assert client.get(f"{API}/documents/{doc}/pages/9/text", headers=h).status_code == 404

@@ -16,6 +16,8 @@ carries `X-Request-ID`.
 | GET/DELETE | `/api/v1/documents/{id}` | implemented | delete removes original, page images, text, regions, embeddings, dedup entry |
 | GET | `/api/v1/documents/{id}/status`, `/pages`, `/regions` | implemented | |
 | GET | `/api/v1/documents/{id}/pages/{n}/image?size=preview\|retrieval\|detail` | implemented | PNG |
+| GET | `/api/v1/documents/{id}/pages/{n}/text` | implemented | stored text lines of the page: `[{text, bbox, source, confidence, low_confidence}]` |
+| GET | `/` → `/ui/` | implemented | web UI (static files in `formalens/web`, same origin, strict CSP, no external requests) |
 | GET | `/api/v1/jobs/{id}` | implemented | workspace-scoped |
 | GET | `/api/v1/history` | implemented | stores query text and result unit IDs (no document content) |
 | POST | `/api/v1/search` | implemented | `mode`: `text` (BM25 + evidence boxes), `visual` and `hybrid` (RRF) need `FORMALENS_VISUAL_RETRIEVAL=true` |

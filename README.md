@@ -67,7 +67,19 @@ negatives on the year-shift edit (EXP-0010, +0.053), so the gain is not just neg
 - **API, SDK, CLI:** FastAPI `/api/v1` (workspaces, upload, documents, pages, regions, graphs, search, jobs, history),
   Python SDK (sync and async), `formalens` CLI.
 
-**Not built yet:** generated answers (the `/query` endpoint is extractive: verbatim text with citations, or it abstains), compare, region-level retrieval, frontend, Docker.
+**Web UI:** start the server and open http://localhost:8000/ (redirects to `/ui/`). Drop in a PDF, PNG, JPEG or TIFF;
+FormaLens renders and reads each page (PDF text or OCR), marks text lines, layout regions and common business fields
+(invoice number, dates, totals, tax, revenue, net income, …) on the page image, and answers questions by quoting the
+line it found, highlighted on the page. Custom fields can be added in the Fields tab. The UI loads nothing from the
+internet (strict Content-Security-Policy).
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn formalens.api.app:create_app --factory --port 8000
+```
+
+Set `FORMALENS_VISUAL_RETRIEVAL=true` to also find pages by image (ColQwen2, needs the GPU).
+
+**Not built yet:** generated answers (the `/query` endpoint is extractive: verbatim text with citations, or it abstains), compare, region-level retrieval, Docker.
 
 ## Quick start (Windows, PowerShell)
 ```powershell

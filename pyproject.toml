@@ -47,6 +47,9 @@ ocr = ["rapidocr>=3.0", "onnxruntime>=1.20"]
 where = ["backend"]
 include = ["formalens*"]
 
+[tool.setuptools.package-data]
+formalens = ["web/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["backend/tests", "training/tests"]
 addopts = "-q"

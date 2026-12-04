@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FormaLens</title>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">FormaLens</span>
+      <span class="brand-line">reads documents beyond text</span>
+    </div>
+    <div class="top-controls">
+      <label class="ws">
+        <span class="eyebrow">Workspace</span>
+        <select id="ws-select" aria-label="Workspace"></select>
+      </label>
+      <button id="ws-new" class="btn ghost" type="button">New workspace</button>
+      <button id="settings-open" class="btn ghost" type="button" aria-haspopup="dialog">Connection</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="rail" aria-label="Documents">
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff" hidden>
+        <span class="drop-title">Add documents</span>
+        <span class="drop-hint">Drop files here or choose them. PDF, PNG, JPEG or TIFF.</span>
+      </label>
+      <ul id="jobs" class="jobs" aria-live="polite"></ul>
+      <div class="rail-head">
+        <span class="eyebrow">In this workspace</span>
+        <span id="doc-count" class="count"></span>
+      </div>
+      <ul id="doc-list" class="doc-list"></ul>
+    </aside>
+
+    <section class="viewer" aria-label="Page viewer">
+      <div id="empty" class="empty">
+        <h1>Drop a document to see what FormaLens reads on it.</h1>
+        <p>Each page is rendered, read (embedded text or OCR), split into layout regions and searched for
+          common business fields. Ask a question and the answer is quoted from the page, with the line marked.</p>
+        <p class="fine">Files stay on this server. Nothing on this page loads from the internet.</p>
+      </div>
+
+      <div id="doc-view" class="doc-view" hidden>
+        <div class="doc-bar">
+          <div class="doc-title">
+            <h1 id="doc-name"></h1>
+            <span id="doc-meta" class="meta"></span>
+          </div>
+          <button id="doc-delete" class="btn danger ghost" type="button">Delete document</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="pager">
+            <button id="pg-prev" class="btn icon" type="button" aria-label="Previous page">‹</button>
+            <span id="pg-label" class="pg-label"></span>
+            <button id="pg-next" class="btn icon" type="button" aria-label="Next page">›</button>
+          </div>
+          <fieldset class="layers">
+            <legend class="eyebrow">Show on page</legend>
+            <label><input type="checkbox" data-layer="lines" checked> Text lines</label>
+            <label><input type="checkbox" data-layer="regions"> Layout regions</label>
+            <label><input type="checkbox" data-layer="fields" checked> Fields</label>
+            <label><input type="checkbox" data-layer="evidence" checked> Answer evidence</label>
+          </fieldset>
+          <div class="zoom">
+            <button id="zoom-out" class="btn icon" type="button" aria-label="Zoom out">−</button>
+            <span id="zoom-label" class="pg-label">100%</span>
+            <button id="zoom-in" class="btn icon" type="button" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="sheet" id="sheet">
+            <img id="page-img" alt="">
+            <div class="layer lines" id="layer-lines"></div>
+            <div class="layer regions" id="layer-regions" hidden></div>
+            <div class="layer fields" id="layer-fields"></div>
+            <div class="layer evidence" id="layer-evidence"></div>
+          </div>
+          <p id="page-status" class="page-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Analysis">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab" data-tab="overview" aria-selected="true">Overview</button>
+        <button role="tab" class="tab" data-tab="fields" aria-selected="false">Fields</button>
+        <button role="tab" class="tab" data-tab="ask" aria-selected="false">Ask</button>
+        <button role="tab" class="tab" data-tab="text" aria-selected="false">Text</button>
+      </div>
+
+      <section class="tabpanel" id="tab-overview" role="tabpanel">
+        <p class="placeholder">Open a document to see how each page was read.</p>
+      </section>
+
+      <section class="tabpanel" id="tab-fields" role="tabpanel" hidden>
+        <p class="placeholder">Open a document to look for its fields.</p>
+      </section>
+
+      <section class="tabpanel" id="tab-ask" role="tabpanel" hidden>
+        <form id="ask-form" class="ask">
+          <label for="ask-q" class="eyebrow">Question</label>
+          <textarea id="ask-q" rows="3" maxlength="2000" required
+            placeholder="What is the total due on this invoice?"></textarea>
+          <div class="ask-opts">
+            <label>Look in
+              <select id="ask-scope">
+                <option value="doc">This document</option>
+                <option value="all">All documents in the workspace</option>
+              </select>
+            </label>
+            <label>Find pages by
+              <select id="ask-mode">
+                <option value="text">Words (BM25)</option>
+                <option value="visual">Page images (ColQwen2)</option>
+                <option value="hybrid">Both</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn primary" type="submit">Ask</button>
+        </form>
+        <div id="answers" class="answers" aria-live="polite"></div>
+      </section>
+
+      <section class="tabpanel" id="tab-text" role="tabpanel" hidden>
+        <p class="placeholder">Open a document to read its text, line by line.</p>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="settings" class="dialog">
+    <form method="dialog" class="dialog-body">
+      <h2>Connection</h2>
+      <p class="fine">Only needed when the server was started with <code>FORMALENS_API_KEY</code>.
+        The key is kept in this browser tab only.</p>
+      <label class="field">API key
+        <input id="api-key" type="password" autocomplete="off">
+      </label>
+      <p id="server-info" class="fine"></p>
+      <div class="dialog-actions">
+        <button class="btn primary" value="save">Save</button>
+        <button class="btn ghost" value="cancel">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>

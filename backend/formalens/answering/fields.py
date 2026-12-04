@@ -82,10 +82,15 @@ def _match(text: str, ftype: FieldType) -> str | None:
         return None
     if ftype == FieldType.TEXT:
         return t
-    m = _PATTERNS[ftype].search(t)
-    if m is None or not any(ch.isdigit() for ch in m.group(0)):
-        return None
-    return m.group(0).strip()
+    for m in _PATTERNS[ftype].finditer(t):
+        value = m.group(0).strip()
+        if not any(ch.isdigit() for ch in value):
+            continue
+        # a percentage is a rate, not an amount ("VAT 20%" → look further for the amount)
+        if ftype in (FieldType.MONEY, FieldType.NUMBER) and t[m.end() :].lstrip().startswith("%"):
+            continue
+        return value
+    return None
 
 
 def _conf(prior: float, *spans: TextSpan) -> float:

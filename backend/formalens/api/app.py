@@ -356,6 +356,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ddir = svc.store.document_dir(ws, doc.document_id)
         return FileResponse(safe_join(ddir, page.images[size].path), media_type="image/png")
 
+    @app.get(f"{API}/documents/{{document_id}}/pages/{{page_number}}/text")
+    def page_text(doc: Annotated[DocumentRecord, Depends(document)], page_number: int, ws: WS) -> list[dict]:
+        """Stored text lines of one page (embedded PDF text and/or OCR) with normalised boxes and confidence."""
+        import json
+
+        if not any(p.page_number == page_number for p in doc.pages):
+            raise NotFound(f"page {page_number} not found")
+        f = svc.store.document_dir(ws, doc.document_id) / "text" / f"{page_number:04d}.json"
+        return json.loads(f.read_text("utf-8")) if f.exists() else []
+
     @app.get(f"{API}/documents/{{document_id}}/regions")
     def document_regions(doc: Annotated[DocumentRecord, Depends(document)], ws: WS) -> list[Region]:
         import json
@@ -511,5 +521,33 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ],
             latency_ms=round((time.perf_counter() - t0) * 1000, 1),
         )
+
+    # ------------------------------------------------------------ web UI (static, same origin)
+    from pathlib import Path
+
+    from fastapi.responses import RedirectResponse
+    from fastapi.staticfiles import StaticFiles
+
+    web = Path(__file__).resolve().parent.parent / "web"
+    if web.is_dir():
+
+        @app.get("/", include_in_schema=False)
+        def root() -> RedirectResponse:
+            return RedirectResponse("/ui/")
+
+        @app.middleware("http")
+        async def ui_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
+            response = await call_next(request)
+            if request.url.path.startswith("/ui"):
+                # The UI loads nothing from other origins: documents and answers never leave this server.
+                response.headers["Content-Security-Policy"] = (
+                    "default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; "
+                    "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+                )
+                response.headers["X-Content-Type-Options"] = "nosniff"
+                response.headers["Referrer-Policy"] = "no-referrer"
+            return response
+
+        app.mount("/ui", StaticFiles(directory=web, html=True), name="ui")
 
     return app

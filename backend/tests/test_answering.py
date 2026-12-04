@@ -104,3 +104,9 @@ def test_locator_terms_pick_the_page_and_target_terms_pick_the_row():
     other = PageSpans("d2", 1, 1, [span("Invoice number:", 0.08, 0.15, 0.25), span("INV-9", 0.4, 0.15)])
     a = answer("What is the total due on invoice INV-2025-0042?", [other, PageSpans("d1", 1, 2, INVOICE)], _idf)
     assert a.answer == "Total due USD 1,234.50" and a.citations[0].document_id == "d1"
+
+
+def test_money_skips_percentages():
+    spans = [span("VAT 20%", 0.1, 0.3, 0.2), span("1,640.00", 0.7, 0.3)]
+    fv = extract_field(FieldSpec("tax", FieldType.MONEY, ("vat",)), [(1, spans)])
+    assert (fv.value, fv.position) == ("1,640.00", "right")
