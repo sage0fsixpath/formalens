@@ -7,8 +7,11 @@
     for hit in fl.search("Which division had the largest revenue decline?", workspace_id=ws.id).hits:
         print(hit.document_id, hit.page_number, [e.bbox for e in hit.evidence])
 
-Only endpoints that exist on the server are wrapped. Answer generation (``query``), ``compare`` and ``extract``
-are not available yet and are deliberately absent rather than stubbed.
+    ans = fl.query("What is the total due?", workspace_id=ws.id)   # verbatim text + citations, or abstains
+    fields = fl.extract(doc.document_id, [{"name": "total", "type": "money"}], workspace_id=ws.id)
+
+Only endpoints that exist on the server are wrapped. ``query`` is extractive (no language model writes the
+answer). Generated answers and ``compare`` are not available yet and are deliberately absent rather than stubbed.
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ from typing import Any
 
 import httpx
 
-from formalens.api.schemas import JobOut, SearchMode, SearchOut, UploadOut, WorkspaceOut
+from formalens.api.schemas import ExtractOut, JobOut, QueryOut, SearchMode, SearchOut, UploadOut, WorkspaceOut
 
 RETRY_STATUS = {429, 502, 503, 504}
 
@@ -159,6 +162,31 @@ class FormaLens(_Base):
         body: Mapping[str, Any] = {"query": query, "mode": str(mode), "top_k": top_k, "document_ids": document_ids}
         return SearchOut.model_validate(self._request("POST", "/search", workspace_id, json=body).json())
 
+    def query(
+        self,
+        query: str,
+        workspace_id: str,
+        mode: str | SearchMode = "text",
+        top_k: int = 5,
+        min_coverage: float = 0.5,
+        document_ids: list[str] | None = None,
+    ) -> QueryOut:
+        """Extractive answer: verbatim document text with page/box citations, or ``abstained=True``."""
+        body = {
+            "query": query,
+            "mode": str(mode),
+            "top_k": top_k,
+            "min_coverage": min_coverage,
+            "document_ids": document_ids,
+        }
+        return QueryOut.model_validate(self._request("POST", "/query", workspace_id, json=body).json())
+
+    def extract(self, document_id: str, fields: list[Mapping[str, Any]], workspace_id: str) -> ExtractOut:
+        """Field values by label proximity. ``fields``: ``[{"name": ..., "type": "text|date|money|number|id",
+        "labels": [...]}]``; fields not found come back with ``value=None``."""
+        r = self._request("POST", f"/documents/{document_id}/extract", workspace_id, json={"fields": list(fields)})
+        return ExtractOut.model_validate(r.json())
+
 
 class AsyncFormaLens(_Base):
     def __init__(
@@ -220,3 +248,13 @@ class AsyncFormaLens(_Base):
     async def search(self, query: str, workspace_id: str, mode: str = "text", top_k: int = 10) -> SearchOut:
         body = {"query": query, "mode": mode, "top_k": top_k}
         return SearchOut.model_validate((await self._request("POST", "/search", workspace_id, json=body)).json())
+
+    async def query(self, query: str, workspace_id: str, mode: str = "text", top_k: int = 5) -> QueryOut:
+        body = {"query": query, "mode": mode, "top_k": top_k}
+        return QueryOut.model_validate((await self._request("POST", "/query", workspace_id, json=body)).json())
+
+    async def extract(self, document_id: str, fields: list[Mapping[str, Any]], workspace_id: str) -> ExtractOut:
+        r = await self._request(
+            "POST", f"/documents/{document_id}/extract", workspace_id, json={"fields": list(fields)}
+        )
+        return ExtractOut.model_validate(r.json())

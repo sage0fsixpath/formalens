@@ -1,0 +1,179 @@
+{
+ "config": {
+  "n": 40,
+  "seed": 4242,
+  "ocr": "rapidocr"
+ },
+ "by_type": {
+  "invoice": {
+   "clean": {
+    "invoice_id": 1.0,
+    "issue_date": 1.0,
+    "payment_terms": 1.0,
+    "total": 1.0
+   },
+   "scan": {
+    "invoice_id": 0.975,
+    "issue_date": 1.0,
+    "payment_terms": 1.0,
+    "total": 1.0
+   }
+  },
+  "statement": {
+   "clean": {
+    "period": 1.0,
+    "unit": 0.75,
+    "revenue": 1.0,
+    "net_income": 1.0
+   },
+   "scan": {
+    "period": 1.0,
+    "unit": 1.0,
+    "revenue": 0.925,
+    "net_income": 1.0
+   }
+  }
+ },
+ "errors_sample": [
+  {
+   "type": "invoice",
+   "cond": "scan",
+   "template": "inv_modern",
+   "field": "invoice_id",
+   "gold": "INV-2023-7381",
+   "got": null,
+   "label": null,
+   "position": null
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_banded",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_banded",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_classic",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_banded",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_classic",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "scan",
+   "template": "fs_classic",
+   "field": "revenue",
+   "gold": "51,496",
+   "got": "51.496",
+   "label": "Revenue",
+   "position": "right"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_banded",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_banded",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_classic",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "scan",
+   "template": "fs_classic",
+   "field": "revenue",
+   "gold": "54,146",
+   "got": "54.146",
+   "label": "Revenue",
+   "position": "right"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_banded",
+   "field": "unit",
+   "gold": "USD thousands",
+   "got": "UsD thousands",
+   "label": "Figures in UsD thousands",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "clean",
+   "template": "fs_banded",
+   "field": "unit",
+   "gold": "USD millions",
+   "got": "UsD millions",
+   "label": "Figures in UsD millions",
+   "position": "same_span"
+  },
+  {
+   "type": "statement",
+   "cond": "scan",
+   "template": "fs_classic",
+   "field": "revenue",
+   "gold": "78,964",
+   "got": "78.964",
+   "label": "Revenue",
+   "position": "right"
+  }
+ ]
+}

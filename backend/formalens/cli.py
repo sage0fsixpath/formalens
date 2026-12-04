@@ -4,6 +4,8 @@
     formalens workspace-create Finance
     formalens upload report.pdf --workspace <id>
     formalens search "Who approves purchases above 5,000 USD?" --workspace <id> --json
+    formalens query "What is the total due?" --workspace <id>
+    formalens extract <document_id> invoice_number:id total:money:"total due" --workspace <id>
     formalens doctor
 
 Exit codes: 0 ok, 1 API error, 2 usage error, 3 server unreachable.
@@ -123,6 +125,49 @@ def search(
         for h in res.hits
     ]
     _out(res, as_json, "\n".join(lines) or "no results")
+
+
+@app.command()
+def query(
+    question: str,
+    workspace: Ws,
+    mode: str = "text",
+    top_k: int = 5,
+    url: Url = "http://localhost:8000",
+    api_key: Key = None,
+    as_json: AsJson = False,
+) -> None:
+    """Extractive answer (verbatim document text with citations), or an abstention."""
+    res = _run(lambda: _client(url, api_key).query(question, workspace, mode=mode, top_k=top_k))
+    if res.abstained:
+        text = "no supported answer found"
+    else:
+        c = res.citations[0]
+        text = f"{res.answer}\n  [{c.document_id} p{c.page_number} confidence={res.confidence:.2f}]"
+    _out(res, as_json, text)
+
+
+@app.command()
+def extract(
+    document_id: str,
+    fields: Annotated[list[str], typer.Argument(help="name[:type[:label1|label2]]; type = text|date|money|number|id")],
+    workspace: Ws,
+    url: Url = "http://localhost:8000",
+    api_key: Key = None,
+    as_json: AsJson = False,
+) -> None:
+    """Field values by label proximity; fields that are not found print as '-'."""
+    specs = []
+    for f in fields:
+        name, _, rest = f.partition(":")
+        ftype, _, labels = rest.partition(":")
+        specs.append({"name": name, "type": ftype or "text", "labels": [x for x in labels.split("|") if x]})
+    res = _run(lambda: _client(url, api_key).extract(document_id, specs, workspace))
+    lines = [
+        f"{v.name}: {v.value if v.value is not None else '-'}" + (f"  (p{v.page_number})" if v.page_number else "")
+        for v in res.fields
+    ]
+    _out(res, as_json, "\n".join(lines))
 
 
 @app.command()

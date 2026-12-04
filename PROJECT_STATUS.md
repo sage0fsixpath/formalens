@@ -1,10 +1,10 @@
 # Project status
 
-Last updated: 2026-12-03. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED / TESTED / EXPERIMENTALLY VALIDATED / BLOCKED.
+Last updated: 2026-12-04. Status labels: NOT STARTED / IN PROGRESS / IMPLEMENTED / TESTED / EXPERIMENTALLY VALIDATED / BLOCKED.
 Software tests do **not** imply scientific validation. Experiments so far are synthetic only (see `experiments/EXPERIMENTS.md`).
 
 ## Test summary (local, Windows 11, Python 3.14.6)
-- `pytest`: 188 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
+- `pytest`: 202 passed, 2 skipped (real-model tests, opt-in via `--run-real-models`).
 - With `--run-real-models`: RapidOCR and ColQwen2 tests both pass (real models, local GPU).
 - `ruff check .` clean; `mypy backend/formalens training/scripts` clean.
 - Unit tests use generated PDFs/images and labelled MOCK engines (FakeOCR, FakeEmbedder) for wiring only.
@@ -32,10 +32,11 @@ Software tests do **not** imply scientific validation. Experiments so far are sy
 | VLM 7B fine-tuning | BLOCKED | | 6 GB VRAM; alternative: 2B locally, 7B via remote endpoint |
 | Evidence graph (`formalens.evidence_graph`) | TESTED | NetworkX graph: contains, reading order, adjacency, caption→figure, explicit "Figure N" references (cross-page), same reporting period; provenance + explicit flag + heuristic weight; bounded expansion, personalized PageRank; `GET /api/v1/graphs/{id}` | baseline (not novel); not yet evaluated on real documents |
 | AGR, learned MAHR | NOT STARTED | | **not novel** (see research/NOVELTY_MATRIX.md); planned as baselines |
-| REST API (`formalens.api`) | TESTED | workspaces, upload (streamed size limit), documents, pages, page images, regions, jobs, history, text/visual/hybrid search, API key, rate limit, request IDs, structured errors, workspace isolation, background upload (`?wait=false`); checked live with uvicorn | in-process job queue only; query/compare/extract not built; see docs/API_REFERENCE.md |
+| REST API (`formalens.api`) | TESTED | workspaces, upload (streamed size limit), documents, pages, page images, regions, jobs, history, text/visual/hybrid search, API key, rate limit, request IDs, structured errors, workspace isolation, background upload (`?wait=false`), extractive `/query` and rule-based `/documents/{id}/extract`; checked live with uvicorn | in-process job queue only; no generated answers; compare not built; see docs/API_REFERENCE.md |
+| Extractive QA + field extraction (`formalens.answering`) | TESTED | `/query` returns a verbatim row with page/box citations or abstains; `/extract` finds typed values by label proximity (same span, right, below; scan-skew tolerant); live-checked with uvicorn; synthetic OCR check: 0.975–1.00 on invoices, 0.75–1.00 on statements (errors are OCR misreads) | no language model; confidence not calibrated; no real-document evaluation yet |
 | Database (`formalens.database`) | TESTED | SQLAlchemy: workspaces, jobs, query history (SQLite) | no migrations yet |
 | Python SDK (`formalens.client`) | TESTED | sync + async clients, typed responses, retries with backoff, structured errors | wraps only existing endpoints |
-| CLI (`formalens`) | TESTED | serve, workspace-create, workspaces, upload (batch), documents, search, models, doctor; JSON output; exit codes | `query`/`compare`/`extract`/`benchmark`/`export` pending |
+| CLI (`formalens`) | TESTED | serve, workspace-create, workspaces, upload (batch), documents, search, models, doctor; JSON output; exit codes | `query` and `extract` added; `compare`/`benchmark`/`export` pending |
 | CI | TESTED | GitHub Actions: ruff, mypy, pytest (CPU torch), pip-audit, build | real-model tests run locally only |
 | Frontend, Docker | NOT STARTED | | Docker not installed |
 

@@ -167,3 +167,46 @@ def test_restart_marks_unfinished_jobs_failed(api_settings):
     c2 = TestClient(create_app(api_settings))  # simulated restart
     j = c2.get(f"{API}/jobs/stalejob", headers={"X-Workspace-ID": ws}).json()
     assert j["status"] == "failed" and j["error"].startswith("interrupted")
+
+
+INVOICE_PDF = make_pdf(
+    [
+        [(72, 740, "ACME Supplies Ltd"), (72, 700, "Invoice number:"), (300, 700, "INV-2025-0042")],
+        [(72, 700, "Issue date: 2025-03-14"), (72, 400, "Total due"), (420, 400, "USD 1,234.50")],
+    ]
+)
+
+
+def test_query_and_extract_are_extractive_with_citations(client):
+    ws = _ws(client)
+    h = {"X-Workspace-ID": ws}
+    doc = _upload(client, ws, INVOICE_PDF, "inv.pdf").json()["document_id"]
+    _upload(client, ws, POLICY, "policy.pdf")
+
+    q = client.post(f"{API}/query", headers=h, json={"query": "What is the total due?"}).json()
+    assert q["answer"] == "Total due USD 1,234.50" and not q["abstained"] and q["generated"] is False
+    c = q["citations"][0]
+    assert (c["document_id"], c["page_number"], c["source"]) == (doc, 2, "embedded_pdf_text")
+    assert f"{doc}#p2" in q["pages_considered"]
+    none = client.post(f"{API}/query", headers=h, json={"query": "Who signed the lease agreement?"}).json()
+    assert none["abstained"] and none["answer"] is None
+    assert client.get(f"{API}/history", headers=h).json()[0]["mode"] == "query:text"
+
+    body = {
+        "fields": [
+            {"name": "invoice_number", "type": "id"},
+            {"name": "issue_date", "type": "date"},
+            {"name": "total", "type": "money", "labels": ["total due"]},
+            {"name": "po_number", "type": "id"},
+        ]
+    }
+    r = client.post(f"{API}/documents/{doc}/extract", headers=h, json=body)
+    assert r.status_code == 200, r.text
+    got = {f["name"]: f for f in r.json()["fields"]}
+    assert got["invoice_number"]["value"] == "INV-2025-0042" and got["invoice_number"]["page_number"] == 1
+    assert got["issue_date"]["value"] == "2025-03-14" and got["total"]["value"] == "USD 1,234.50"
+    assert got["po_number"]["value"] is None
+    assert r.json()["method"] == "rule:label-proximity"
+    bad = client.post(f"{API}/documents/{doc}/extract", headers=h, json={"fields": [{"name": "x", "type": "colour"}]})
+    assert bad.status_code == 422
+    assert client.post(f"{API}/documents/{doc}/extract", headers=h, json={"fields": []}).status_code == 422

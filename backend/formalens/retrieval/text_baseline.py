@@ -47,6 +47,10 @@ class TextBaselineRetriever:
                 self.index.add(uid, "\n".join(s.text for s in spans))
         return len(self.index)
 
+    def spans(self, unit_id: str) -> list[TextSpan]:
+        """All stored text spans of a built page unit (empty if the page has no text)."""
+        return self._spans.get(unit_id, [])
+
     def search(self, query: str, k: int = 10, evidence_per_page: int = 3) -> list[PageHit]:
         q = set(tokenize(query))
         out = []

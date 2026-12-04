@@ -4,7 +4,9 @@ Current scope (honest): ingestion runs inside the upload request by default; wit
 on one in-process worker thread and the request returns 202 with the job (poll ``GET /jobs/{id}``). The queue is
 not durable: jobs still queued or running when the server stops are marked failed at the next start.
 search supports text (BM25 with evidence boxes), visual (ColQwen2, opt-in via FORMALENS_VISUAL_RETRIEVAL) and
-hybrid (reciprocal rank fusion of both). Answer generation, extraction and comparison endpoints are not built yet.
+hybrid (reciprocal rank fusion of both). ``/query`` returns an *extractive* answer (verbatim text with page and box
+citations, or an abstention) and ``/documents/{id}/extract`` finds field values by label proximity; neither uses a
+language model. Answer generation and document comparison are not built yet.
 """
 
 # No `from __future__ import annotations` here: FastAPI must resolve the dependency aliases (DB, WS) defined
@@ -25,8 +27,14 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from formalens import __version__
 from formalens.api.schemas import (
+    CitationOut,
     EvidenceOut,
+    ExtractOut,
+    ExtractRequest,
+    FieldValueOut,
     JobOut,
+    QueryOut,
+    QueryRequest,
     SearchHitOut,
     SearchMode,
     SearchOut,
@@ -394,37 +402,48 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         ]
 
     # ------------------------------------------------------------ search
-    @app.post(f"{API}/search")
-    def search(body: SearchRequest, ws: WS, s: DB) -> SearchOut:
-        t0 = time.perf_counter()
-        if body.document_ids:
-            for d in body.document_ids:
+    def retrieve(
+        query: str, mode: SearchMode, k_cand: int, document_ids: list[str] | None, ws: str
+    ) -> tuple[dict[str, list[tuple[str, float]]], dict[str, list[EvidenceOut]], TextBaselineRetriever]:
+        if document_ids:
+            for d in document_ids:
                 check_safe_id(d)
-        if body.mode in (SearchMode.VISUAL, SearchMode.HYBRID) and svc.embedder is None:
+        if mode in (SearchMode.VISUAL, SearchMode.HYBRID) and svc.embedder is None:
             raise ValidationFailed("visual retrieval is disabled (set FORMALENS_VISUAL_RETRIEVAL=true)")
-        k_cand = max(body.top_k * 3, 20)
         runs: dict[str, list[tuple[str, float]]] = {}
         evidence: dict[str, list[EvidenceOut]] = {}
-        if body.mode in (SearchMode.TEXT, SearchMode.HYBRID):
-            tr = TextBaselineRetriever(svc.store, ws)
-            tr.build(body.document_ids)
-            hits = tr.search(body.query, k=k_cand)
+        tr = TextBaselineRetriever(svc.store, ws)
+        tr.build(document_ids)
+        if mode in (SearchMode.TEXT, SearchMode.HYBRID):
+            hits = tr.search(query, k=k_cand)
             runs["text_bm25"] = [(h.unit_id, h.score) for h in hits]
             for h in hits:
                 evidence[h.unit_id] = [
                     EvidenceOut(text=e.text, bbox=e.bbox, source=e.source.value, confidence=e.confidence)
                     for e in h.evidence
                 ]
-        if body.mode in (SearchMode.VISUAL, SearchMode.HYBRID):
+        if mode in (SearchMode.VISUAL, SearchMode.HYBRID):
             from formalens.retrieval.visual import VisualPageRetriever
 
             vr = VisualPageRetriever(svc.store, ws, svc.embedder)
-            vr.build(body.document_ids)
-            runs["visual_colqwen2"] = [(h.unit_id, h.score) for h in vr.search(body.query, k=k_cand)]
+            vr.build(document_ids)
+            runs["visual_colqwen2"] = [(h.unit_id, h.score) for h in vr.search(query, k=k_cand)]
+        return runs, evidence, tr
+
+    def fuse(runs: dict[str, list[tuple[str, float]]]) -> list[tuple[str, float]]:
+        return next(iter(runs.values())) if len(runs) == 1 else reciprocal_rank_fusion(runs)
+
+    def log_query(s: Session, ws: str, query: str, mode: str, units: list[str]) -> None:
+        s.add(QueryLog(id=uuid.uuid4().hex, workspace_id=ws, query=query, mode=mode, result_units=units))
+        s.commit()
+
+    @app.post(f"{API}/search")
+    def search(body: SearchRequest, ws: WS, s: DB) -> SearchOut:
+        t0 = time.perf_counter()
+        runs, evidence, _ = retrieve(body.query, body.mode, max(body.top_k * 3, 20), body.document_ids, ws)
         per_mod = {m: dict(r) for m, r in runs.items()}
-        fused = next(iter(runs.values())) if len(runs) == 1 else reciprocal_rank_fusion(runs)
         out_hits = []
-        for rank, (uid, score) in enumerate(fused[: body.top_k], start=1):
+        for rank, (uid, score) in enumerate(fuse(runs)[: body.top_k], start=1):
             doc_id, page = uid.rsplit("#p", 1)
             out_hits.append(
                 SearchHitOut(
@@ -437,21 +456,59 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     evidence=evidence.get(uid, []),
                 )
             )
-        s.add(
-            QueryLog(
-                id=uuid.uuid4().hex,
-                workspace_id=ws,
-                query=body.query,
-                mode=body.mode.value,
-                result_units=[h.unit_id for h in out_hits],
-            )
-        )
-        s.commit()
+        log_query(s, ws, body.query, body.mode.value, [h.unit_id for h in out_hits])
         return SearchOut(
             query=body.query,
             mode=body.mode,
             modalities_used=list(runs),
             hits=out_hits,
+            latency_ms=round((time.perf_counter() - t0) * 1000, 1),
+        )
+
+    # ------------------------------------------------------------ query & extract (extractive, no LLM)
+    @app.post(f"{API}/query")
+    def query(body: QueryRequest, ws: WS, s: DB) -> QueryOut:
+        """Retrieve pages, then return the best-supported line verbatim with citations, or abstain."""
+        from formalens.answering.extractive import PageSpans, answer
+
+        t0 = time.perf_counter()
+        runs, _, tr = retrieve(body.query, body.mode, max(body.top_k * 3, 20), body.document_ids, ws)
+        units = [uid for uid, _ in fuse(runs)[: body.top_k]]
+        pages = [
+            PageSpans(uid.rsplit("#p", 1)[0], int(uid.rsplit("#p", 1)[1]), rank, tr.spans(uid))
+            for rank, uid in enumerate(units, start=1)
+        ]
+        a = answer(body.query, pages, tr.index.idf, min_coverage=body.min_coverage)
+        log_query(s, ws, body.query, f"query:{body.mode.value}", units)
+        return QueryOut(
+            query=body.query,
+            answer=a.answer,
+            abstained=a.abstained,
+            confidence=a.confidence,
+            method=a.method,
+            citations=[CitationOut(**c.__dict__) for c in a.citations],
+            pages_considered=units,
+            latency_ms=round((time.perf_counter() - t0) * 1000, 1),
+        )
+
+    @app.post(f"{API}/documents/{{document_id}}/extract")
+    def extract(body: ExtractRequest, doc: Annotated[DocumentRecord, Depends(document)], ws: WS) -> ExtractOut:
+        """Find each requested field's value by label proximity; missing fields come back with ``value: null``."""
+        from formalens.answering.fields import METHOD, FieldSpec
+        from formalens.answering.fields import extract as run_extract
+
+        t0 = time.perf_counter()
+        tr = TextBaselineRetriever(svc.store, ws)
+        tr.build([doc.document_id])
+        pages = [(p.page_number, tr.spans(f"{doc.document_id}#p{p.page_number}")) for p in doc.pages]
+        specs = [FieldSpec(f.name, f.type, tuple(f.labels)) for f in body.fields]
+        return ExtractOut(
+            document_id=doc.document_id,
+            method=METHOD,
+            fields=[
+                FieldValueOut(**{k: v for k, v in fv.__dict__.items() if k != "method"})
+                for fv in run_extract(specs, pages)
+            ],
             latency_ms=round((time.perf_counter() - t0) * 1000, 1),
         )
 

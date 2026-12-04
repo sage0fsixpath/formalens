@@ -67,7 +67,7 @@ negatives on the year-shift edit (EXP-0010, +0.053), so the gain is not just neg
 - **API, SDK, CLI:** FastAPI `/api/v1` (workspaces, upload, documents, pages, regions, graphs, search, jobs, history),
   Python SDK (sync and async), `formalens` CLI.
 
-**Not built yet:** grounded answer generation, compare/extract, region-level retrieval, frontend, Docker.
+**Not built yet:** generated answers (the `/query` endpoint is extractive: verbatim text with citations, or it abstains), compare, region-level retrieval, frontend, Docker.
 
 ## Quick start (Windows, PowerShell)
 ```powershell

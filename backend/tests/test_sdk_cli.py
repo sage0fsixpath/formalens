@@ -110,3 +110,46 @@ def test_cli_search_json(app, tmp_path, monkeypatch):
     assert s.exit_code == 0 and json.loads(s.output)["hits"][0]["page_number"] == 2
     missing = runner.invoke(cli.app, ["upload", str(tmp_path / "nope.pdf"), "-w", ws])
     assert missing.exit_code == 2
+
+
+def test_sdk_query_and_extract(app, tmp_path):
+    f = tmp_path / "inv.pdf"
+    f.write_bytes(make_pdf([[(72, 700, "Invoice number:"), (300, 700, "INV-77-A"), (72, 650, "Total due 42.00")]]))
+    fl = FormaLens(client=TestClient(app), retries=0)
+    ws = fl.create_workspace("Extract")
+    doc = fl.upload(f, ws.id)
+    a = fl.query("total due", ws.id)
+    assert a.answer == "Total due 42.00" and a.citations[0].document_id == doc.document_id
+    out = fl.extract(doc.document_id, [{"name": "invoice_number", "type": "id"}], ws.id)
+    assert out.fields[0].value == "INV-77-A"
+
+    async def run():
+        afl = AsyncFormaLens(client=httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t"))
+        try:
+            q = await afl.query("total due", ws.id)
+            e = await afl.extract(doc.document_id, [{"name": "total", "type": "money", "labels": ["total due"]}], ws.id)
+            return q, e
+        finally:
+            await afl.aclose()
+
+    q, e = asyncio.run(run())
+    assert q.answer == a.answer and e.fields[0].value == "42.00"
+
+
+def test_cli_query_and_extract(app, tmp_path, monkeypatch):
+    from formalens import cli
+
+    tc = TestClient(app)
+    monkeypatch.setattr(cli, "_client", lambda url, key: FormaLens(client=tc, retries=0))
+    runner = CliRunner()
+    ws = runner.invoke(cli.app, ["workspace-create", "Ops"]).output.strip()
+    f = tmp_path / "inv.pdf"
+    f.write_bytes(make_pdf([[(72, 700, "Invoice number:"), (300, 700, "INV-77-A"), (72, 650, "Amount due 42.00")]]))
+    doc = json.loads(runner.invoke(cli.app, ["upload", str(f), "-w", ws, "--json"]).output)[0]["document_id"]
+    q = runner.invoke(cli.app, ["query", "amount due", "-w", ws])
+    assert q.exit_code == 0 and "Amount due 42.00" in q.output
+    e = runner.invoke(
+        cli.app, ["extract", doc, "invoice_number:id", "total:money:amount due|total due", "po", "-w", ws]
+    )
+    assert e.exit_code == 0, e.output
+    assert "invoice_number: INV-77-A" in e.output and "total: 42.00" in e.output and "po: -" in e.output

@@ -7,6 +7,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
+from formalens.answering.fields import FieldType
 from formalens.schemas.common import NormBBox
 
 
@@ -71,6 +72,65 @@ class SearchOut(BaseModel):
     mode: SearchMode
     modalities_used: list[str]
     hits: list[SearchHitOut]
+    latency_ms: float
+
+
+class QueryRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=2000)
+    mode: SearchMode = SearchMode.TEXT  # how pages are retrieved; answers always come from stored text
+    top_k: int = Field(5, ge=1, le=20, description="number of retrieved pages to read")
+    min_coverage: float = Field(0.5, ge=0.0, le=1.0, description="abstain below this query-term coverage")
+    document_ids: list[str] | None = None
+
+
+class CitationOut(BaseModel):
+    document_id: str
+    page_number: int
+    text: str
+    bbox: NormBBox
+    source: str
+    coverage: float
+    confidence: float
+
+
+class QueryOut(BaseModel):
+    query: str
+    answer: str | None
+    abstained: bool
+    confidence: float
+    method: str
+    generated: bool = False  # answers are verbatim document text; no language model writes them
+    citations: list[CitationOut]
+    pages_considered: list[str]
+    latency_ms: float
+
+
+class FieldRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9_ .\-]+$")
+    type: FieldType = FieldType.TEXT
+    labels: list[str] = Field(default_factory=list, max_length=20)
+
+
+class ExtractRequest(BaseModel):
+    fields: list[FieldRequest] = Field(min_length=1, max_length=50)
+
+
+class FieldValueOut(BaseModel):
+    name: str
+    value: str | None
+    page_number: int | None
+    bbox: NormBBox | None
+    label_text: str | None
+    label_bbox: NormBBox | None
+    position: str | None
+    source: str | None
+    confidence: float
+
+
+class ExtractOut(BaseModel):
+    document_id: str
+    method: str
+    fields: list[FieldValueOut]
     latency_ms: float
 
 
