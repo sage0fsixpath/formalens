@@ -68,6 +68,8 @@ Full records: `experiments/EXPERIMENTS.md`. All synthetic (FormaLens-HardNegativ
 | EXP-0007 | H2b: edit-diverse date counterfactuals, held-out date edit (3 folds) | pre-registered criteria all fail; worse than random negatives except at clean 512 |
 | EXP-0008 | H2b: as EXP-0007 with 50 % random negatives | P1, P2 fail, P3 holds; still below random negatives on held-out date edits |
 | EXP-0009 | real documents: ViDoRe V3 finance_en + hr, all H2 adapters, 512 tokens | no harm shown only for counterfactual on finance_en; counterfactual −0.012 nDCG@5 on hr (CI −0.024 to −0.001); 512 tokens costs 0.04–0.06 vs default |
+| EXP-0010 | H2 control (c): mined hard negatives, 3 seeds | cf beats mined on original test (period +0.053, CI +0.033 to +0.075); mined ≈ random on stress sets; ViDoRe pending |
+| EXP-0011 | invoice-trained adapters on income statements | no transfer in the pre-registered sense: both arms ≈ 0.998 on fiscal-year edits (pretrained 0.875) |
 
 **H2: not supported as stated; narrower finding supported (synthetic, 3 seeds).** Counterfactual negatives fix the
 edit used in training (year shift: +0.08 to +0.27 over random negatives across the original test and all four stress
@@ -75,4 +77,4 @@ conditions). On untrained edits of the same field (day or month ±1) they are wo
 (−0.03 to −0.30), and on scanned or 256-token pages worse than the pretrained model. Overall stress accuracy:
 counterfactual ≈ random at clean 512, lower elsewhere. **H2b (edit-diverse date counterfactuals, held-out date edit): not supported for counterfactual-only negatives
 (EXP-0007, pre-registered P1–P3 all fail; pooled −0.127 vs random, CI −0.151 to −0.103).** Mixed negatives
-(EXP-0008): also not supported (P1, P2 fail; P3 holds; pooled −0.114 vs random, CI −0.138 to −0.091). **Real-document side condition (EXP-0009, ViDoRe V3):** met only for counterfactual adapters on finance_en; on hr they cost 1.2 nDCG@5 points; random-negative adapters inconclusive. (`experiments/env/*.json` are hardware measurements, not experiments.)
+(EXP-0008): also not supported (P1, P2 fail; P3 holds; pooled −0.114 vs random, CI −0.138 to −0.091). **Control (c), mined negatives (EXP-0010):** counterfactual beats mined on the original test (pre-registered primary). **Transfer to income statements (EXP-0011):** not shown; both fine-tuned arms reach ceiling. **Real-document side condition (EXP-0009, ViDoRe V3):** met only for counterfactual adapters on finance_en; on hr they cost 1.2 nDCG@5 points; random-negative adapters inconclusive. (`experiments/env/*.json` are hardware measurements, not experiments.)

@@ -49,7 +49,9 @@ Overall, counterfactual negatives do not beat random negatives there. A pre-regi
 on two of three date edits and tested on the third: edit diversity did not help (held-out accuracy below random
 negatives by 0.13 to 0.22 on scanned or 256-token pages), and mixing in 50 % random negatives (EXP-0008) did not
 close the gap. On real enterprise pages (ViDoRe V3 finance and HR, EXP-0009) the adapters change nDCG@5 by about
-one point either way: no harm shown on finance, a small drop (−0.012) on HR for counterfactual training. See
+one point either way: no harm shown on finance, a small drop (−0.012) on HR for counterfactual training. Counterfactual negatives also beat model-mined hard
+negatives on the year-shift edit (EXP-0010, +0.053), so the gain is not just negative hardness. On income statements
+(EXP-0011) both fine-tuned arms reach ceiling on fiscal-year edits, so no difference between them can be shown. See
 [experiments/EXPERIMENTS.md](experiments/EXPERIMENTS.md#exp-0005--exp-0006--stress-test-and-seed-replication).
 
 ## What works now (tested)

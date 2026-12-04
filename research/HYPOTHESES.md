@@ -25,12 +25,16 @@ of other document groups (same pool as the random arm), seeds 42/43/44, otherwis
 cf − mined on the original held-out-family test, reporting-period pairs and all pairs; "cf beats mined" if the 95%
 CI lower bound (document-group bootstrap, seed-averaged pairs) is > 0. Secondary: mined − random, mined − base, the
 same per edit on the four stress conditions, and ViDoRe nDCG@5 of the mined adapters.
+**Result (EXP-0010, 2026-12-04):** cf beats mined. Reporting period +0.053 (CI +0.033 to +0.075), all pairs
++0.007 (CI +0.004 to +0.009). On stress sets mined ≈ random. ViDoRe secondary pending.
 
 *Transfer to a second document type, test fixed 2026-12-03 before any EXP-0011 result
 (`training/scripts/run_statement_pipeline.py`).* Income statements (`statements_0.3.0-statement_s2027_n200`, held-out
 template family `statement_b`, 500 test queries); adapters trained on invoices only. Primary: cf − random on
 fiscal-year ±1 (`period`) pairs, seed-averaged, document-group bootstrap; "transfers" if the 95% CI lower bound is
 > 0. Secondary (descriptive): every edit, all pairs, versus the pretrained model; pretrained at 256 tokens.
+**Result (EXP-0011, 2026-12-04):** does not transfer as defined: cf − random +0.002 (CI 0.000 to +0.005); both arms
+≈ 0.998 vs pretrained 0.875, so the contrast is at ceiling.
 
 *Real-document side condition, test fixed 2026-12-03 before any ViDoRe result (EXP-0009,
 `training/scripts/run_vidore_pipeline.py`).* ViDoRe V3 `finance_en` and `hr` (CC-BY-4.0), English queries, full

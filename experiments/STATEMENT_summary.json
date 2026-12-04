@@ -1,0 +1,238 @@
+{
+ "tokens": 512,
+ "by_edit": {
+  "all": {
+   "acc": {
+    "base": 0.975,
+    "cf": 0.998,
+    "random": 0.9987
+   },
+   "cf_minus_random": {
+    "n_pairs": 1000,
+    "diff": -0.0007,
+    "ci95": [
+     -0.0023,
+     0.0007
+    ],
+    "seed_range": [
+     -0.002,
+     0.001
+    ]
+   },
+   "cf_minus_base": {
+    "n_pairs": 1000,
+    "diff": 0.023,
+    "ci95": [
+     0.013,
+     0.0333
+    ]
+   },
+   "random_minus_base": {
+    "n_pairs": 1000,
+    "diff": 0.0237,
+    "ci95": [
+     0.0143,
+     0.0337
+    ]
+   }
+  },
+  "company": {
+   "acc": {
+    "base": 1.0,
+    "cf": 1.0,
+    "random": 1.0
+   },
+   "cf_minus_random": {
+    "n_pairs": 300,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "seed_range": [
+     0.0,
+     0.0
+    ]
+   },
+   "cf_minus_base": {
+    "n_pairs": 300,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "random_minus_base": {
+    "n_pairs": 300,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "net_income": {
+   "acc": {
+    "base": 1.0,
+    "cf": 1.0,
+    "random": 1.0
+   },
+   "cf_minus_random": {
+    "n_pairs": 100,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "seed_range": [
+     0.0,
+     0.0
+    ]
+   },
+   "cf_minus_base": {
+    "n_pairs": 100,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "random_minus_base": {
+    "n_pairs": 100,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "period": {
+   "acc": {
+    "base": 0.875,
+    "cf": 0.9983,
+    "random": 0.9967
+   },
+   "cf_minus_random": {
+    "n_pairs": 200,
+    "diff": 0.0017,
+    "ci95": [
+     0.0,
+     0.005
+    ],
+    "seed_range": [
+     0.0,
+     0.005
+    ]
+   },
+   "cf_minus_base": {
+    "n_pairs": 200,
+    "diff": 0.1233,
+    "ci95": [
+     0.075,
+     0.175
+    ]
+   },
+   "random_minus_base": {
+    "n_pairs": 200,
+    "diff": 0.1217,
+    "ci95": [
+     0.075,
+     0.175
+    ]
+   }
+  },
+  "revenue": {
+   "acc": {
+    "base": 1.0,
+    "cf": 0.9967,
+    "random": 1.0
+   },
+   "cf_minus_random": {
+    "n_pairs": 100,
+    "diff": -0.0033,
+    "ci95": [
+     -0.01,
+     0.0
+    ],
+    "seed_range": [
+     -0.01,
+     0.0
+    ]
+   },
+   "cf_minus_base": {
+    "n_pairs": 100,
+    "diff": -0.0033,
+    "ci95": [
+     -0.01,
+     0.0
+    ]
+   },
+   "random_minus_base": {
+    "n_pairs": 100,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "unit": {
+   "acc": {
+    "base": 1.0,
+    "cf": 0.9956,
+    "random": 0.9978
+   },
+   "cf_minus_random": {
+    "n_pairs": 300,
+    "diff": -0.0022,
+    "ci95": [
+     -0.0067,
+     0.0
+    ],
+    "seed_range": [
+     -0.0067,
+     0.0034
+    ]
+   },
+   "cf_minus_base": {
+    "n_pairs": 300,
+    "diff": -0.0044,
+    "ci95": [
+     -0.0122,
+     0.0
+    ]
+   },
+   "random_minus_base": {
+    "n_pairs": 300,
+    "diff": -0.0022,
+    "ci95": [
+     -0.0056,
+     0.0
+    ]
+   }
+  }
+ },
+ "primary_transfer_period": {
+  "cf_minus_random": {
+   "n_pairs": 200,
+   "diff": 0.0017,
+   "ci95": [
+    0.0,
+    0.005
+   ],
+   "seed_range": [
+    0.0,
+    0.005
+   ]
+  },
+  "transfers": false
+ },
+ "base_256_by_edit": {
+  "all": 0.978,
+  "company": 1.0,
+  "net_income": 0.95,
+  "period": 0.93,
+  "revenue": 0.98,
+  "unit": 0.9967
+ }
+}

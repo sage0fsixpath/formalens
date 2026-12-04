@@ -1,0 +1,27 @@
+{
+  "exp_id": "EXP-0011/cf_s43",
+  "git_commit": "51f288862160b1b0fa8d19fc697318a7135d0344",
+  "dataset": {
+    "version": "0.3.0-statement",
+    "path": "datasets/generated/statements_0.3.0-statement_s2027_n200",
+    "seed": 2027,
+    "n_specs": 200,
+    "manifest_sha256": "9c265b8b917d6fa003586d963e49a87d0e8f8076c19b87ba49674e4cf29352e8",
+    "splits": [
+      "test"
+    ],
+    "n_records": 500
+  },
+  "model_id": "G:\\formalens\\checkpoints\\EXP-0006_cf_s43\\adapter",
+  "processor_id": "vidore/colqwen2-v1.0",
+  "max_image_tokens": [
+    512
+  ],
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128"
+  },
+  "condition": "statements",
+  "started_utc": "2026-12-04T07:44:25Z"
+}

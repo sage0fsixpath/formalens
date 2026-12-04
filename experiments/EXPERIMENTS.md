@@ -379,3 +379,80 @@ evaluation reproduces the expected scale. UNVERIFIED: exact agreement with the l
 **Threats to validity.** Two subsets out of the ViDoRe V3 enterprise set, English queries only; adapters trained at
 512 tokens are not tested at full resolution; the no-harm margin (−0.01) was set by us; arm differences are close
 to the margin, so the verdicts for random negatives are inconclusive rather than negative.
+
+## EXP-0010 — H2 control (c): mined hard negatives
+
+Pre-registered 2026-12-03 before any EXP-0010 result (research/HYPOTHESES.md, control (c)). Mined arm: for each
+training query, the pretrained model's top-8 pages from other document groups (same pool of 158 pages as the
+random arm; 948 queries), one sampled per step; seeds 42/43/44; otherwise the EXP-0003 recipe (100 steps, 4-bit
+QLoRA, 512 tokens). Seed 44 was interrupted at step 14 by a reboot and resumed from its step-10 checkpoint. Results:
+`experiments/EXP-0010/mined_s*/`, `experiments/MINED_summary.json`; mined negatives:
+`mined_negatives_k8_tokens512.json` in the (git-ignored) dataset folder.
+
+**Primary (original held-out-family test, seed-averaged, document-group bootstrap)**
+
+| pairs | pretrained | counterfactual | random | mined | cf − mined (95% CI) | verdict |
+|---|---|---|---|---|---|---|
+| reporting period | 0.885 | 1.000 | 0.920 | 0.947 | +0.053 (+0.033 to +0.075) | **cf beats mined** |
+| all | 0.982 | 1.000 | 0.991 | 0.994 | +0.007 (+0.004 to +0.009) | **cf beats mined** |
+
+Secondary: mined − random on reporting period +0.027 (+0.003 to +0.052); all pairs +0.002 (−0.000 to +0.005).
+
+**Stress sets (descriptive, seed-averaged accuracy)**
+
+| condition | all: cf / random / mined | cf − mined, all | year ±1: cf / mined | day ±1: cf / mined |
+|---|---|---|---|---|
+| clean 512 | 0.985 / 0.984 / 0.986 | −0.001 (−0.005 to +0.003) | 1.000 / 0.917 | 0.957 / 0.997 |
+| scan 512 | 0.962 / 0.971 / 0.975 | −0.013 (−0.022 to −0.004) | 1.000 / 0.803 | 0.770 / 0.997 |
+| clean 256 | 0.946 / 0.968 / 0.962 | −0.016 (−0.025 to −0.008) | 0.957 / 0.783 | 0.730 / 0.963 |
+| scan 256 | 0.926 / 0.936 / 0.937 | −0.011 (−0.020 to −0.000) | 0.953 / 0.683 | 0.677 / 0.970 |
+
+Mined negatives behave like random negatives on the stress sets (mined − random on all pairs within ±0.006 in every
+condition). They inherit none of the counterfactual arm's harm on day/month edits.
+
+**Result.** Control (c) passes for the counterfactual arm on its pre-registered primary: on the original test,
+counterfactual negatives beat model-mined hard negatives on reporting-period pairs (+0.053) and overall (+0.007).
+So the EXP-0003 year-shift gain is not explained by negative hardness alone. The stress sets repeat the
+EXP-0005/0006 pattern with mined instead of random negatives as reference: cf is far better on the trained edit
+(year ±1, +0.08 to +0.27) and far worse on untrained day/month edits (−0.04 to −0.29), and overall it is worse
+than mined negatives except at clean 512.
+
+**Mining quality.** Raw MaxSim of the positive minus the hardest mined page averages +0.26, but for 37.8 % of
+training queries the hardest mined page outranks the positive, so the mined negatives are hard by the model's own
+score.
+They are not counterfactuals: they differ from the positive in many fields at once.
+
+**ViDoRe (secondary).** The first launch's ViDoRe stage failed (HF cache path not set after the reboot); it was
+relaunched on 2026-12-04 and results will be added here. PENDING.
+
+**Threats to validity.** Synthetic invoices, one document type for training; mining used the pretrained model once
+(static, not refreshed during training); 3 seeds.
+
+## EXP-0011 — transfer of invoice-trained adapters to income statements
+
+Pre-registered 2026-12-03 before any statement result. Test data: `statements_0.3.0-statement_s2027_n200`, test split
+(held-out template family `statement_b`, 100 statements, 500 queries). Models: pretrained; H2 counterfactual and
+random-negative adapters (seeds 42/43/44), trained on invoices only. 512 tokens. Results:
+`experiments/EXP-0011/<arm>/statements_results_tokens*.json`, `experiments/STATEMENT_summary.json`.
+
+| edit (pairs) | pretrained | counterfactual | random | cf − random (95% CI) |
+|---|---|---|---|---|
+| period, fiscal year ±1 (200) | 0.875 | 0.998 | 0.997 | +0.002 (0.000 to +0.005) |
+| company (300) | 1.000 | 1.000 | 1.000 | 0 |
+| revenue (100) | 1.000 | 0.997 | 1.000 | −0.003 |
+| net income (100) | 1.000 | 1.000 | 1.000 | 0 |
+| unit, same numbers (300) | 1.000 | 0.996 | 0.998 | −0.002 |
+| all (1,000) | 0.975 | 0.998 | 0.999 | −0.001 |
+
+**Primary: does not transfer** in the pre-registered sense (CI lower bound 0.000, not > 0). Both invoice-trained arms
+lift fiscal-year discrimination on statements from 0.875 to ≈ 0.998 (cf − pretrained +0.123, CI +0.075 to +0.175;
+random − pretrained +0.122, CI +0.075 to +0.175). The ceiling leaves no room for a difference between arms, so this
+is a *null* contrast, not evidence that counterfactual training is worse. What does transfer is the effect of
+fine-tuning itself, with either kind of negative.
+
+Descriptive: the pretrained model at 256 tokens scores 0.930 on period pairs, higher than at 512 (0.875); not
+explained, one run. The `unit` edit (identical numbers, different currency/scale) is near ceiling for every arm.
+
+**Threats to validity.** One synthetic statement layout family at test; the year edit on statements moves every
+period string on the page, which may be easier than the single date field on invoices; ceiling effect limits the
+primary contrast.
